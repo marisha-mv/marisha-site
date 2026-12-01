@@ -131,3 +131,37 @@ a.ap-snap:hover img{transform:rotate(0)}
 .ap-me .ap-tag{justify-self:start;align-self:start}
 .ap-who{white-space:nowrap}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Voice note (hero) — hidden until assets/audio/why-the-audit.mp3 exists */
+.vn{display:flex;align-items:center;gap:18px;margin-top:34px;max-width:520px;padding:16px 18px;background:var(--paper);border:1px solid rgba(20,17,15,.12);border-radius:999px}
+.vn[hidden]{display:none}
+.vn-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bone);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .3s}
+.vn-play:hover{background:var(--cognac);transform:scale(1.05)}
+.vn-play svg{width:20px;height:20px;fill:currentColor}
+.vn .i-pause,.vn.on .i-play{display:none}.vn.on .i-pause{display:block}
+.vn-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.vn-body .cap{font-size:11px}
+.vn-body b{font:400 19px/1.25 var(--serif);font-style:italic}
+.vn-wave{display:flex;align-items:center;gap:2px;height:22px;cursor:pointer}
+.vn-wave i{flex:1;min-width:2px;background:var(--stone);border-radius:2px;transition:background .2s}
+.vn-wave i.p{background:var(--cognac)}
+.vn.on .vn-wave i:not(.p){animation:vnp 1.2s ease-in-out infinite alternate}
+.vn-wave i:nth-child(3n){animation-delay:.2s}.vn-wave i:nth-child(3n+1){animation-delay:.45s}
+@keyframes vnp{from{opacity:.55}to{opacity:1}}
+.vn-av{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 28%}
+@media (prefers-reduced-motion:reduce){.vn.on .vn-wave i{animation:none}}
+@media (max-width:640px){.vn{border-radius:22px;gap:14px;padding:14px}.vn-av{display:none}.vn-body b{font-size:17px}}
+
+/* Why outside eyes */
+.ap-wwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.ap-wwrap .lead+.lead{margin-top:18px}
+.ap-leak{margin:0;padding:clamp(24px,3vw,40px);background:var(--paper);border:1px solid rgba(20,17,15,.1)}
+.ap-leak ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.ap-leak li{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:14px;font-size:15px}
+.ap-leak li i{display:block;height:14px;background:var(--ink)}
+.ap-leak li:last-child i{background:var(--cognac)}
+.ap-leak li b{font:400 24px/1 var(--serif);text-align:right}
+.ap-leak-note{margin-top:22px;font:400 clamp(19px,1.6vw,22px)/1.35 var(--serif);font-style:italic;color:var(--ink-2)}
+.ap-tip{margin-top:18px;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.ap-wwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.ap-leak li{grid-template-columns:92px 1fr 30px;font-size:13px}}
