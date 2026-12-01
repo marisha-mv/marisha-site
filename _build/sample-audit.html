@@ -76,6 +76,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phase .w small{display:block;font:500 7pt/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .phase ul{margin:4px 0 0;padding-left:14px}.phase li{margin-bottom:3px}
 .ok li::marker{content:"✓  ";color:var(--good)}
+
+/* v2 */
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin-top:10px}
+.bands>div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.bands>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.bands b{display:block;font:400 22pt/1 var(--serif);color:var(--cognac);margin-bottom:8px}
+.bands p{font-size:9.5pt;margin:0}
+.seq td{padding:7px 8px 7px 0;font-size:8.6pt;line-height:1.4}
+.seq td.d{font:400 15pt/1 var(--serif);color:var(--cognac);width:.45in}
+.seq td.s{font-weight:500;width:2.55in}
+.script{background:var(--bone);padding:12px 16px;margin-top:12px;font-size:9.2pt}
+.script q{display:block;font:italic 400 13pt/1.3 var(--serif);color:var(--ink);margin:6px 0 6px;quotes:none}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:6px}
+.gets li{margin-bottom:6px}
 </style></head><body>
 
 <!-- 1 COVER -->
@@ -183,12 +197,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <tr><td>6</td><td><b>Sharpen the registration page.</b> One line of social proof and three results with real numbers.</td><td class="b"><div class="track"><i style="width:10%"></i></div></td><td class="n">+$100K</td></tr>
 <tr class="tot"><td></td><td>Total recoverable revenue, year one</td><td></td><td class="n">+$2.35M</td></tr>
 </table>
-<div class="kpis" style="margin-top:18px">
+<div class="kpis" style="margin-top:12px">
 <div><b>about $5.0M</b><span>a year at the current pace</span></div>
 <div><b>about $7.35M</b><span>a year with the fixes</span></div>
 <div><b style="color:var(--cognac)">+$2.35M</b><span>recoverable, on the same ad spend</span></div>
 </div>
-<p style="font-size:8.5pt;color:var(--muted);margin-top:12px">Figures are deliberately conservative. Extra cash from a new low-priced add-on was counted against ad costs, not added to the total.</p>
+<p style="margin:8px 0 0;font:400 12.5pt/1.25 var(--serif)">Every fix in your report comes with the how, like the next two pages: <em style="color:var(--cognac)">the exact words, the schedule, and who does it.</em></p>
+<p style="font-size:7.5pt;line-height:1.4;color:var(--muted);margin-top:6px">Figures are deliberately conservative. Extra cash from a new low-priced add-on was counted against ad costs, not added to the total.</p>
 <div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>5</span></div></section>
 
 <!-- 6 BEFORE / AFTER -->
@@ -208,6 +223,27 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p style="font-size:9pt;color:var(--muted)">Expected effect in the original report: 1.5 to 2 times the conversion on the offer, with a 7-day window that catches the buyers who need to talk it over first.</p>
 <div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>6</span></div></section>
 
+<!-- 7b HOW: 7-DAY SEQUENCE -->
+<section class="pg">
+<p class="cap">Fix #2 in full · how it's built</p>
+<h2>The 7 days after the webinar, <em>day by day.</em></h2>
+<p class="lede" style="font-size:11pt">Every email counts down to a real event, the group's live kickoff call, instead of a timer. This is the sequence exactly as the client received it, with names and dates taken out.</p>
+<table class="seq" style="margin-top:8px">
+<tr><th>Day</th><th>Subject line</th><th>What it does</th></tr>
+<tr><td class="d">0</td><td class="s">“You missed the live price. The group kicks off in 7 days, [N] places left”</td><td>Replay link, kickoff date, live count of places. The live price has ended; the 7-day price starts.</td></tr>
+<tr><td class="d">1</td><td class="s">“You asked about multi-year access. Here's why families choose 2, 3 and 4 years”</td><td>Answers the #1 question from the webinar chat, in the buyer's own words.</td></tr>
+<tr><td class="d">2</td><td class="s">“You asked about siblings. Here's how multi-student pricing works.”</td><td>Turns the second most common question into a new way to buy.</td></tr>
+<tr><td class="d">3</td><td class="s">“The group kicks off Sunday. [N] of 100 places left”</td><td>Shows what the kickoff looks like. The shrinking count is the proof and the deadline.</td></tr>
+<tr><td class="d">4</td><td class="s">“How one student got their result by starting early”</td><td>One specific result, tied to starting sooner.</td></tr>
+<tr><td class="d">5</td><td class="s">“What skipping this group actually costs”</td><td>The next group is two weeks away. Every week of delay is lost preparation time.</td></tr>
+<tr><td class="d">6</td><td class="s">“Kickoff is tomorrow. Last [N] places in the room”</td><td>Final 24 hours. The 7-day price ends tonight.</td></tr>
+<tr><td class="d">7</td><td class="s">“Closes tonight. The group meets tomorrow morning”</td><td>Checkout closes the night before kickoff. Full price returns.</td></tr>
+</table>
+<div class="script"><p class="cap" style="margin:0">Plus: the message the team sends within 4 hours, word for word</p>
+<q>“Hi [name], this is [rep] from [the founder]'s team. Saw you stayed for the whole webinar. What was the one thing keeping you from enrolling? Happy to clarify right here.”</q>
+<p style="margin:0;font-size:8.5pt;color:var(--muted)">Sent on WhatsApp to everyone who watched past 70% and didn't buy. The rep doesn't pitch; the webinar already did. They find the one objection and answer it. Plus a 48-hour replay at the same price, and checkout recovery.</p></div>
+<div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>7</span></div></section>
+
 <!-- 7 PLAN -->
 <section class="pg">
 <p class="cap">06 · The 90-day plan</p>
@@ -220,7 +256,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="phase"><div class="w">Phase 3<small>About 4 weeks · 2 webinars</small></div><div><b>Ship the follow-up.</b><ul><li>7-day sequence counting down to the kickoff</li><li>48-hour replay and abandoned-checkout recovery</li><li>Personal outreach to the hottest leads</li></ul></div></div>
 <div class="phase" style="border-bottom:1px solid var(--ink)"><div class="w">Phase 4<small>Ongoing</small></div><div><b>Polish and scale.</b><ul><li>Registration page and warm-up refinements</li><li>Return on ad spend at 2x or above: hold spend. Above 2.5x: scale it up</li></ul></div></div>
 </div>
-<div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>7</span></div></section>
+<div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>8</span></div></section>
+
+<!-- 2 WHO + WORTH -->
+<section class="pg">
+<p class="cap">Who this is for</p>
+<h2>Built for businesses <em>past $500K a year.</em></h2>
+<p class="lede">The audit works on any funnel you already pay to send traffic into: live or recorded webinars, video sales letters, challenges, application funnels, online stores. It's usually one of these three:</p>
+<div class="bands">
+<div><b>$500K–$2M</b><p>One main funnel. The founder still runs the marketing. Spending more stopped working.</p></div>
+<div><b>$2M–$10M</b><p>A team and several funnels, but nobody owns the whole journey. Every piece looks fine. The total doesn't.</p></div>
+<div><b>$10M+</b><p>It all works, at scale. So a leak of a few percent is a very large number.</p></div>
+</div>
+<div class="rule" style="margin:26px 0 18px"></div>
+<p class="cap">What fixing two or three leaks is worth</p>
+<div class="who">
+<div><h3>In this report</h3><p style="font-size:10pt">Fixing only the top two leaks was worth <b>$1.4M a year</b> on about $5M in revenue. That's <b>28% more</b>, on the same ad spend. All six came to $2.35M.</p></div>
+<div><h3>On your own funnel</h3><p style="font-size:10pt">In a five-step funnel where each step keeps 80% of people, lift just two steps to 88% and you get <b>about 21% more buyers from the same traffic.</b></p></div>
+</div>
+<table style="margin-top:14px"><tr><th>Your revenue</th><th class="n">About 21% more a year</th></tr>
+<tr><td>$500K</td><td class="n">≈ $105K</td></tr><tr><td>$1M</td><td class="n">≈ $210K</td></tr><tr><td>$5M</td><td class="n">≈ $1.05M</td></tr></table>
+<p style="font-size:8.5pt;color:var(--muted);margin-top:10px">An example, not a promise. Your audit puts real numbers on your own funnel. It's also why the audit starts at $500K: below that, there usually isn't $100,000 a year to find.</p>
+<div class="foot"><span>Revenue Recovery Audit™ · Sample</span><span>9</span></div></section>
 
 <!-- 8 CLOSE -->
 <section class="pg dark"><div class="ring"></div>
@@ -229,12 +286,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div>
     <p class="cap">What your report would look like</p>
     <h1 style="margin-top:14px">Your funnel, your numbers, <em>your fix list.</em></h1>
-    <p style="font-size:12pt;color:#cfc4b6;max-width:5.2in;margin-top:16px">Every audit gets a written report like this one, built on your own data, plus a 90-minute walk-through with me. If I don't find at least $100,000 a year you can recover, you don't pay.</p>
+    <p style="font-size:12pt;color:#cfc4b6;max-width:5.4in;margin-top:16px">This sample shows two fixes in full. Your report does that for every fix:</p>
+<ul class="gets" style="font-size:11pt;color:#e9e1d6;max-width:5.4in;padding-left:16px;margin:8px 0 0">
+<li>Your numbers against the benchmark for your funnel type, every leak given a dollar figure</li>
+<li>Every fix ranked by what it brings back, with the exact words, the schedule and who does it</li>
+<li>A phased 90-day plan, so you know which change moved the number</li>
+<li>A 90-minute walkthrough with me and your team, first moves agreed before we hang up</li>
+</ul>
+<p style="font-size:12pt;color:var(--champ);max-width:5.4in;margin-top:14px">If I don't find at least $100,000 a year you can recover, you don't pay.</p>
     <p style="margin-top:22px;font:400 14pt/1.3 var(--serif);color:var(--champ)">Apply for an audit call at marishalakhiani.com/apply</p>
   </div>
   <p style="font-size:8pt;color:#8f857b;margin:0">“Found” means the revenue the audit showed could be recovered, not a guaranteed result. Results vary by business. Only 4 audits a month.</p>
 </div>
-<div class="foot"><span>Revenue Recovery Audit™</span><span>8</span></div></section>
+<div class="foot"><span>Revenue Recovery Audit™</span><span>10</span></div></section>
 
 <!-- SNAPSHOT: audit 02 (used only as an image on the site, not in the PDF) -->
 <section class="pg snap02" id="snap02" style="display:none;height:auto;padding-bottom:.6in">
