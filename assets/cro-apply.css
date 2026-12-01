@@ -165,3 +165,27 @@ a.ap-snap:hover img{transform:rotate(0)}
 .ap-tip{margin-top:18px;font-size:15px;color:var(--muted)}
 @media (max-width:900px){.ap-wwrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.ap-leak li{grid-template-columns:92px 1fr 30px;font-size:13px}}
+
+/* v3 restructure */
+.ap-mewrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.ap-mephoto{margin:0}.ap-mephoto img{display:block;width:100%;height:auto}
+.ap-mephoto figcaption{margin-top:12px;color:var(--muted)}
+.ap-creds{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.ap-creds li{padding-left:18px;border-left:2px solid var(--cognac);font-size:17px;line-height:1.5;color:var(--ink-2)}
+.ap-creds b{display:block;font:400 clamp(22px,2vw,26px)/1.2 var(--serif);color:var(--ink)}
+.ap-mini{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid rgba(243,237,228,.18)}
+.ap-mini li{display:grid;grid-template-columns:48px 200px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(243,237,228,.18)}
+.ap-mini span{font:500 12px/1 var(--sans);letter-spacing:.14em;color:var(--champagne)}
+.ap-mini b{font:400 24px/1.1 var(--serif)}
+.ap-mini p{margin:0;color:var(--stone)}
+.ap-tl{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ap-tl li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(20,17,15,.12)}
+.ap-tl .n{font:400 26px/1 var(--serif);color:var(--cognac)}
+.ap-tl b{font:400 22px/1.2 var(--serif)}
+.ap-tl p{margin:4px 0 0;font-size:16px;color:var(--ink-2)}
+.ap-tl .w{font:500 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ap-gets{margin-top:26px}
+@media (max-width:900px){.ap-mewrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.ap-mini li{grid-template-columns:34px 1fr;gap:4px 12px}.ap-mini p{grid-column:2}
+ .ap-tl li{grid-template-columns:34px 1fr;gap:4px 12px}.ap-tl .w{grid-column:2;white-space:normal}}
+@media (max-width:640px){.case .ap-snap{display:none}.ap-spread img+img{display:none}.ap-spread{grid-template-columns:minmax(0,1fr)!important;max-width:260px}}
