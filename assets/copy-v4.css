@@ -1,0 +1,74 @@
+/* copy-v4: skimmable story layer. Uses the tokens from home.css; adds no new fonts or colours. */
+
+/* Bold lead line under each section headline: read these alone and you get the story */
+.bl{font:500 clamp(18px,1.6vw,21px)/1.5 var(--sans);color:var(--ink);margin-top:18px;max-width:640px}
+.dark .bl{color:#F6F0E7}
+.bl + .lead{margin-top:14px}
+.readtip{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cognac)}
+.readtip::before{content:"";width:22px;height:1px;background:currentColor}
+.dark .readtip{color:var(--champagne)}
+
+/* Short paragraphs: never a wall of text on a phone */
+.short p,.short li{max-width:640px}
+.short p + p{margin-top:14px}
+
+/* The math strip: one fix vs the fee vs the guarantee */
+.math{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid currentColor}
+.math li{padding:22px 24px 24px 0;border-bottom:1px solid var(--line)}
+.math li + li{padding-left:24px;border-left:1px solid var(--line)}
+.math b{display:block;font:300 clamp(40px,4.6vw,68px)/.95 var(--serif);letter-spacing:-.03em}
+.math span{display:block;margin-top:10px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.dark .math li,.promise .math li{border-color:rgba(255,255,255,.18)}
+.dark .math span{color:#C4BAAE}
+.dark .math b{color:var(--champagne)}
+.math-line{margin-top:18px;font:500 16px/1.55 var(--sans);color:var(--ink)}
+.dark .math-line{color:#F6F0E7}
+
+/* Guarantee block moved up under client results */
+.g-up{padding:clamp(64px,8vw,120px) 0}
+.g-up .big{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8vw,128px);line-height:.9;letter-spacing:-.04em}
+
+/* Case studies as proof of the belief */
+.case .case-lead{font:400 clamp(26px,2.6vw,38px)/1.15 var(--serif);color:#F6F0E7;margin-top:18px}
+.case .big.sm{font-size:clamp(52px,6vw,96px);margin-top:20px}
+
+/* Comparison: three cards, stack on phones */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--ink)}
+.cmp > div{padding:26px 26px 30px;border-bottom:1px solid var(--line)}
+.cmp > div + div{border-left:1px solid var(--line)}
+.cmp h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15}
+.cmp .cap{display:block;margin-bottom:10px;color:var(--muted);font-size:12px}
+.cmp ul{list-style:none;margin:16px 0 0;padding:0}
+.cmp li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--ink-2)}
+.cmp .win{background:var(--ink);color:#EDE6DC}
+.cmp .win .cap{color:var(--champagne)}
+.cmp .win li{color:#E2D9CE;border-color:rgba(255,255,255,.16)}
+.cmp .win h3{color:#F6F0E7}
+
+/* Who it's not for */
+.notfor{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.notfor li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;display:flex;gap:14px}
+.notfor li::before{content:"\00D7";color:var(--cognac);font-size:20px;line-height:1.2}
+.notfor b{font-weight:500}
+
+/* "Nobody argues with their own numbers" (home) */
+.turn .wrap{max-width:980px}
+.turn blockquote{font:400 clamp(34px,4.4vw,64px)/1.08 var(--serif);letter-spacing:-.015em;margin-top:22px}
+
+@media (max-width:760px){
+  .math{grid-template-columns:1fr}
+  .math li,.math li + li{padding:18px 0;border-left:0}
+  .cmp{grid-template-columns:1fr;border-top:0;gap:14px}
+  .cmp > div,.cmp > div + div{border:1px solid var(--line);padding:22px 20px 24px}
+  .cmp .win{border-color:var(--ink)}
+  .lead{font-size:17px}
+  .bl{font-size:18px}
+}
+
+/* Guarantee (cognac band) */
+.promise .bl{color:#fff;margin-left:auto;margin-right:auto}
+.promise .math{max-width:1000px;margin-left:auto;margin-right:auto;border-top-color:rgba(255,255,255,.45)}
+.promise .math span{color:#F5E3D3}
+.promise .math b{color:#fff}
+.promise .math li + li{border-left-color:rgba(255,255,255,.25)}
+.bl + .short{margin-top:12px}
