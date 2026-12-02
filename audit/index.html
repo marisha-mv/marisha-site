@@ -150,6 +150,93 @@
             #results-content > div > div { break-inside: avoid; }
         }
     </style>
+<style>
+/* copy-v4: skimmable intro, animated sample run, tiered ending, bridge */
+.v4-bl{font:500 18px/1.5 'DM Sans',system-ui,sans-serif;color:#14110F;margin:0 0 14px;max-width:560px}
+.v4-list{list-style:none;margin:0;padding:0;border-top:1px solid #e5ded4}
+.v4-list li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #e5ded4;font-size:16px;line-height:1.5;color:#39322C}
+.v4-list li b{color:#9C5B33;font-weight:600;font-size:13px;padding-top:3px;flex:none}
+.v4-run{background:#14110F;color:#EDE6DC;padding:22px 22px 20px;margin-bottom:20px}
+.v4-run .cap{font:600 11px/1.3 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#DDBF98}
+.v4-run-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.v4-run-top .live{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#B9AD9F}
+.v4-run-top .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#9C5B33;animation:v4pulse 1.1s ease-in-out infinite}
+.v4-win{background:#FAF7F2;border:1px solid #39322C;height:120px;position:relative;overflow:hidden;margin-bottom:16px}
+.v4-win .bar{height:18px;background:#e9e2d6;display:flex;align-items:center;gap:5px;padding:0 8px}
+.v4-win .bar i{width:6px;height:6px;border-radius:50%;background:#c9bfb2}
+.v4-win .pg{position:absolute;inset:18px 0 0;padding:12px 14px;transition:transform .6s cubic-bezier(.25,1,.5,1)}
+.v4-win .ln{height:8px;background:#e5ded4;margin-bottom:7px}
+.v4-win .ln.h{height:14px;width:62%;background:#cfc5b8}
+.v4-win .ln.s{width:80%}.v4-win .ln.t{width:45%}
+.v4-win .cta{display:inline-block;width:70px;height:16px;background:#14110F;margin-top:6px}
+.v4-win .cursor{position:absolute;width:14px;height:14px;border:2px solid #9C5B33;border-radius:50%;left:20%;top:60%;transition:left .8s cubic-bezier(.25,1,.5,1),top .8s cubic-bezier(.25,1,.5,1);opacity:0}
+.v4-win .scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#DDBF98,transparent);top:18px;opacity:0}
+.v4-win .flag{position:absolute;right:10px;padding:3px 7px;font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#9C5B33;color:#fff;opacity:0;transform:translateY(4px);transition:all .4s}
+.v4-win .snap{position:absolute;inset:18px 0 0;background:#fff;opacity:0;pointer-events:none}
+.v4-win .plan{position:absolute;inset:18px 0 0;background:#FAF7F2;padding:12px 14px;opacity:0;transition:opacity .4s}
+.v4-win .plan div{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.v4-win .plan b{font:italic 400 16px/1 'Cormorant',Georgia,serif;color:#9C5B33;width:18px}
+.v4-win .plan span{height:8px;background:#e5ded4;flex:1}
+.v4-win .plan em{width:34px;height:10px;background:#DDBF98;flex:none}
+.v4-run[data-s="1"] .scanline{opacity:1;animation:v4scan 1.6s linear infinite}
+.v4-run[data-s="2"] .cursor{opacity:1;left:62%;top:78%}
+.v4-run[data-s="2"] .pg{transform:translateY(-14px)}
+.v4-run[data-s="3"] .snap{animation:v4flash .5s ease-out}
+.v4-run[data-s="3"] .cursor{opacity:1;left:30%;top:42%}
+.v4-run[data-s="4"] .flag{opacity:1;transform:none}
+.v4-run[data-s="5"] .plan{opacity:1}
+.v4-steps{list-style:none;margin:0;padding:0}
+.v4-steps li{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:16px;line-height:1.4;color:#8E8378;transition:color .3s}
+.v4-steps li i{font:italic 400 17px/1 'Cormorant',Georgia,serif;color:#655B52;width:18px;flex:none}
+.v4-steps li.on{color:#F6F0E7}.v4-steps li.on i{color:#DDBF98}
+.v4-steps li.done{color:#B9AD9F}
+.v4-run .note{margin-top:12px;font-size:13px;color:#9C9186}
+@keyframes v4scan{from{top:18px}to{top:120px}}
+@keyframes v4flash{0%{opacity:.9}100%{opacity:0}}
+@keyframes v4pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.v4-run *{animation:none!important;transition:none!important}}
+.v4-bridge{margin-top:64px;padding-top:48px;border-top:1px solid rgba(20,17,15,.14)}
+.v4-bridge .eyebrow{font:600 11px/1.3 'DM Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#9C5B33;margin-bottom:14px}
+.v4-two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border:1px solid #e5ded4}
+.v4-two > div{padding:24px 24px 26px;background:#fff}
+.v4-two > div + div{background:#14110F;color:#EDE6DC}
+.v4-two h3{font-size:26px;margin-bottom:12px}
+.v4-two > div + div h3{color:#F6F0E7}
+.v4-two ul{list-style:none;margin:0;padding:0}
+.v4-two li{padding:9px 0;border-top:1px solid #e5ded4;font-size:16px;line-height:1.5}
+.v4-two > div + div li{border-color:rgba(255,255,255,.14);color:#E2D9CE}
+.v4-two .k{display:block;font:600 11px/1.3 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9C5B33;margin-bottom:8px}
+.v4-two > div + div .k{color:#DDBF98}
+.v4-math{margin-top:22px;font:500 17px/1.55 'DM Sans',sans-serif;color:#14110F;max-width:640px}
+.v4-tier{padding:32px 28px;margin-bottom:24px;border:1px solid #e5ded4;background:#fff}
+.v4-tier.big{background:#14110F;color:#EDE6DC;border-color:#14110F}
+.v4-tier .score{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;line-height:1}
+.v4-tier .score b{font:300 64px/.9 'Cormorant',Georgia,serif;letter-spacing:-.03em}
+.v4-tier .score span{font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8E8378}
+.v4-tier .tname{font:600 12px/1.3 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9C5B33;margin-bottom:18px}
+.v4-tier.big .tname{color:#DDBF98}
+.v4-tier h2{margin-bottom:12px}
+.v4-tier.big h2{color:#F6F0E7}
+.v4-tier p.t{font-size:16px;line-height:1.6;color:#39322C;max-width:620px;margin-bottom:10px}
+.v4-tier.big p.t{color:#E2D9CE}
+.v4-tier .m{font:500 16px/1.55 'DM Sans',sans-serif;color:#14110F;max-width:620px;margin:6px 0 22px}
+.v4-tier.big .m{color:#F6F0E7}
+.v4-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;background:#14110F;color:#fff}
+.v4-tier.big .v4-cta{background:#F3EDE4;color:#14110F}
+.v4-alt{display:inline-flex;align-items:center;min-height:44px;margin-left:18px;font:500 12px/1 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:inherit;border-bottom:1px solid currentColor}
+.v4-guides{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid #e5ded4;max-width:620px}
+.v4-guides a{display:flex;align-items:center;min-height:48px;padding:10px 0;line-height:1.4;border-bottom:1px solid #e5ded4;font-size:16px;color:#14110F;text-decoration:none}
+.v4-guides a::after{content:"\2192";margin-left:auto;color:#9C5B33;padding-left:12px}
+@media (max-width:760px){
+  .v4-two{grid-template-columns:1fr}
+  .v4-tier{padding:26px 20px}
+  .v4-alt{margin-left:0;margin-top:10px}
+  .v4-tier .row{display:flex;flex-direction:column;align-items:flex-start}
+  .v4-cta{width:100%;justify-content:center}
+  #screen-intro .text-lg{font-size:17px}
+  .au-next li,.au-trust p{font-size:15px}
+}
+</style>
 <link rel="stylesheet" href="/assets/mobile.css">
 </head>
 <body class="ml-tw bg-cream text-gray-900">
@@ -169,14 +256,34 @@
                 <div>
                     <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-6">Free · about 3 minutes · any website</p>
                     <h1 class="text-4xl lg:text-6xl leading-tight mb-6">See your website the way a <span class="text-bordeaux italic">stranger</span> does.</h1>
-                    <p class="text-lg text-gray-600 leading-relaxed mb-8">Type in your web address. In about 3 minutes you'll see what a new visitor understands in the first 5 seconds, whether your proof backs up your promises, where people get stuck, and whether your emails reach the inbox.</p>
-                    <div class="space-y-3 text-sm text-gray-700">
-                        <p class="flex gap-3"><span class="text-bordeaux font-bold">01</span> The 5-second stranger test, with your headline rewritten</p>
-                        <p class="flex gap-3"><span class="text-bordeaux font-bold">02</span> Your leaks, ranked and quoted from your own page</p>
-                        <p class="flex gap-3"><span class="text-bordeaux font-bold">03</span> Page speed, tracking, and whether your emails land in the inbox</p>
-                    </div>
+                    <p class="v4-bl">Type in your web address. In about 3 minutes you get a score out of 100 and a ranked fix list.</p>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">What you'll see:</p>
+                    <ul class="v4-list">
+                        <li><b>01</b><span>The 5-second stranger test, with your headline rewritten</span></li>
+                        <li><b>02</b><span>Your leaks, ranked and quoted from your own page</span></li>
+                        <li><b>03</b><span>Page speed, tracking, and whether your emails land in the inbox</span></li>
+                    </ul>
                     <p class="text-xs text-gray-500 italic mt-8">Benchmarked against $1B+ in client revenue and the top 10% of 41,000 analyzed landing pages.</p>
                     <div class="au-trust"><img fetchpriority="high" srcset="/img/portrait-480.jpg 480w, /img/portrait-800.jpg 800w, /img/portrait-1200.jpg 1200w, /img/portrait.jpg 2000w" sizes="(max-width: 640px) 44px, 44px" src="/img/portrait.jpg" alt="Marisha Lakhiani" width="44" height="44"><p><b>Built by Marisha Lakhiani.</b> I helped grow Mindvalley past $100M a year. This is the first pass I run before every Revenue Recovery Audit™.</p></div>
+                </div>
+
+                <div>
+<div class="v4-run" id="v4Run" data-s="0" aria-label="A sample run of the free website audit">
+                    <div class="v4-run-top"><span class="cap">Watch a sample run</span><span class="live">Demo</span></div>
+                    <div class="v4-win" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+                        <div class="pg"><div class="ln h"></div><div class="ln s"></div><div class="ln t"></div><span class="cta"></span><div class="ln s" style="margin-top:12px"></div><div class="ln"></div></div>
+                        <div class="scanline"></div><div class="cursor"></div><div class="snap"></div>
+                        <span class="flag" style="top:30px">Leak</span><span class="flag" style="top:62px;transition-delay:.25s">Leak</span>
+                        <div class="plan"><div><b>1</b><span></span><em></em></div><div><b>2</b><span></span><em></em></div><div><b>3</b><span></span><em></em></div></div>
+                    </div>
+                    <ol class="v4-steps">
+                        <li><i>1</i>Renders your site in a real browser, desktop and phone</li>
+                        <li><i>2</i>Walks it like a buyer, link by link</li>
+                        <li><i>3</i>Captures each step it sees</li>
+                        <li><i>4</i>Finds the leaks, quoted from your page</li>
+                        <li><i>5</i>Writes your action plan, with a dollar estimate from your numbers</li>
+                    </ol>
+                    <p class="note">An illustration of the steps. Your real report appears below the form.</p>
                 </div>
 
                 <div class="bg-white border border-gray-200 p-8 lg:p-10">
@@ -201,7 +308,19 @@
                         <ol class="au-next"><li>You type in your web address</li><li>It opens your site on desktop and phone, like a real buyer</li><li>Your report appears right here, ranked by what to fix first</li></ol>
                     </div>
                 </div>
+                </div>
             </div>
+            <div class="v4-bridge">
+                <p class="eyebrow">Outside and inside</p>
+                <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
+                <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
+                <div class="v4-two">
+                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li><li>Speed, tracking and email settings</li></ul></div>
+                    <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don't pay</li></ul></div>
+                </div>
+                <p class="v4-math">One fix in the sample was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.</p>
+            </div>
+            <div class="mt-8 flex flex-wrap gap-4 items-center"><a class="v4-cta" href="../apply/?utm_source=scan&utm_medium=intro&utm_campaign=site_scan_bridge" onclick="try{gtag('event','apply_click',{from:'intro_bridge'})}catch(e){}">Apply for an audit call</a><a class="v4-alt" href="../assets/sample-audit.pdf" target="_blank" rel="noopener" onclick="try{gtag('event','sample_click',{from:'intro_bridge'})}catch(e){}">See a sample audit</a></div>
         </section>
 
         <!-- SCREEN: SCANNING -->
@@ -435,6 +554,36 @@ function showApplyDock(score) {
         close.dataset.wired = '1';
         close.addEventListener('click', () => { dock.style.transform = 'translateY(100%)'; sessionStorage.setItem('applyDockDismissed', '1'); setTimeout(() => { dock.style.display = 'none'; }, 350); });
     }
+}
+
+// Ending tier: based on the same 0-100 score the report shows (same cut-offs as the verdict band).
+function tierBlock(score) {
+    const sc = `<div class="score"><b>${score}</b><span>/ 100</span></div>`;
+    if (score < 60) return `
+            <div class="v4-tier big">${sc}<p class="tname">Big leaks</p>
+                <h2 class="text-3xl lg:text-4xl">This is worth a full audit.</h2>
+                <p class="t">A score this low means the page itself is leaking. The full audit checks what happens after it, in your own numbers.</p>
+                <p class="m">One fix in the sample was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.</p>
+                <div class="row"><a class="v4-cta" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_big" onclick="try{gtag('event','apply_click',{from:'tier_big',score:${score}})}catch(e){}">Apply for an audit call</a><a class="v4-alt" href="../assets/sample-audit.pdf" target="_blank" rel="noopener" onclick="try{gtag('event','sample_click',{from:'tier_big',score:${score}})}catch(e){}">See a sample audit</a></div>
+            </div>`;
+    if (score < 80) return `
+            <div class="v4-tier">${sc}<p class="tname">Some leaks</p>
+                <h2 class="text-3xl lg:text-4xl">See what a full audit finds.</h2>
+                <p class="t">Your page is leaking in places. The full audit goes past the page into your ads, emails and follow-up, and puts a dollar figure on each leak.</p>
+                <p class="m">Read page 5 first: the top fix was worth $1.0M a year, the top two $1.4M.</p>
+                <div class="row"><a class="v4-cta" href="../assets/sample-audit.pdf" target="_blank" rel="noopener" onclick="try{gtag('event','sample_click',{from:'tier_some',score:${score}})}catch(e){}">Open the sample audit</a><a class="v4-alt" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_some" onclick="try{gtag('event','apply_click',{from:'tier_some',score:${score}})}catch(e){}">Apply for an audit call</a></div>
+            </div>`;
+    return `
+            <div class="v4-tier">${sc}<p class="tname">Healthy</p>
+                <h2 class="text-3xl lg:text-4xl">Your page holds up. Keep it sharp.</h2>
+                <p class="t">Start with the fixes above. These free guides cover the leaks that usually sit behind a healthy page.</p>
+                <ul class="v4-guides">
+                    <li><a href="../blog/webinar-show-up-rate.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Webinar show-up rate: why 72% of sign-ups don't show</a></li>
+                    <li><a href="../blog/post-webinar-email-sequence.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Post-webinar email sequence: the 7-day plan</a></li>
+                    <li><a href="../blog/emails-going-to-spam.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Why your emails go to spam, and how to fix it</a></li>
+                </ul>
+                <div class="row"><a class="v4-cta" href="../blog/">All free guides</a><a class="v4-alt" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_healthy" onclick="try{gtag('event','apply_click',{from:'tier_healthy',score:${score}})}catch(e){}">Apply for an audit call</a></div>
+            </div>`;
 }
 
 function renderResults(d) {
@@ -714,28 +863,18 @@ function renderResults(d) {
         </div>
         <div id="dollar-result"></div>
 
-        <!-- 10 · BRIDGE -->
+        <!-- 10 · YOUR TIER -->
         <div class="border-t border-bordeaux/20 pt-12 mb-8 reveal">
             <p class="text-base lg:text-lg text-gray-700 leading-relaxed max-w-2xl mb-8">${esc(a.closingNote)}</p>
-            <div class="bg-white border border-gray-200 p-8 lg:p-10">
-                <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-4">The Next Layer</p>
-                <h2 class="text-2xl lg:text-3xl mb-4">This scan reads your page. The audit reads your business.</h2>
-                ${d.overall >= 75 ? `
-                <p class="text-gray-600 leading-relaxed mb-4 max-w-2xl">Your page held up well, and that's exactly why the next look matters: a clean surface means the remaining leaks live where a scanner can't see. The page was the front door. The audit checks the plumbing:</p>
-                <div class="grid sm:grid-cols-2 gap-x-8 gap-y-2 mb-8 max-w-2xl text-sm text-gray-700">
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>Email sequence conversion &amp; abandonment follow-up</p>
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>Webinar &amp; call show-up rates</p>
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>Post-purchase retention &amp; churn patterns</p>
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>CAC by channel &amp; customer lifetime value</p>
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>Pricing architecture &amp; offer economics</p>
-                    <p class="flex gap-2"><span class="text-bordeaux font-bold">→</span>The ~97% who click but never buy</p>
-                </div>` : `
-                <p class="text-gray-600 leading-relaxed mb-8 max-w-2xl">The Revenue Recovery Audit™ goes where a scanner can't: your ad account, your email sequences, your checkout data, your follow-up numbers. It comes back with the dollar figure attached to each leak and the order to fix them in.</p>`}
-                <div class="flex flex-wrap gap-4 items-center">
-                    <a href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan" onclick="try{gtag('event','apply_click',{from:'scan_report',score:${d.overall}})}catch(e){}" class="btn-primary inline-block bg-bordeaux text-white px-10 py-5 font-bold uppercase tracking-[0.15em] text-sm">Apply for an audit call</a>
-                    <span class="text-sm text-gray-500">Free to apply. If we're not a fit, you keep this report and the plan.</span>
+            ${tierBlock(d.overall)}
+            <div class="v4-bridge">
+                <p class="eyebrow">Outside and inside</p>
+                <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
+                <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
+                <div class="v4-two">
+                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li><li>Speed, tracking and email settings</li></ul></div>
+                    <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don&#39;t pay</li></ul></div>
                 </div>
-                <p class="au-guar"><b>At least $100,000 found, or you don't pay.</b> I read every application myself and take 4 audits a month.</p>
             </div>
         </div>
     </div>`;
@@ -767,6 +906,16 @@ function renderResults(d) {
         }, { passive: true });
     }
 }
+</script>
+<script>
+(function(){var r=document.getElementById('v4Run');if(!r)return;var li=r.querySelectorAll('.v4-steps li'),i=0,t;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n){r.dataset.s=n;li.forEach(function(e,k){e.classList.toggle('on',k===n-1);e.classList.toggle('done',k<n-1)})}
+if(reduce){li.forEach(function(e){e.classList.add('done')});return}
+function step(){i=i%5+1;show(i);t=setTimeout(step,i===5?2600:1700)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t)step();else if(!e.isIntersecting&&t){clearTimeout(t);t=null}})}):null;
+if(io)io.observe(r);else step();
+})();
 </script>
 </body>
 </html>
