@@ -79,3 +79,21 @@
   .sc-body-sec .sc-map{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
   .sc-body-sec .sc-map .lm-stage ul{flex-wrap:wrap}
 }
+
+/* Phones: no grid column wider than the screen; tables fit; body-ish small print up to 16px */
+@media (max-width:760px){
+  .sec .wrap.two{grid-template-columns:minmax(0,1fr)}
+  .ptable{width:100%;table-layout:fixed}
+  .ptable th,.ptable td{overflow-wrap:anywhere}
+  .ap-tip,.sc-proof,.cro-micro,.sc-micro,.cro-reassure{font-size:16px !important}
+}
+@media (max-width:400px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats b{font-size:clamp(30px,9vw,40px)}
+  .stats div{padding-right:10px}
+  .stats div+div{padding-left:10px}
+}
+@media (max-width:380px){
+  .btn{letter-spacing:.1em;gap:12px;padding-left:20px;padding-right:20px;white-space:nowrap}
+  .btn::after{width:24px}
+}
