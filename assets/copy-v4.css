@@ -72,3 +72,10 @@
 .promise .math b{color:#fff}
 .promise .math li + li{border-left-color:rgba(255,255,255,.25)}
 .bl + .short{margin-top:12px}
+
+/* Scorecard: the stacked column was 400px wide on a 390px phone and clipped the questions */
+@media (max-width:1100px){.sc-body-sec .sc-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .sc-body-sec .sc-map{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .sc-body-sec .sc-map .lm-stage ul{flex-wrap:wrap}
+}
