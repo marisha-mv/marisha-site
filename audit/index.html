@@ -416,6 +416,28 @@ function finishSteps() {
     document.querySelectorAll('#scan-steps .scan-step').forEach(s => { s.classList.remove('on'); s.classList.add('done'); });
 }
 
+// -------- prefill from a DM link: /audit/?url=site.com&name=Sam --------
+// Instagram DMs send people here with their site already filled in, so only the email is left.
+(function () {
+    try {
+        const q = new URLSearchParams(location.search);
+        const u = (q.get('url') || '').trim().slice(0, 300);
+        const n = (q.get('name') || '').replace(/[^\p{L}\p{M}' -]/gu, '').trim().slice(0, 40);
+        if (!u) return;
+        const urlEl = document.getElementById('q_url'), nameEl = document.getElementById('q_firstName'), emailEl = document.getElementById('q_email');
+        if (urlEl) urlEl.value = u;
+        if (nameEl && n) nameEl.value = n;
+        const target = (nameEl && !nameEl.value) ? nameEl : emailEl;
+        if (target) {
+            window.addEventListener('load', function () {
+                target.scrollIntoView({ block: 'center' });
+                try { target.focus({ preventScroll: true }); } catch (e) {}
+            });
+        }
+        try { if (typeof gtag === 'function') gtag('event', 'scan_prefilled', { source: q.get('utm_source') || '' }); } catch (e) {}
+    } catch (e) {}
+})();
+
 // -------- kickoff --------
 async function startScan() {
     const url = document.getElementById('q_url').value.trim();
