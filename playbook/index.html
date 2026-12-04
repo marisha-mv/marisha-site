@@ -14,7 +14,7 @@ gtag('config', 'G-LSN4H7Q0SC');
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Claude Code Playbook | Marisha Lakhiani</title>
-<meta name="description" content="The Claude Code Playbook: how I use AI agents to run marketing, step by step, and how to get the most out of Claude. Includes the six free marketing skills I actually use.">
+<meta name="description" content="The Claude Code Playbook: how I use AI agents to run marketing, step by step, and the habits that get real work out of Claude. Includes the six free marketing skills I actually use.">
 <meta property="og:title" content="The Claude Code Playbook | Marisha Lakhiani">
 <meta property="og:description" content="How I use AI agents to run marketing, step by step. Now with the six free marketing skills I actually use.">
 <link rel="canonical" href="https://marishalakhiani.com/playbook/">
@@ -32,7 +32,6 @@ gtag('config', 'G-LSN4H7Q0SC');
   body{font-family:'DM Sans',system-ui,sans-serif;background:#F3EDE4;color:#14110F;-webkit-font-smoothing:antialiased;line-height:1.55}
   .kicker{font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#9C5B33}
   .mini{margin-top:14px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#7C7066}
-  /* ticker (same as /skills) */
   .ticker{background:#14110F;color:#FAF7F2;overflow:hidden;padding:9px 0}
   .ticker-track{display:flex;width:max-content;animation:tk 30s linear infinite}
   .ticker-track span{font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;padding-right:20px}
@@ -57,6 +56,7 @@ gtag('config', 'G-LSN4H7Q0SC');
 </script>
 </head>
 <body class="ml-lb pb">
+<div class="pb-progress" aria-hidden="true"><i></i></div>
 <header class="ml-top"><div class="ml-wrap">
 <a class="ml-mono" href="/" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
 <nav aria-label="Main"><ul><li><a href="/apply/">The Audit</a></li><li><a href="/checklist/">Free Scorecard</a></li><li><a href="/audit/">Free Website Audit</a></li><li><a href="/blog/">Guides</a></li></ul></nav>
@@ -70,143 +70,111 @@ gtag('config', 'G-LSN4H7Q0SC');
 <main>
 
 <!-- ============ HERO ============ -->
-<header class="pb-hero pb-wrap">
-  <div class="kicker">Free guide · Claude Code</div>
-  <h1>The Claude Code <em>Playbook</em></h1>
-  <p class="sub">How I use AI agents to run marketing, <b>step by step:</b> set it up, get the most out of it, then build and publish your first tool.</p>
-  <p class="pb-new"><i>New</i><span>Now includes the six free marketing skills I actually use.</span></p>
-  <div class="cta-row">
-    <a class="btn" href="#skills">Get the six skills</a>
-    <a class="btn ghost" href="#installation">Start with setup</a>
+<header class="pb-wrap pb-hero">
+  <div>
+    <div class="kicker">The Claude Code Playbook · Free</div>
+    <h1>Get real work out of <em>Claude</em></h1>
+    <p class="sub">How I use AI agents to run marketing, step by step. Plus the six marketing skills I actually use, free to download.</p>
+    <div class="pb-have">
+      <span class="pb-lbl">In about 10 minutes you'll have</span>
+      <ul>
+        <li><b>Claude Code installed</b> and logged in</li>
+        <li><b>The habits</b> that make it do real work, not just chat</li>
+        <li><b>Six marketing skills</b> running on your own numbers</li>
+      </ul>
+    </div>
+    <div class="cta-row">
+      <a class="btn pb-dl" href="/skills/marketing-skill-pack.zip" download>Download the six skills</a>
+      <a class="btn ghost" href="#habits">Read the playbook</a>
+    </div>
+    <p class="mini">Free · .zip · Written for founders and marketers, not engineers</p>
   </div>
-  <p class="mini">Free · 10 sections · Written for founders and marketers, not engineers</p>
+  <div class="pb-visual">
+    <div class="pb-arch"><img srcset="/img/floor-480.jpg 480w, /img/floor.jpg 1000w" sizes="(max-width: 900px) 340px, 440px" width="1000" height="1500" src="/img/floor.jpg" alt="Marisha Lakhiani" fetchpriority="high"></div>
+    <div class="pb-term" aria-hidden="true">
+      <div class="t"><i></i><i></i><i></i></div>
+      <span class="c">~/.claude/skills/</span><br>
+      <span class="d">funnel-leak-finder/</span><br>
+      offer-sharpener/<br>
+      hook-and-ad-writer/<br>
+      landing-page-critic/<br>
+      masterclass-funnel-architect/<br>
+      content-teardown-writer/
+    </div>
+  </div>
 </header>
 
-<!-- ============ CONTENTS ============ -->
-<nav class="pb-toc" aria-label="What's inside">
+<!-- ============ THE SIX SKILLS (the gift, first) ============ -->
+<section class="pb-band" id="skills">
   <div class="pb-wrap">
-    <div class="kicker">What's inside</div>
-    <ol>
-      <li><a href="#installation"><span class="n">01</span><span class="t">Set up Claude Code</span></a></li>
-      <li><a href="#what-is-claude"><span class="n">02</span><span class="t">How Claude Code works</span></a></li>
-      <li class="hl"><a href="#get-the-most"><span class="n">03</span><span class="t">Get the most out of Claude</span><span class="tag">Core</span></a></li>
-      <li><a href="#prompting"><span class="n">04</span><span class="t">Prompting that works</span></a></li>
-      <li><a href="#framework"><span class="n">05</span><span class="t">Pick what to build</span></a></li>
-      <li><a href="#building"><span class="n">06</span><span class="t">Build your first tool</span></a></li>
-      <li><a href="#publishing"><span class="n">07</span><span class="t">Publish it</span></a></li>
-      <li class="hl"><a href="#skills"><span class="n">08</span><span class="t">The six skills I actually use</span><span class="tag">Free</span></a></li>
-      <li><a href="#examples"><span class="n">09</span><span class="t">What you can build</span></a></li>
-      <li><a href="#cheat-sheet"><span class="n">10</span><span class="t">Cheat sheet</span></a></li>
-    </ol>
-  </div>
-</nav>
+    <div class="kicker">Free skill pack · Start here</div>
+    <h2 class="pb-h">The six skills I <em>actually use</em></h2>
+    <p class="lead"><b>The gift first.</b> These are the actual AI skills I use to find and fix the revenue hiding inside a business, packaged so you can run them yourself in Claude Code. No Claude Code yet? The copy-paste prompts work in any AI.</p>
 
-<!-- compact sticky section nav -->
-<nav class="pb-jump" aria-label="Jump to section"><div class="in">
-  <a href="#installation">01 Setup</a><a href="#what-is-claude">02 How it works</a><a href="#get-the-most">03 Get the most</a><a href="#prompting">04 Prompting</a><a href="#framework">05 What to build</a><a href="#building">06 Build</a><a href="#publishing">07 Publish</a><a href="#skills">08 Six skills</a><a href="#examples">09 Ideas</a><a href="#cheat-sheet">10 Cheat sheet</a>
-</div></nav>
-
-<!-- ============ 01 SETUP ============ -->
-<section class="pb-sec" id="installation">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">01</span><div><div class="kicker">Section 01 · Setup</div><h2 class="pb-h">Set up <em>Claude Code</em></h2></div></div>
-    <p class="pb-lead"><b>One install command, one login.</b> You only do this once.</p>
-
-    <h3 class="pb-h3">What you'll need</h3>
-    <ul class="pb-rules">
-      <li><span class="k">1</span><span><b>A Mac, Windows or Linux computer.</b> Claude Code runs in your terminal.</span></li>
-      <li><span class="k">2</span><span><b>A Claude subscription or an Anthropic Console account.</b> You log in with it the first time you start Claude Code.</span></li>
-    </ul>
-
-    <h3 class="pb-h3"><span class="step">Step 1</span>Open your terminal</h3>
-    <p><b>The terminal is where you talk to Claude Code.</b> It's a text-based window where you type commands.</p>
-    <div class="pb-two">
-      <div class="pb-card"><div class="lbl">Mac</div><ol><li>Press <code>Command + Space</code> to open Spotlight.</li><li>Type "Terminal" and press Enter.</li><li>A black or white window opens. That's your terminal.</li></ol></div>
-      <div class="pb-card"><div class="lbl">Windows</div><ol><li>Search for "PowerShell" or "Windows Terminal" in the Start menu.</li><li>Open it. Your prompt shows <code>PS C:\</code> when you're in PowerShell.</li></ol></div>
+    <div class="pb-sk">
+      <div class="first"><span class="start">Start here</span><div class="n">01</div><h3>Funnel Leak Finder</h3><p>Point it at your numbers → a ranked list of where you're leaking revenue, in dollars, with the fix for each.</p></div>
+      <div><div class="n">02</div><h3>Offer Sharpener</h3><p>Scores your offer on the value equation and rebuilds the weak parts: promise, proof, guarantee, price and name.</p></div>
+      <div><div class="n">03</div><h3>Hook &amp; Ad Writer</h3><p>Generates and <em>scores</em> ad creative (video scripts plus static and paid-social copy) on a 14-point rubric before you spend.</p></div>
+      <div><div class="n">04</div><h3>Landing Page Critic</h3><p>A prioritized CRO teardown of any page: the biggest leaks first, each with the reason and a rewrite.</p></div>
+      <div><div class="n">05</div><h3>Masterclass Funnel Architect</h3><p>Designs or audits a webinar/masterclass funnel end to end: page, script, emails and offer.</p></div>
+      <div><div class="n">06</div><h3>Content &amp; Teardown Writer</h3><p>Writes a sharp, teachable teardown post or newsletter that reads like one operator talking to another.</p></div>
     </div>
 
-    <h3 class="pb-h3"><span class="step">Step 2</span>Install Claude Code</h3>
-    <p><b>Paste the command for your system and press Enter.</b> This is Anthropic's recommended native installer. It shows no progress while it downloads, and it keeps itself updated in the background.</p>
-    <div class="pb-code"><div class="bar">Mac, Linux, WSL</div><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
-    <div class="pb-code"><div class="bar">Windows PowerShell</div><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
-    <p><b>Then open a new terminal window and check it worked:</b></p>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code>claude --version</code></pre></div>
-    <p>A version number means you're installed. If the terminal says <code>claude</code> isn't found, the install folder isn't on your PATH yet: Anthropic's <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener">install troubleshooting page</a> walks you through the fix.</p>
-    <div class="pb-note"><div class="lbl">Other ways to install</div><p>Homebrew on a Mac: <code>brew install --cask claude-code</code>. WinGet on Windows: <code>winget install Anthropic.ClaudeCode</code>. Neither auto-updates, so upgrade them yourself now and then. On Windows, installing <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> is recommended.</p></div>
+    <div class="cta-row">
+      <a class="btn pb-dl" href="/skills/marketing-skill-pack.zip" download>Download the pack (.zip)</a>
+      <a class="btn ghost" href="/skills/#prompts">Use the prompts</a>
+    </div>
 
-    <h3 class="pb-h3"><span class="step">Step 3</span>Start it and log in</h3>
-    <p><b>Go to a project folder and type <code>claude</code>:</b></p>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-project
-claude</code></pre></div>
-    <p>Claude Code asks you to log in on first use. Once you're in, you're ready to go.</p>
-    <div class="pb-note"><div class="lbl">Prefer an app?</div><p>Claude Code also runs in the Claude desktop app (the <b>Code</b> tab, paid subscription required), in VS Code and JetBrains, and in the browser at claude.ai/code. Everything in this playbook works the same way; the terminal is simply the full-featured version.</p></div>
+    <div class="pb-inst" aria-label="Install in three lines">
+      <div><span class="n">01</span>Unzip the pack and copy any skill folder into <code>~/.claude/skills/</code></div>
+      <div><span class="n">02</span>Start a new Claude Code session. (Not installed yet? <a href="#installation">Setup takes three steps.</a>)</div>
+      <div><span class="n">03</span>Invoke it by name: type <code>/funnel-leak-finder</code>, or just ask <b>"run the funnel leak finder on these numbers."</b></div>
+    </div>
+    <p class="pb-start"><b>Start with the Funnel Leak Finder.</b> Point it at your numbers and it ranks where you're leaking revenue, in dollars, so you know which of the other five to run next.</p>
   </div>
 </section>
 
-<!-- ============ 02 HOW IT WORKS ============ -->
-<section class="pb-sec" id="what-is-claude">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">02</span><div><div class="kicker">Section 02 · The tool</div><h2 class="pb-h">How Claude Code <em>works</em></h2></div></div>
-    <p class="pb-lead"><b>An AI assistant that works inside a folder on your computer.</b> It can read your files, write and edit them, run commands and build entire applications for you.</p>
+<!-- mobile/tablet section bar -->
+<nav class="pb-jump" aria-label="Jump to section"><div class="in">
+  <a href="#habits">10 habits</a><a href="#prompt-library">Prompts</a><a href="#installation">Setup</a><a href="#what-is-claude">How it works</a><a href="#prompting">Prompting</a><a href="#framework">What to build</a><a href="#building">Build</a><a href="#publishing">Publish</a><a href="#examples">Ideas</a><a href="#cheat-sheet">Cheat sheet</a>
+</div></nav>
 
-    <h3 class="pb-h3">How it's different from ChatGPT</h3>
-    <p>ChatGPT lives in a browser window. Claude Code:</p>
-    <ul class="pb-rules">
-      <li><span class="k">1</span><span><b>Has access to your files.</b> It can read your documents, images, PDFs and data files.</span></li>
-      <li><span class="k">2</span><span><b>Writes and edits files.</b> It creates real files on your computer.</span></li>
-      <li><span class="k">3</span><span><b>Runs commands.</b> It can execute code, run tests and deploy applications.</span></li>
-      <li><span class="k">4</span><span><b>Understands the whole project,</b> not just the last message.</span></li>
-      <li><span class="k">5</span><span><b>Works with real tools.</b> Git, npm, Python, databases, APIs and more, plus the apps you connect it to (section 03).</span></li>
-    </ul>
-    <div class="pb-note"><div class="lbl">The one thing to understand</div><p>Every session starts with a fresh memory. What carries over between sessions is what you write down: your <code>CLAUDE.md</code> file and Claude's own memory notes. That's why section 03 starts there.</p></div>
-
-    <h3 class="pb-h3">The basic interface</h3>
-    <p>Run <code>claude</code> in your terminal and you enter an interactive session:</p>
-    <div class="pb-code"><div class="bar">Claude Code session</div><pre><code><span class="cm"># Navigate to your project folder first</span>
-cd ~/Desktop/my-project
-
-<span class="cm"># Start Claude Code</span>
-claude
-
-<span class="cm"># Now you're in an interactive session</span>
-<span class="pr">&gt;</span> <span class="st">Build me a landing page for a fitness app</span>
-
-<span class="cm"># Claude will read your files, understand the context,</span>
-<span class="cm"># and start building...</span></code></pre></div>
-    <p>Type <code>/</code> to see every command, <code>@</code> to point at a file, and press <code>Esc</code> to stop Claude mid-step. The full list is in the <a href="#cheat-sheet">cheat sheet</a>.</p>
-  </div>
-</section>
-
-<!-- ============ 03 GET THE MOST ============ -->
-<section class="pb-sec pb-core" id="get-the-most">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">03</span><div><div class="kicker">Section 03 · The core</div><h2 class="pb-h">Get the most out of <em>Claude</em></h2></div></div>
-    <p class="pb-lead"><b>Installing Claude Code takes minutes. Getting great work out of it is a handful of habits.</b> Each one below: what it is, when to use it, and a marketing example.</p>
-
-    <ol class="pb-mini-toc">
-      <li><a href="#t-claudemd">Standing instructions: CLAUDE.md</a></li>
-      <li><a href="#t-memory">Memory across sessions</a></li>
-      <li><a href="#t-skills">Skills</a></li>
-      <li><a href="#t-plan">Plan first, then build</a></li>
-      <li><a href="#t-context">Give it context, not just instructions</a></li>
-      <li><a href="#t-check">Make it check its own work</a></li>
-      <li><a href="#t-parallel">Subagents and parallel work</a></li>
-      <li><a href="#t-mcp">Connect your tools (MCP)</a></li>
-      <li><a href="#t-sessions">Managing long sessions</a></li>
-      <li><a href="#t-autonomy">Let it work, stay in control</a></li>
-      <li><a href="#t-workflow">A workflow that works</a></li>
+<div class="pb-layout">
+  <aside class="pb-rail" aria-label="Contents">
+    <div class="kicker" style="margin-bottom:12px">Contents</div>
+    <ol>
+      <li><a href="#habits"><span>01</span>The 10 habits</a></li>
+      <li><a href="#prompt-library"><span>02</span>Prompt library</a></li>
+      <li><a href="#installation"><span>03</span>Set up</a></li>
+      <li><a href="#what-is-claude"><span>04</span>How it works</a></li>
+      <li><a href="#prompting"><span>05</span>Prompting</a></li>
+      <li><a href="#framework"><span>06</span>What to build</a></li>
+      <li><a href="#building"><span>07</span>Build your first tool</a></li>
+      <li><a href="#publishing"><span>08</span>Publish it</a></li>
+      <li><a href="#examples"><span>09</span>What you can build</a></li>
+      <li><a href="#cheat-sheet"><span>10</span>Cheat sheet</a></li>
     </ol>
+    <a class="dl pb-dl" href="/skills/marketing-skill-pack.zip" download>Download the six skills</a>
+  </aside>
 
-    <!-- 3.1 -->
-    <article class="pb-tip" id="t-claudemd">
-      <h3 class="pb-h3"><span class="step">3.1</span>Standing instructions: <em>CLAUDE.md</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>A plain text file Claude reads at the start of every session. Put one in a project folder (<code>./CLAUDE.md</code>) for that project, or in <code>~/.claude/CLAUDE.md</code> for rules that apply to everything you do.</dd></div>
-        <div><dt>Use it when</dt><dd>You catch yourself repeating the same instruction: your brand voice, a banned phrase, where the files live, what "done" means.</dd></div>
-        <div><dt>Marketing example</dt><dd>Every piece of copy Claude writes should follow your voice and never use em dashes. Write it once in CLAUDE.md instead of in every prompt.</dd></div>
-      </dl>
-      <p><b>Let Claude write the first draft.</b> Run <code>/init</code> inside a project and it creates a starting CLAUDE.md from what it finds (or suggests improvements if you already have one). Then add what Claude can't discover on its own. Open and edit it any time with <code>/memory</code>, or just say "add this to CLAUDE.md."</p>
-      <div class="pb-code"><div class="bar">CLAUDE.md</div><pre><code><span class="kw"># Project: Fitness Coaching Website</span>
+  <div class="pb-content">
+
+<!-- ============ 01 THE 10 HABITS ============ -->
+<section class="pb-sec" id="habits">
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">01</span><div><div class="kicker">The core</div><h2 class="pb-h">The 10 habits that get <em>real work</em> out of Claude</h2></div></div>
+  <p class="pb-lead"><b>Installing Claude Code takes minutes. Getting great work out of it is a handful of habits.</b> Tap any habit for what it is, when to use it, and a marketing example.</p>
+
+  <div class="pb-habits" id="get-the-most">
+    <details class="pb-habit" id="t-claudemd">
+      <summary><span class="hn">01</span><span class="ht">Write standing instructions once</span><span class="hx" aria-hidden="true"></span><span class="hs">A CLAUDE.md file Claude reads at the start of every session.</span><span class="hc"><span class="pb-chip">/init</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>A plain text file Claude reads at the start of every session. Put one in a project folder (<code>./CLAUDE.md</code>) for that project, or in <code>~/.claude/CLAUDE.md</code> for rules that apply to everything you do.</dd></div>
+          <div><dt>Use it when</dt><dd>You catch yourself repeating the same instruction: your brand voice, a banned phrase, where the files live, what "done" means.</dd></div>
+          <div><dt>Marketing example</dt><dd>Every piece of copy should follow your voice and never use em dashes. Write it once in CLAUDE.md instead of in every prompt.</dd></div>
+        </dl>
+        <p><b>Let Claude write the first draft.</b> Run <code>/init</code> in a project and it creates a starting CLAUDE.md from what it finds (or suggests improvements to the one you have). Edit it any time with <code>/memory</code>, or say "add this to CLAUDE.md." Anthropic recommends keeping each file under about 200 lines: only write down what Claude couldn't work out by reading your files.</p>
+        <div class="pb-code"><div class="bar">CLAUDE.md</div><pre><code><span class="kw"># Project: Fitness Coaching Website</span>
 
 <span class="kw">## Brand Voice</span>
 - Motivational but not cheesy
@@ -228,229 +196,293 @@ claude
 - /assets/logo.png             <span class="cm">Company logo</span>
 - /data/testimonials.json      <span class="cm">Customer testimonials</span>
 - /content/copy.md             <span class="cm">Approved marketing copy</span></code></pre></div>
-      <div class="pb-note"><div class="lbl">Keep it short</div><p>Anthropic recommends keeping each CLAUDE.md under about 200 lines. Every line is read on every task, so only write down what Claude couldn't work out by reading your files.</p></div>
-    </article>
-
-    <!-- 3.2 -->
-    <article class="pb-tip" id="t-memory">
-      <h3 class="pb-h3"><span class="step">3.2</span>Memory <em>across sessions</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Alongside CLAUDE.md (which you write), Claude keeps its own notes, called auto memory, from your corrections and preferences. It's on by default and stored per project on your machine in <code>~/.claude/projects/&lt;project&gt;/memory/</code>.</dd></div>
-        <div><dt>Use it when</dt><dd>You correct something once and never want to correct it again. Say "remember that..." and Claude saves it.</dd></div>
-        <div><dt>Marketing example</dt><dd>"Remember that our webinar is pre-recorded, so never call it live." Next week's session already knows.</dd></div>
-      </dl>
-      <p><b>Everything is plain text you can read and edit.</b> Run <code>/memory</code> to browse what Claude has saved, edit your CLAUDE.md files, or switch auto memory off.</p>
-    </article>
-
-    <!-- 3.3 -->
-    <article class="pb-tip" id="t-skills">
-      <h3 class="pb-h3"><span class="step">3.3</span><em>Skills</em>: reusable expertise</h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>A folder with a <code>SKILL.md</code> file inside: instructions for one job, plus a short description of when to use it. Personal skills live in <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code> and work in all your projects. Project skills live in <code>.claude/skills/</code> inside that project.</dd></div>
-        <div><dt>Use it when</dt><dd>You do the same kind of job again and again and want it done your way every time, not reinvented from a blank prompt.</dd></div>
-        <div><dt>Marketing example</dt><dd>A Landing Page Critic skill that always scores a page the same way, biggest leaks first, with a rewrite for each.</dd></div>
-      </dl>
-      <p><b>Two ways a skill runs.</b> Claude loads it on its own when your request matches the skill's description, or you call it directly by typing <code>/</code> and its name, like <code>/funnel-leak-finder</code>. New skills are picked up in the current session; if one doesn't show, run <code>/reload-skills</code>. Type <code>/skills</code> to see what's installed.</p>
-      <p class="pb-cta-line"><a href="#skills">Get my six marketing skills, free →</a></p>
-    </article>
-
-    <!-- 3.4 -->
-    <article class="pb-tip" id="t-plan">
-      <h3 class="pb-h3"><span class="step">3.4</span>Plan first, <em>then</em> build</h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Plan mode. Claude reads, researches and writes a plan, but doesn't edit anything until you approve it. Press <code>Shift+Tab</code> to cycle into it, or start a message with <code>/plan</code>.</dd></div>
-        <div><dt>Use it when</dt><dd>The task is big, touches lots of files, or you're not sure what you want yet.</dd></div>
-        <div><dt>Marketing example</dt><dd><code>/plan rebuild the webinar registration page around the new offer</code>. You review the plan, push back, then let it build.</dd></div>
-      </dl>
-      <p><b>Not sure what you want? Have Claude interview you.</b> Anthropic's own docs suggest exactly this. Then start a fresh session to build from the brief, so the build begins with a clean slate and a written definition of done.</p>
-      <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="pr">&gt;</span> <span class="st">I want to relaunch our webinar funnel but haven't thought it through yet. Interview me until you could write the brief, then write it to BRIEF.md.</span></code></pre></div>
-    </article>
-
-    <!-- 3.5 -->
-    <article class="pb-tip" id="t-context">
-      <h3 class="pb-h3"><span class="step">3.5</span>Give it context, <em>not just instructions</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Handing Claude the real thing instead of describing it: your actual numbers, an example of output you love, the page you're reacting to.</dd></div>
-        <div><dt>Use it when</dt><dd>Always. Most "it built the wrong thing" moments come from information Claude couldn't see.</dd></div>
-        <div><dt>Marketing example</dt><dd>Instead of "my ads aren't converting," paste last month's ad export and your three best-performing hooks.</dd></div>
-      </dl>
-      <p><b>Three ways to hand it over:</b> type <code>@</code> and a file path to include that file, paste a screenshot straight into the prompt (<code>Ctrl+V</code>), or pipe a file in from your terminal with <code>cat data.csv | claude -p "summarize this"</code>.</p>
-      <div class="pb-vs">
-        <div class="bad"><div class="lbl">Before</div><p>"Write me some email subject lines"</p></div>
-        <div class="good"><div class="lbl">After</div><p>"Read <code>@data/campaign-results.csv</code> and <code>@content/brand-voice.md</code>. Our three best subject lines are in the top rows. Write 10 subject lines for the Friday sale in the same voice, aimed at people who opened but didn't buy last time. No em dashes. Rank them and say why the top 3 should win."</p></div>
       </div>
-      <p><b>Tell it the size of the job.</b> Claude tends to build the smallest thing that satisfies a request. If you want the fuller version, say so: "be ambitious: mobile layout, empty states, the form wired up, not just the hero."</p>
-    </article>
+    </details>
 
-    <!-- 3.6 -->
-    <article class="pb-tip" id="t-check">
-      <h3 class="pb-h3"><span class="step">3.6</span>Make it <em>check its own work</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Giving Claude something it can run that comes back pass or fail, so it can close the loop itself instead of stopping when the work merely looks done.</dd></div>
-        <div><dt>Use it when</dt><dd>Anything you'd otherwise have to check by hand. If you skip this, you become the test suite.</dd></div>
-        <div><dt>Marketing example</dt><dd>"After you build the page, check every link works and there's no sideways scrolling on a phone. Show me the output." With a browser connected, Claude can also screenshot the page next to the mockup.</dd></div>
-      </dl>
-      <p><b>Ask for evidence, not reassurance.</b> "All done" tells you very little. Ask for the command it ran and its output, or the screenshot.</p>
-      <p><b>Get a second opinion from a fresh pair of eyes.</b> A reviewer that didn't watch the work being done isn't swayed by the reasoning behind it. Ask for one, and tell it what matters, because a reviewer asked to find problems will always find something:</p>
-      <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="pr">&gt;</span> <span class="st">Use a subagent to review the new landing page against BRIEF.md. Check every requirement is there. Report only gaps that would hurt conversion, skip style nitpicks.</span></code></pre></div>
-    </article>
-
-    <!-- 3.7 -->
-    <article class="pb-tip" id="t-parallel">
-      <h3 class="pb-h3"><span class="step">3.7</span>Subagents and <em>parallel work</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Helpers Claude can spin up, each with its own separate context, that work on part of a task at the same time and report back a summary.</dd></div>
-        <div><dt>Use it when</dt><dd>Independent pieces of research, several drafts you want compared, or noisy work you don't want cluttering your main conversation. Each helper costs extra usage, so save it for work that's genuinely parallel.</dd></div>
-        <div><dt>Marketing example</dt><dd>Three headline angles written independently, then compared and combined.</dd></div>
-      </dl>
-      <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="pr">&gt;</span> <span class="st">Using three separate subagents in parallel, write a homepage headline from three angles: the pain, the outcome, and the mechanism. Then compare them, pick the strongest, and write a final version that borrows the best of the other two.</span></code></pre></div>
-      <p><b>Make your own specialists.</b> Ask Claude to create a subagent for a recurring role (for example, a reviewer that can read but not edit). They're saved as files in <code>.claude/agents/</code> for one project or <code>~/.claude/agents/</code> for all of them, and you call them by name: "use the reviewer subagent on this page."</p>
-    </article>
-
-    <!-- 3.8 -->
-    <article class="pb-tip" id="t-mcp">
-      <h3 class="pb-h3"><span class="step">3.8</span>Connect <em>your tools</em> (MCP)</h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>MCP (Model Context Protocol) is an open standard that connects Claude Code to the apps you already use, so it works on your real data instead of whatever you paste in.</dd></div>
-        <div><dt>Use it when</dt><dd>The information lives in another tool: your docs, your CRM, your project boards.</dd></div>
-        <div><dt>Marketing example</dt><dd>Claude reads the campaign brief in Google Drive or Notion, checks the CRM, and drafts the follow-up emails in Gmail for you to review.</dd></div>
-      </dl>
-      <p><b>Adding one is a single command.</b> Here's Notion, straight from Anthropic's docs:</p>
-      <div class="pb-code"><div class="bar">Terminal</div><pre><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre></div>
-      <p>Then type <code>/mcp</code> inside Claude Code to sign in and check each connection's status. <code>claude mcp list</code> in your terminal shows everything you've connected.</p>
-      <div class="pb-note"><div class="lbl">Only connect what you trust</div><p>Anthropic's guidance: verify you trust a server before connecting it. Servers that pull in outside content can carry hidden instructions.</p></div>
-    </article>
-
-    <!-- 3.9 -->
-    <article class="pb-tip" id="t-sessions">
-      <h3 class="pb-h3"><span class="step">3.9</span>Managing <em>long sessions</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Keeping each conversation focused. Everything in a session is re-read on every turn, so old, unrelated history makes answers worse and costs more.</dd></div>
-        <div><dt>Use it when</dt><dd>You switch tasks, the session has wandered, or you've corrected the same thing twice.</dd></div>
-        <div><dt>Marketing example</dt><dd>Finished the ad copy, now moving to the email sequence? <code>/clear</code> and start the new task clean.</dd></div>
-      </dl>
-      <ul class="pb-rules">
-        <li><span class="k">›</span><span><b><code>/clear</code></b> starts a fresh conversation. Do it between unrelated tasks. <code>/clear ad-copy</code> labels the old one so you can find it again.</span></li>
-        <li><span class="k">›</span><span><b><code>/compact</code></b> summarizes the conversation so far to free up space. Add a focus: <code>/compact keep the final headlines and the brief</code>. Claude also compacts automatically when it needs to.</span></li>
-        <li><span class="k">›</span><span><b>Two strikes rule.</b> Corrected it twice and it's still wrong? <code>/clear</code> and write one better prompt that includes what you learned.</span></li>
-        <li><span class="k">›</span><span><b>Come back later.</b> <code>claude -c</code> continues your most recent conversation; <code>/resume</code> lets you pick an older one.</span></li>
-        <li><span class="k">›</span><span><b>Keep a running notes file.</b> For multi-day projects, ask Claude to keep a NOTES.md of decisions and next steps. Any fresh session can pick up from it.</span></li>
-      </ul>
-    </article>
-
-    <!-- 3.10 -->
-    <article class="pb-tip" id="t-autonomy">
-      <h3 class="pb-h3"><span class="step">3.10</span>Let it work, <em>stay in control</em></h3>
-      <dl class="pb-wwe">
-        <div><dt>What it is</dt><dd>Permission modes decide how often Claude stops to ask before acting. Press <code>Shift+Tab</code> to cycle through them.</dd></div>
-        <div><dt>Use it when</dt><dd>Approving every small step is slowing you down, or the opposite: you're working on something sensitive and want to approve each action.</dd></div>
-        <div><dt>Marketing example</dt><dd>Turn on auto-accept edits while Claude iterates on page copy you'll review anyway; switch back to Manual before it touches anything live.</dd></div>
-      </dl>
-      <div class="pb-modes">
-        <div><b>Manual</b><span>Asks before edits and commands. Best for sensitive or unfamiliar work.</span></div>
-        <div><b>Accept edits</b><span>Edits files without asking. Best while iterating on work you're reviewing.</span></div>
-        <div><b>Plan</b><span>Researches and proposes, changes nothing until you approve.</span></div>
-        <div><b>Auto</b><span>Where available: runs everything, with background safety checks. Best for long tasks.</span></div>
+    <details class="pb-habit" id="t-memory">
+      <summary><span class="hn">02</span><span class="ht">Let it remember</span><span class="hx" aria-hidden="true"></span><span class="hs">Correct something once, never again.</span><span class="hc"><span class="pb-chip">"remember that..."</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Alongside CLAUDE.md (which you write), Claude keeps its own notes, called auto memory, from your corrections and preferences. It's on by default and stored per project on your machine in <code>~/.claude/projects/&lt;project&gt;/memory/</code>.</dd></div>
+          <div><dt>Use it when</dt><dd>You correct something once and never want to correct it again. Say "remember that..." and Claude saves it.</dd></div>
+          <div><dt>Marketing example</dt><dd>"Remember that our webinar is pre-recorded, so never call it live." Next week's session already knows.</dd></div>
+        </dl>
+        <p><b>Everything is plain text you can read and edit.</b> Run <code>/memory</code> to browse what Claude has saved, edit your CLAUDE.md files, or switch auto memory off.</p>
       </div>
-      <p><b>Your undo buttons.</b> <code>Esc</code> stops Claude mid-step and keeps the work so far. <code>Esc</code> twice (on an empty prompt) or <code>/rewind</code> rolls the files, the conversation, or both back to an earlier message. Rewind only covers edits Claude made with its own file tools, so for real, permanent history use Git: ask Claude to commit after each milestone and you can always go back.</p>
-      <div class="pb-note"><div class="lbl">One mode to avoid</div><p>There's also a mode that skips every permission check. Anthropic recommends it only for isolated containers and virtual machines, not your everyday computer.</p></div>
-    </article>
+    </details>
 
-    <!-- 3.11 -->
-    <article class="pb-tip" id="t-workflow">
-      <h3 class="pb-h3"><span class="step">3.11</span>A workflow <em>that works</em></h3>
-      <p><b>Put it all together and a good session looks like this:</b></p>
-      <ol class="pb-flow">
-        <li><b>Open the right folder.</b> <code>cd</code> into the project so Claude loads its CLAUDE.md, then <code>claude</code>.</li>
-        <li><b>One task per session.</b> <code>/clear</code> if you're switching.</li>
-        <li><b>Plan big tasks.</b> <code>/plan</code>, or ask Claude to interview you first.</li>
-        <li><b>Hand over context.</b> <code>@</code> the files, paste the screenshots, give the real numbers.</li>
-        <li><b>Watch the first minute.</b> Press <code>Esc</code> the moment it drifts and redirect.</li>
-        <li><b>Ask for evidence.</b> Checks run, screenshots taken, output shown.</li>
-        <li><b>Save what you learned.</b> "Add this to CLAUDE.md," or "remember that..."</li>
-        <li><b>Commit.</b> Ask Claude to commit the finished work to Git.</li>
-      </ol>
-    </article>
+    <details class="pb-habit" id="t-skills">
+      <summary><span class="hn">03</span><span class="ht">Install skills, not prompts</span><span class="hx" aria-hidden="true"></span><span class="hs">Package a job once; Claude does it your way every time.</span><span class="hc"><span class="pb-chip">~/.claude/skills/</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>A folder with a <code>SKILL.md</code> file inside: instructions for one job, plus a short description of when to use it. Personal skills live in <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code> and work in all your projects. Project skills live in <code>.claude/skills/</code> inside that project.</dd></div>
+          <div><dt>Use it when</dt><dd>You do the same kind of job again and again and want it done your way every time, not reinvented from a blank prompt.</dd></div>
+          <div><dt>Marketing example</dt><dd>A Landing Page Critic skill that always scores a page the same way, biggest leaks first, with a rewrite for each.</dd></div>
+        </dl>
+        <p><b>Two ways a skill runs.</b> Claude loads it on its own when your request matches the skill's description, or you call it directly with <code>/</code> and its name, like <code>/funnel-leak-finder</code>. New skills are picked up in the current session; if one doesn't show, run <code>/reload-skills</code>. Type <code>/skills</code> to see what's installed. <a href="#skills">Get my six, free.</a></p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-plan">
+      <summary><span class="hn">04</span><span class="ht">Plan first, then build</span><span class="hx" aria-hidden="true"></span><span class="hs">It researches and proposes; nothing changes until you approve.</span><span class="hc"><span class="pb-chip">Shift+Tab</span> <span class="pb-chip">/plan</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Plan mode. Claude reads, researches and writes a plan, but doesn't edit anything until you approve it. Press <code>Shift+Tab</code> to cycle into it, or start a message with <code>/plan</code>.</dd></div>
+          <div><dt>Use it when</dt><dd>The task is big, touches lots of files, or you're not sure what you want yet.</dd></div>
+          <div><dt>Marketing example</dt><dd><code>/plan rebuild the webinar registration page around the new offer</code>. You review the plan, push back, then let it build.</dd></div>
+        </dl>
+        <p><b>Not sure what you want? Have Claude interview you</b> (the prompt is in the <a href="#prompt-library">library</a>). Then start a fresh session to build from the brief, so the build begins with a clean slate and a written definition of done.</p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-context">
+      <summary><span class="hn">05</span><span class="ht">Hand over context, not just instructions</span><span class="hx" aria-hidden="true"></span><span class="hs">Real numbers, real examples, the real page.</span><span class="hc"><span class="pb-chip">@file</span> <span class="pb-chip">Ctrl+V</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Handing Claude the real thing instead of describing it: your actual numbers, an example of output you love, the page you're reacting to.</dd></div>
+          <div><dt>Use it when</dt><dd>Always. Most "it built the wrong thing" moments come from information Claude couldn't see.</dd></div>
+          <div><dt>Marketing example</dt><dd>Instead of "my ads aren't converting," paste last month's ad export and your three best-performing hooks.</dd></div>
+        </dl>
+        <p><b>Three ways to hand it over:</b> type <code>@</code> and a file path to include that file; paste a screenshot straight into the prompt with <code>Ctrl+V</code>; or pipe a file in from your terminal with <code>cat data.csv | claude -p "summarize this"</code>.</p>
+        <p><b>Tell it the size of the job.</b> Claude tends to build the smallest thing that satisfies a request. Want the fuller version? Say "be ambitious" and spell out what that includes. A full before/after is in the <a href="#prompt-library">prompt library</a>.</p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-check">
+      <summary><span class="hn">06</span><span class="ht">Make it check its own work</span><span class="hx" aria-hidden="true"></span><span class="hs">Ask for evidence, not reassurance.</span><span class="hc"><span class="pb-chip">"show me the output"</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Giving Claude something it can run that comes back pass or fail, so it closes the loop itself instead of stopping when the work merely looks done.</dd></div>
+          <div><dt>Use it when</dt><dd>Anything you'd otherwise check by hand. If you skip this, you become the test suite.</dd></div>
+          <div><dt>Marketing example</dt><dd>"After you build the page, check every link works and there's no sideways scrolling on a phone. Show me the output." With a browser connected, Claude can also screenshot the page next to the mockup.</dd></div>
+        </dl>
+        <p><b>"All done" tells you very little.</b> Ask for the command it ran and its output, or the screenshot. For a second opinion, use a fresh reviewer that didn't watch the work being done, and tell it what matters, because a reviewer asked to find problems will always find something. (Reviewer prompt in the <a href="#prompt-library">library</a>.)</p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-parallel">
+      <summary><span class="hn">07</span><span class="ht">Run helpers in parallel</span><span class="hx" aria-hidden="true"></span><span class="hs">Subagents work side by side, then report back.</span><span class="hc"><span class="pb-chip">"three subagents in parallel"</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Helpers (subagents) Claude can spin up, each with its own separate context, that work on part of a task at the same time and report back a summary.</dd></div>
+          <div><dt>Use it when</dt><dd>Independent research, several drafts you want compared, or noisy work you don't want cluttering your main conversation. Each helper costs extra usage, so save it for work that's genuinely parallel.</dd></div>
+          <div><dt>Marketing example</dt><dd>Three headline angles written independently, then compared and combined. (Prompt in the <a href="#prompt-library">library</a>.)</dd></div>
+        </dl>
+        <p><b>Make your own specialists.</b> Ask Claude to create a subagent for a recurring role, for example a reviewer that can read but not edit. They're saved as files in <code>.claude/agents/</code> for one project or <code>~/.claude/agents/</code> for all of them, and you call them by name: "use the reviewer subagent on this page."</p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-mcp">
+      <summary><span class="hn">08</span><span class="ht">Connect the tools you already use</span><span class="hx" aria-hidden="true"></span><span class="hs">MCP lets it work on your real data.</span><span class="hc"><span class="pb-chip">/mcp</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>MCP (Model Context Protocol) is an open standard that connects Claude Code to the apps you already use, so it works on your real data instead of whatever you paste in.</dd></div>
+          <div><dt>Use it when</dt><dd>The information lives in another tool: your docs, your CRM, your project boards.</dd></div>
+          <div><dt>Marketing example</dt><dd>Claude reads the campaign brief in Google Drive or Notion, checks the CRM, and drafts the follow-up emails in Gmail for you to review.</dd></div>
+        </dl>
+        <p><b>Adding one is a single command.</b> Here's Notion, straight from Anthropic's docs:</p>
+        <div class="pb-code"><div class="bar">Terminal</div><pre><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre></div>
+        <p>Then type <code>/mcp</code> inside Claude Code to sign in and check each connection. <code>claude mcp list</code> shows everything you've connected. Anthropic's guidance: only connect servers you trust, because servers that pull in outside content can carry hidden instructions.</p>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-sessions">
+      <summary><span class="hn">09</span><span class="ht">One task per session</span><span class="hx" aria-hidden="true"></span><span class="hs">Fresh context gets better answers and costs less.</span><span class="hc"><span class="pb-chip">/clear</span> <span class="pb-chip">/compact</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Keeping each conversation focused. Everything in a session is re-read on every turn, so old, unrelated history makes answers worse and costs more.</dd></div>
+          <div><dt>Use it when</dt><dd>You switch tasks, the session has wandered, or you've corrected the same thing twice.</dd></div>
+          <div><dt>Marketing example</dt><dd>Finished the ad copy, moving to the email sequence? <code>/clear</code> and start the new task clean.</dd></div>
+        </dl>
+        <ul class="pb-bul">
+          <li><b><code>/clear</code></b> starts fresh. <code>/clear ad-copy</code> labels the old conversation so you can find it again.</li>
+          <li><b><code>/compact</code></b> summarizes the conversation to free up space. Add a focus: <code>/compact keep the final headlines and the brief</code>. Claude also compacts automatically.</li>
+          <li><b>Two strikes rule.</b> Corrected it twice and it's still wrong? <code>/clear</code> and write one better prompt that includes what you learned.</li>
+          <li><b>Come back later.</b> <code>claude -c</code> continues your most recent conversation; <code>/resume</code> picks an older one.</li>
+          <li><b>Keep a running notes file.</b> For multi-day projects, ask Claude to keep a NOTES.md of decisions and next steps. Any fresh session can pick up from it.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="pb-habit" id="t-autonomy">
+      <summary><span class="hn">10</span><span class="ht">Let it work, stay in control</span><span class="hx" aria-hidden="true"></span><span class="hs">Permission modes, plus your undo buttons.</span><span class="hc"><span class="pb-chip">Esc</span> <span class="pb-chip">/rewind</span></span></summary>
+      <div class="body">
+        <dl class="pb-wwe">
+          <div><dt>What it is</dt><dd>Permission modes decide how often Claude stops to ask before acting. Press <code>Shift+Tab</code> to cycle through them.</dd></div>
+          <div><dt>Use it when</dt><dd>Approving every small step is slowing you down, or the opposite: you're working on something sensitive and want to approve each action.</dd></div>
+          <div><dt>Marketing example</dt><dd>Turn on accept-edits while Claude iterates on page copy you'll review anyway; switch back to Manual before it touches anything live.</dd></div>
+        </dl>
+        <div class="pb-modes">
+          <div><b>Manual</b>Asks before edits and commands. For sensitive or unfamiliar work.</div>
+          <div><b>Accept edits</b>Edits files without asking. For iterating on work you're reviewing.</div>
+          <div><b>Plan</b>Researches and proposes, changes nothing until you approve.</div>
+          <div><b>Auto</b>Where available: runs everything, with background safety checks.</div>
+        </div>
+        <p><b>Your undo buttons.</b> <code>Esc</code> stops Claude mid-step and keeps the work so far. <code>Esc</code> twice on an empty prompt, or <code>/rewind</code>, rolls files, conversation or both back to an earlier message. Rewind only covers edits Claude made with its own file tools, so for permanent history use Git: ask Claude to commit after each milestone. One mode skips every permission check; Anthropic recommends it only for isolated containers and virtual machines.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 class="pb-sub" id="t-workflow">Put together: <em>a session that works</em></h3>
+  <ol class="pb-flow">
+    <li><b>Open the right folder.</b> <code>cd</code> into the project so Claude loads its CLAUDE.md, then run <code>claude</code>.</li>
+    <li><b>One task per session.</b> Run <code>/clear</code> if you're switching.</li>
+    <li><b>Plan big tasks.</b> Use <code>/plan</code>, or ask Claude to interview you first.</li>
+    <li><b>Hand over context.</b> <code>@</code> the files, paste the screenshots, give the real numbers.</li>
+    <li><b>Watch the first minute.</b> Press <code>Esc</code> the moment it drifts and redirect.</li>
+    <li><b>Ask for evidence.</b> Checks run, screenshots taken, output shown.</li>
+    <li><b>Save what you learned.</b> "Add this to CLAUDE.md," or "remember that..."</li>
+    <li><b>Commit.</b> Ask Claude to commit the finished work to Git.</li>
+  </ol>
+</section>
+
+<!-- ============ 02 PROMPT LIBRARY ============ -->
+<section class="pb-sec" id="prompt-library">
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">02</span><div><div class="kicker">Copy, paste, go</div><h2 class="pb-h">The prompt <em>library</em></h2></div></div>
+  <p class="pb-lead"><b>Every prompt from this playbook in one place.</b> Hit Copy, paste into Claude Code, swap in your details.</p>
+
+  <div class="pb-lib">
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Plan · Habit 04</span></div><h3>Have Claude interview you</h3><pre>I want to relaunch our webinar funnel but haven't thought it through yet. Interview me until you could write the brief, then write it to BRIEF.md.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Plan · Habit 04</span></div><h3>Plan before building</h3><pre>/plan rebuild the webinar registration page around the new offer</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Context · Habit 05</span></div><h3>Context-rich subject lines</h3><p class="src">The "after" version of "Write me some email subject lines".</p><pre>Read @data/campaign-results.csv and @content/brand-voice.md. Our three best subject lines are in the top rows. Write 10 subject lines for the Friday sale in the same voice, aimed at people who opened but didn't buy last time. No em dashes. Rank them and say why the top 3 should win.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Scope · Habit 05</span></div><h3>Tell it the size of the job</h3><pre>Build the landing page from the brief. Be ambitious: mobile layout, empty states, the form wired up, not just the hero.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Check · Habit 06</span></div><h3>Get a fresh reviewer</h3><pre>Use a subagent to review the new landing page against BRIEF.md. Check every requirement is there. Report only gaps that would hurt conversion, skip style nitpicks.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Parallel · Habit 07</span></div><h3>Three angles, then synthesize</h3><pre>Using three separate subagents in parallel, write a homepage headline from three angles: the pain, the outcome, and the mechanism. Then compare them, pick the strongest, and write a final version that borrows the best of the other two.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">First tool · Section 07</span></div><h3>Build a landing page from your content</h3><pre>Read the content.md file and build a modern landing page.
+Use a dark theme with green accents (#1DB954).
+Make it mobile-responsive with smooth scroll animations.
+Include all three packages as pricing cards.
+Add a contact form at the bottom.
+Save it as index.html.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Pattern · Reference files</span></div><h3>Work from your files</h3><pre>Read the competitor-analysis.csv file and create a report showing which competitors have features we don't have.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Pattern · Give examples</span></div><h3>Show it what worked</h3><pre>Generate 10 email subject lines for our sale. Here are examples of subject lines that worked before: '48 hours left', 'Your exclusive access', 'We saved this for you'</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Pattern · Specify format</span></div><h3>Say exactly what you want back</h3><pre>Analyze the sales data and create a summary. Format: 1) Key findings (3 bullet points), 2) Recommendations (numbered list), 3) Next steps (action items with owners)</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Pattern · Iterate</span></div><h3>Refine instead of restarting</h3><pre>This is good but make the headline punchier, and the CTA button bigger and more prominent.</pre></article>
+    <article class="pb-pc"><div class="top"><span class="pb-lbl">Example tool · Section 09</span></div><h3>Hook Analyzer Tool</h3><pre>Build me an HTML tool where I can paste an ad. The tool should analyze the hook type, identify emotional triggers, highlight power words, and then rewrite the ad in my brand voice. Include buttons to generate variations.</pre></article>
   </div>
 </section>
 
-<!-- ============ 04 PROMPTING ============ -->
+<!-- ============ 03 SETUP ============ -->
+<section class="pb-sec" id="installation">
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">03</span><div><div class="kicker">Setup</div><h2 class="pb-h">Set up Claude Code in <em>three steps</em></h2></div></div>
+  <p class="pb-lead"><b>You need a Mac, Windows or Linux computer and a Claude subscription or Anthropic Console account.</b> You only do this once.</p>
+
+  <ol class="pb-steps">
+    <li>
+      <h3>Open your terminal</h3>
+      <p><b>Mac:</b> press <code>Command + Space</code>, type "Terminal", press Enter. <b>Windows:</b> search for "PowerShell" or "Windows Terminal" in the Start menu; your prompt shows <code>PS C:\</code> in PowerShell.</p>
+    </li>
+    <li>
+      <h3>Paste the install command</h3>
+      <p>Anthropic's recommended native installer. It shows no progress while it downloads, and keeps itself updated.</p>
+      <div class="pb-two">
+        <div class="pb-code"><div class="bar">Mac, Linux, WSL</div><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+        <div class="pb-code"><div class="bar">Windows PowerShell</div><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+      </div>
+      <p>Then open a new terminal window and run <code>claude --version</code>. A version number means you're installed. "Not found"? The install folder isn't on your PATH yet: Anthropic's <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener">install troubleshooting page</a> has the fix.</p>
+    </li>
+    <li>
+      <h3>Start it in a project folder and log in</h3>
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-project
+claude</code></pre></div>
+      <p>Claude Code asks you to log in on first use. Once you're in, you're ready.</p>
+    </li>
+  </ol>
+  <div class="pb-acc">
+    <details><summary><span class="k">·</span><span class="tx">Other ways to install</span><span class="meta">Homebrew · WinGet</span></summary><div class="body">
+      <p>Homebrew on a Mac: <code>brew install --cask claude-code</code>. WinGet on Windows: <code>winget install Anthropic.ClaudeCode</code>. Neither auto-updates, so upgrade them yourself now and then. On Windows, installing <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a> is recommended.</p>
+    </div></details>
+    <details><summary><span class="k">·</span><span class="tx">Prefer an app to the terminal?</span><span class="meta">Desktop · IDE · Web</span></summary><div class="body">
+      <p>Claude Code also runs in the Claude desktop app (the <b>Code</b> tab, paid subscription required), in VS Code and JetBrains, and in the browser at claude.ai/code. Everything in this playbook works the same way; the terminal is the full-featured version.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ 04 HOW IT WORKS ============ -->
+<section class="pb-sec" id="what-is-claude">
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">04</span><div><div class="kicker">The tool</div><h2 class="pb-h">How Claude Code <em>works</em></h2></div></div>
+  <p class="pb-lead"><b>An AI assistant that works inside a folder on your computer.</b> It can read your files, write and edit them, run commands and build entire applications for you. Unlike ChatGPT in a browser window, it:</p>
+  <div class="pb-diff">
+    <div><b>Has access to your files</b>Your documents, images, PDFs and data files.</div>
+    <div><b>Writes and edits files</b>It creates real files on your computer.</div>
+    <div><b>Runs commands</b>Executes code, runs tests and deploys applications.</div>
+    <div><b>Understands the whole project</b>Not just the last message.</div>
+    <div><b>Works with real tools</b>Git, npm, Python, databases, APIs and more, plus the apps you connect (habit 08).</div>
+    <div class="hl"><b>Starts fresh every session</b>What carries over is what's written down: your <code>CLAUDE.md</code> and Claude's memory (habits 01 and 02).</div>
+  </div>
+  <div class="pb-code"><div class="bar">Claude Code session</div><pre><code><span class="cm"># Navigate to your project folder first</span>
+cd ~/Desktop/my-project
+
+<span class="cm"># Start Claude Code</span>
+claude
+
+<span class="cm"># Now you're in an interactive session</span>
+<span class="pr">&gt;</span> Build me a landing page for a fitness app
+
+<span class="cm"># Claude will read your files, understand the context,</span>
+<span class="cm"># and start building...</span></code></pre></div>
+</section>
+
+<!-- ============ 05 PROMPTING ============ -->
 <section class="pb-sec" id="prompting">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">04</span><div><div class="kicker">Section 04 · Prompts</div><h2 class="pb-h">Prompting <em>that works</em></h2></div></div>
-    <p class="pb-lead"><b>What Claude builds is only as good as what you ask for.</b> Here's how to write prompts that get results.</p>
-
-    <h3 class="pb-h3">The anatomy of a great prompt</h3>
-    <div class="pb-anat">
-      <div><b>Context</b><span>What is this for? Who will use it?</span></div>
-      <div><b>Goal</b><span>What do you want to achieve?</span></div>
-      <div><b>Inputs</b><span>What data or files should Claude use?</span></div>
-      <div><b>Outputs</b><span>What should the final result look like?</span></div>
-      <div><b>Constraints</b><span>Any requirements or limitations?</span></div>
-      <div><b>Examples</b><span>Show what good looks like.</span></div>
-    </div>
-
-    <h3 class="pb-h3">Bad prompt vs good prompt</h3>
-    <div class="pb-vs">
-      <div class="bad"><div class="lbl">Bad</div><p>"Make me a website"</p></div>
-      <div class="good"><div class="lbl">Good</div><p>"Build a landing page for my fitness coaching business. The page should have: a hero section with headline 'Transform Your Body in 90 Days', a section showing my 3 coaching packages ($99, $199, $499), testimonials from 3 clients, and a contact form. Use a dark theme with green accents. Make it mobile-responsive. Look at the brand-guidelines.pdf in this folder for colors and fonts."</p></div>
-    </div>
-
-    <h3 class="pb-h3">Four prompting patterns that work</h3>
-    <div class="pb-h4">01 · Reference existing files</div>
-    <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="st">"Read the competitor-analysis.csv file and create a report showing which competitors have features we don't have."</span></code></pre></div>
-    <div class="pb-h4">02 · Give examples</div>
-    <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="st">"Generate 10 email subject lines for our sale. Here are examples of subject lines that worked before: '48 hours left', 'Your exclusive access', 'We saved this for you'"</span></code></pre></div>
-    <div class="pb-h4">03 · Specify format</div>
-    <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="st">"Analyze the sales data and create a summary. Format: 1) Key findings (3 bullet points), 2) Recommendations (numbered list), 3) Next steps (action items with owners)"</span></code></pre></div>
-    <div class="pb-h4">04 · Iterate</div>
-    <div class="pb-code prose"><div class="bar">Prompt</div><pre><code><span class="st">"This is good but make the headline punchier, and the CTA button bigger and more prominent."</span></code></pre></div>
-    <div class="pb-note"><div class="lbl">Skip the magic words</div><p>"Think step by step" or "be thorough" are ordinary text, not switches. Specifics do the work: name the file, describe the problem, say what "done" looks like.</p></div>
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">05</span><div><div class="kicker">Prompts</div><h2 class="pb-h">Prompting <em>that works</em></h2></div></div>
+  <p class="pb-lead"><b>What Claude builds is only as good as what you ask for.</b> Every great prompt covers these six:</p>
+  <div class="pb-anat">
+    <div><b>Context</b><span>What is this for? Who will use it?</span></div>
+    <div><b>Goal</b><span>What do you want to achieve?</span></div>
+    <div><b>Inputs</b><span>What data or files should Claude use?</span></div>
+    <div><b>Outputs</b><span>What should the final result look like?</span></div>
+    <div><b>Constraints</b><span>Any requirements or limitations?</span></div>
+    <div><b>Examples</b><span>Show what good looks like.</span></div>
   </div>
+  <div class="pb-vs">
+    <div class="bad"><div class="pb-lbl">Bad</div><p>"Make me a website"</p></div>
+    <div class="good"><div class="pb-lbl">Good</div><p>"Build a landing page for my fitness coaching business. The page should have: a hero section with headline 'Transform Your Body in 90 Days', a section showing my 3 coaching packages ($99, $199, $499), testimonials from 3 clients, and a contact form. Use a dark theme with green accents. Make it mobile-responsive. Look at the brand-guidelines.pdf in this folder for colors and fonts."</p></div>
+  </div>
+  <p><b>Four patterns that work:</b> reference existing files, give examples, specify the format, and iterate instead of restarting. All four are ready to copy in the <a href="#prompt-library">prompt library</a>.</p>
+  <div class="pb-note"><div class="pb-lbl">Skip the magic words</div><p>"Think step by step" or "be thorough" are ordinary text, not switches. Specifics do the work: name the file, describe the problem, say what "done" looks like.</p></div>
 </section>
 
-<!-- ============ 05 FRAMEWORK ============ -->
+<!-- ============ 06 FRAMEWORK ============ -->
 <section class="pb-sec" id="framework">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">05</span><div><div class="kicker">Section 05 · What to build</div><h2 class="pb-h">Pick what <em>to build</em></h2></div></div>
-    <p class="pb-lead"><b>Know what to build before you build.</b> This framework finds the high-impact opportunities.</p>
-
-    <h3 class="pb-h3">The 4-question framework</h3>
-    <div class="pb-qs">
-      <div><div class="n">1</div><h4>What do I do repeatedly?</h4><p>Any task you do more than 3x per week is a candidate for automation.</p></div>
-      <div><div class="n">2</div><h4>What takes too long?</h4><p>If it takes more than 30 minutes manually, Claude can probably do it in seconds.</p></div>
-      <div><div class="n">3</div><h4>What am I paying for?</h4><p>Software subscriptions, agencies, freelancers: can any of these be built in-house?</p></div>
-      <div><div class="n">4</div><h4>What's blocking my team?</h4><p>Bottlenecks, approval delays, waiting for others: what could AI unblock?</p></div>
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">06</span><div><div class="kicker">What to build</div><h2 class="pb-h">Pick what <em>to build</em></h2></div></div>
+  <p class="pb-lead"><b>Know what to build before you build.</b> Ask yourself four questions:</p>
+  <div class="pb-qs">
+    <div><div class="n">1</div><h4>What do I do repeatedly?</h4><p>Any task you do more than 3x per week is a candidate for automation.</p></div>
+    <div><div class="n">2</div><h4>What takes too long?</h4><p>If it takes more than 30 minutes manually, Claude can probably do it in seconds.</p></div>
+    <div><div class="n">3</div><h4>What am I paying for?</h4><p>Software subscriptions, agencies, freelancers: can any of these be built in-house?</p></div>
+    <div><div class="n">4</div><h4>What's blocking my team?</h4><p>Bottlenecks, approval delays, waiting for others: what could AI unblock?</p></div>
+  </div>
+  <div class="pb-fw2">
+    <div>
+      <h3 class="pb-sub">The impact matrix</h3>
+      <div class="pb-matrix">
+        <div class="go"><div class="pb-lbl">Start here</div><h4>High impact, easy to build</h4><p>Landing pages, email templates, content generators, data analysis tools, simple automations.</p></div>
+        <div><div class="pb-lbl">Plan for later</div><h4>High impact, hard to build</h4><p>Full applications, complex integrations, AI agents, multi-step workflows.</p></div>
+        <div class="skip"><div class="pb-lbl">Skip these</div><h4>Low impact</h4><p>Nice-to-haves, edge cases, features no one asked for.</p></div>
+      </div>
     </div>
-
-    <h3 class="pb-h3">The impact matrix</h3>
-    <p><b>Once you have a list of ideas, prioritize them:</b></p>
-    <div class="pb-matrix">
-      <div class="go"><div class="lbl">Start here</div><h4>High impact, easy to build</h4><p>Landing pages, email templates, content generators, data analysis tools, simple automations.</p></div>
-      <div><div class="lbl">Plan for later</div><h4>High impact, hard to build</h4><p>Full applications, complex integrations, AI agents, multi-step workflows.</p></div>
-      <div class="skip"><div class="lbl">Skip these</div><h4>Low impact</h4><p>Nice-to-haves, edge cases, features no one asked for.</p></div>
+    <div>
+      <h3 class="pb-sub">The ROI test</h3>
+      <div class="pb-roi">
+        <div><span>Time saved per week × 52 weeks</span><span>Annual time saved</span></div>
+        <div><span>Cost of current solution × 12 months</span><span>Annual cost</span></div>
+        <div><span>Time to build</span><span>Usually hours, not days</span></div>
+      </div>
+      <p class="pb-rule">If annual savings &gt; time to build × 10, <em>it's worth building.</em></p>
     </div>
-
-    <h3 class="pb-h3">The ROI test</h3>
-    <p><b>Before building, calculate the potential ROI:</b></p>
-    <div class="pb-roi">
-      <div><span>Time saved per week × 52 weeks</span><span>Annual time saved</span></div>
-      <div><span>Cost of current solution × 12 months</span><span>Annual cost</span></div>
-      <div><span>Time to build</span><span>Usually hours, not days</span></div>
-    </div>
-    <p class="pb-rule">If annual savings &gt; time to build × 10, <em>it's worth building.</em></p>
   </div>
 </section>
 
-<!-- ============ 06 BUILDING ============ -->
+<!-- ============ 07 BUILD ============ -->
 <section class="pb-sec" id="building">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">06</span><div><div class="kicker">Section 06 · Hands on</div><h2 class="pb-h">Build your <em>first tool</em></h2></div></div>
-    <p class="pb-lead"><b>Let's build something real:</b> a simple landing page, from scratch. First, the inputs.</p>
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">07</span><div><div class="kicker">Hands on</div><h2 class="pb-h">Build your <em>first tool</em></h2></div></div>
+  <p class="pb-lead"><b>A simple landing page, from scratch, in six steps.</b> Open each step as you go.</p>
 
-    <h3 class="pb-h3" id="data"><span class="step">Before you start</span>Organize your data</h3>
-    <p><b>Output is only as good as input.</b> Give Claude messy, incomplete or outdated data and you'll get messy results. Create a dedicated project folder like this:</p>
-    <div class="pb-code pb-tree"><div class="bar">my-project/</div><pre><code><span class="d">my-project/</span>
+  <div class="pb-acc">
+    <details id="data"><summary><span class="k">0</span><span class="tx">Organize your data first</span><span class="meta">Folder structure</span></summary><div class="body">
+      <p><b>Output is only as good as input.</b> Give Claude messy, incomplete or outdated data and you'll get messy results. Create a dedicated project folder like this:</p>
+      <div class="pb-code pb-tree"><div class="bar">my-project/</div><pre><code><span class="d">my-project/</span>
 ├── <span class="d">data/</span>                  <span class="cm">raw data files</span>
 │   ├── customers.csv
 │   ├── products.json
@@ -467,32 +499,27 @@ claude
 │   └── design-inspo.png
 ├── CLAUDE.md              <span class="cm">standing instructions</span>
 └── README.md              <span class="cm">project overview</span></code></pre></div>
+      <div class="pb-two">
+        <div class="pb-card"><div class="pb-lbl">For marketing tools</div><ul><li>Past campaign performance data (what worked, what didn't)</li><li>Customer testimonials and reviews</li><li>Competitor analysis and examples</li><li>Brand guidelines and approved copy</li><li>Target audience personas</li></ul></div>
+        <div class="pb-card"><div class="pb-lbl">For business tools</div><ul><li>Historical data (sales, metrics, KPIs)</li><li>Process documentation (how things work currently)</li><li>Team structure and responsibilities</li><li>Integration requirements (APIs, databases)</li></ul></div>
+      </div>
+      <div class="pb-card"><div class="pb-lbl">For content tools</div><ul><li>Examples of content you like</li><li>Tone of voice guidelines</li><li>Keywords and topics</li><li>Formatting requirements</li></ul></div>
+      <p style="margin-top:16px"><b>Formats Claude works best with:</b></p>
+      <div class="pb-fmt"><span><b>CSV / Excel</b> structured data</span><span><b>JSON</b> configuration</span><span><b>Markdown</b> text and docs</span><span><b>PDF</b> reference docs</span><span><b>PNG / JPG</b> visual references</span></div>
+      <p>Use Markdown for any text-based content: easy to write, easy for Claude to read, and version-control friendly.</p>
+    </div></details>
 
-    <div class="pb-two">
-      <div class="pb-card"><div class="lbl">For marketing tools</div><ul><li>Past campaign performance data (what worked, what didn't)</li><li>Customer testimonials and reviews</li><li>Competitor analysis and examples</li><li>Brand guidelines and approved copy</li><li>Target audience personas</li></ul></div>
-      <div class="pb-card"><div class="lbl">For business tools</div><ul><li>Historical data (sales, metrics, KPIs)</li><li>Process documentation (how things work currently)</li><li>Team structure and responsibilities</li><li>Integration requirements (APIs, databases)</li></ul></div>
-    </div>
-    <div class="pb-card"><div class="lbl">For content tools</div><ul><li>Examples of content you like</li><li>Tone of voice guidelines</li><li>Keywords and topics</li><li>Formatting requirements</li></ul></div>
-
-    <h4 class="pb-h4">Formats Claude works best with</h4>
-    <ul class="pb-rules">
-      <li><span class="k">›</span><span><b>CSV / Excel:</b> structured data (sales, customers, inventory)</span></li>
-      <li><span class="k">›</span><span><b>JSON:</b> configuration and structured content</span></li>
-      <li><span class="k">›</span><span><b>Markdown (.md):</b> text content and documentation. Easy to write, easy for Claude to read, and version-control friendly.</span></li>
-      <li><span class="k">›</span><span><b>PDF:</b> reference documents (Claude can read these)</span></li>
-      <li><span class="k">›</span><span><b>Images (PNG, JPG):</b> visual references and screenshots</span></li>
-    </ul>
-
-    <h3 class="pb-h3"><span class="step">Step 1</span>Create your project folder</h3>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Create a new folder on your Desktop</span>
+    <details><summary><span class="k">1</span><span class="tx">Create your project folder</span><span class="meta">Terminal</span></summary><div class="body">
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Create a new folder on your Desktop</span>
 mkdir ~/Desktop/my-landing-page
 
 <span class="cm"># Navigate into it</span>
 cd ~/Desktop/my-landing-page</code></pre></div>
+    </div></details>
 
-    <h3 class="pb-h3"><span class="step">Step 2</span>Add your data</h3>
-    <p>Create a content file with your information (sample below):</p>
-    <div class="pb-code"><div class="bar">content.md</div><pre><code><span class="kw"># My Fitness Coaching Business</span>
+    <details><summary><span class="k">2</span><span class="tx">Add your data</span><span class="meta">content.md</span></summary><div class="body">
+      <p>Create a content file with your information (sample below):</p>
+      <div class="pb-code"><div class="bar">content.md</div><pre><code><span class="kw"># My Fitness Coaching Business</span>
 
 <span class="kw">## Headline</span>
 Transform Your Body in 90 Days
@@ -509,221 +536,149 @@ Personal coaching that fits your lifestyle
 - "Lost 30 lbs in 3 months!" - Sarah M.
 - "Best investment I ever made" - John D.
 - "Finally found something that works" - Lisa K.</code></pre></div>
+    </div></details>
 
-    <h3 class="pb-h3"><span class="step">Step 3</span>Start Claude Code</h3>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Make sure you're in the project folder</span>
+    <details><summary><span class="k">3</span><span class="tx">Start Claude Code</span><span class="meta">Terminal</span></summary><div class="body">
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Make sure you're in the project folder</span>
 cd ~/Desktop/my-landing-page
 
 <span class="cm"># Start Claude</span>
 claude</code></pre></div>
+    </div></details>
 
-    <h3 class="pb-h3"><span class="step">Step 4</span>Give your prompt</h3>
-    <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code><span class="pr">&gt;</span> <span class="st">Read the content.md file and build a modern landing page.
+    <details><summary><span class="k">4</span><span class="tx">Give your prompt</span><span class="meta">Prompt</span></summary><div class="body">
+      <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code>Read the content.md file and build a modern landing page.
 Use a dark theme with green accents (#1DB954).
 Make it mobile-responsive with smooth scroll animations.
 Include all three packages as pricing cards.
 Add a contact form at the bottom.
-Save it as index.html.</span></code></pre></div>
-    <p><b>Claude will:</b></p>
-    <ol>
-      <li>Read your content.md file</li>
-      <li>Generate a complete HTML file with CSS</li>
-      <li>Save it as index.html in your folder</li>
-    </ol>
+Save it as index.html.</code></pre></div>
+      <p><b>Claude will</b> read your content.md file, generate a complete HTML file with CSS, and save it as index.html in your folder.</p>
+    </div></details>
 
-    <h3 class="pb-h3"><span class="step">Step 5</span>Preview your page</h3>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Open the file in your browser (Mac)</span>
+    <details><summary><span class="k">5</span><span class="tx">Preview your page</span><span class="meta">Terminal</span></summary><div class="body">
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code><span class="cm"># Open the file in your browser (Mac)</span>
 open index.html
 
 <span class="cm"># Or on Windows</span>
 start index.html</code></pre></div>
+    </div></details>
 
-    <h3 class="pb-h3"><span class="step">Step 6</span>Iterate</h3>
-    <p><b>Don't like something? Just tell Claude:</b></p>
-    <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code><span class="pr">&gt;</span> <span class="st">Make the hero section taller and add a background gradient. Also make the CTA button pulse with an animation.</span></code></pre></div>
+    <details><summary><span class="k">6</span><span class="tx">Iterate</span><span class="meta">Prompt</span></summary><div class="body">
+      <p><b>Don't like something? Just tell Claude:</b></p>
+      <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code>Make the hero section taller and add a background gradient. Also make the CTA button pulse with an animation.</code></pre></div>
+    </div></details>
   </div>
 </section>
 
-<!-- ============ 07 PUBLISHING ============ -->
+<!-- ============ 08 PUBLISH ============ -->
 <section class="pb-sec" id="publishing">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">07</span><div><div class="kicker">Section 07 · Go live</div><h2 class="pb-h">Publish <em>it</em></h2></div></div>
-    <p class="pb-lead"><b>Built something? Share it.</b> Two easy ways to publish.</p>
-
-    <h3 class="pb-h3"><span class="step">Option 1 · Free</span>GitHub Pages</h3>
-    <p>Hosts static websites for free. Perfect for landing pages, portfolios and documentation.</p>
-    <ul class="pb-rules">
-      <li><span class="k">1</span><span><b>Create a GitHub account.</b> Sign up free at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</span></li>
-      <li><span class="k">2</span><span><b>Initialize Git in your project:</b></span></li>
-    </ul>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-landing-page
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">08</span><div><div class="kicker">Go live</div><h2 class="pb-h">Publish <em>it</em></h2></div></div>
+  <p class="pb-lead"><b>Built something? Share it.</b> Two easy ways to publish.</p>
+  <div class="pb-acc">
+    <details><summary><span class="k">1</span><span class="tx">GitHub Pages</span><span class="meta">Free · static sites</span></summary><div class="body">
+      <p>Hosts static websites for free. Perfect for landing pages, portfolios and documentation.</p>
+      <p><b>1. Create a GitHub account</b> at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. <b>2. Initialize Git in your project:</b></p>
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-landing-page
 git init
 git add .
 git commit -m "Initial commit"</code></pre></div>
-    <ul class="pb-rules">
-      <li><span class="k">3</span><span><b>Push to GitHub.</b> You can ask Claude to help:</span></li>
-    </ul>
-    <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code><span class="pr">&gt;</span> <span class="st">Help me push this project to a new GitHub repository called "my-landing-page"</span></code></pre></div>
-    <ul class="pb-rules">
-      <li><span class="k">4</span><span><b>Enable GitHub Pages.</b> Go to your repository on GitHub, click Settings → Pages, and set the source to deploy from your "main" branch. Your site goes live at <code>https://yourusername.github.io/my-landing-page</code></span></li>
-    </ul>
-
-    <h3 class="pb-h3"><span class="step">Option 2 · Recommended for apps</span>Vercel</h3>
-    <p>Better for dynamic applications, and it gives you automatic deployments.</p>
-    <ul class="pb-rules">
-      <li><span class="k">1</span><span><b>Install Node.js if you don't have it.</b> The Vercel command-line tool installs through npm, which comes with Node.js. Check with <code>node --version</code>. No version number? Download the LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, run the installer, and restart your terminal.</span></li>
-      <li><span class="k">2</span><span><b>Install the Vercel CLI:</b></span></li>
-    </ul>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code>npm install -g vercel</code></pre></div>
-    <ul class="pb-rules">
-      <li><span class="k">3</span><span><b>Deploy:</b></span></li>
-    </ul>
-    <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-landing-page
+      <p><b>3. Push to GitHub.</b> You can ask Claude to help:</p>
+      <div class="pb-code prose"><div class="bar">Claude Code session</div><pre><code>Help me push this project to a new GitHub repository called "my-landing-page"</code></pre></div>
+      <p><b>4. Enable GitHub Pages.</b> In your repository on GitHub, click Settings → Pages, and set the source to deploy from your "main" branch. Your site goes live at <code>https://yourusername.github.io/my-landing-page</code></p>
+    </div></details>
+    <details><summary><span class="k">2</span><span class="tx">Vercel</span><span class="meta">Recommended for apps</span></summary><div class="body">
+      <p>Better for dynamic applications, and it gives you automatic deployments.</p>
+      <p><b>1. Install Node.js if you don't have it.</b> The Vercel command-line tool installs through npm, which comes with Node.js. Check with <code>node --version</code>. No version number? Download the LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, run the installer, and restart your terminal.</p>
+      <p><b>2. Install the Vercel CLI:</b></p>
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code>npm install -g vercel</code></pre></div>
+      <p><b>3. Deploy:</b></p>
+      <div class="pb-code"><div class="bar">Terminal</div><pre><code>cd ~/Desktop/my-landing-page
 vercel</code></pre></div>
-    <p>Follow the prompts. Vercel gives you a live URL in seconds.</p>
-    <div class="pb-note"><div class="lbl">Pro tip</div><p>Connect Vercel to your GitHub repository for automatic deployments. Every time you push code, your site updates automatically.</p></div>
-  </div>
-</section>
-
-<!-- ============ 08 THE SIX SKILLS ============ -->
-<section class="pb-sec pb-skills" id="skills">
-  <div class="pb-wrap pb-wide">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">08</span><div><div class="kicker">Section 08 · Free skill pack</div><h2 class="pb-h">The six skills I <em>actually use</em></h2></div></div>
-    <p class="pb-lead"><b>You've set up Claude Code. Now give it something worth doing.</b> These are the actual AI skills I use to find and fix the revenue hiding inside a business, packaged so you can run them yourself.</p>
-
-    <div class="cards">
-      <div class="card first"><span class="start">Start here</span><div class="n">01</div><h3>Funnel Leak Finder</h3><p>Point it at your numbers → a ranked list of where you're leaking revenue, in dollars, with the fix for each.</p></div>
-      <div class="card"><div class="n">02</div><h3>Offer Sharpener</h3><p>Scores your offer on the value equation and rebuilds the weak parts: promise, proof, guarantee, price and name.</p></div>
-      <div class="card"><div class="n">03</div><h3>Hook &amp; Ad Writer</h3><p>Generates and <em>scores</em> ad creative (video scripts plus static and paid-social copy) on a 14-point rubric before you spend.</p></div>
-      <div class="card"><div class="n">04</div><h3>Landing Page Critic</h3><p>A prioritized CRO teardown of any page: the biggest leaks first, each with the reason and a rewrite.</p></div>
-      <div class="card"><div class="n">05</div><h3>Masterclass Funnel Architect</h3><p>Designs or audits a webinar/masterclass funnel end to end: page, script, emails and offer.</p></div>
-      <div class="card"><div class="n">06</div><h3>Content &amp; Teardown Writer</h3><p>Writes a sharp, teachable teardown post or newsletter that reads like one operator talking to another.</p></div>
-    </div>
-
-    <div class="cta-row">
-      <a class="btn" id="pb-pack" href="/skills/marketing-skill-pack.zip" download>Download the pack (.zip)</a>
-      <a class="btn ghost" href="/skills/#prompts">Use the prompts</a>
-    </div>
-    <p class="mini">Free · 6 skills · No install needed for the prompts</p>
-
-    <div class="pb-install">
-      <div>
-        <div class="lbl">Install in three lines</div>
-        <h3>From zip to <em>running</em></h3>
-      </div>
-      <div>
-        <ol>
-          <li><span>Unzip the pack and copy any skill folder into <code>~/.claude/skills/</code></span></li>
-          <li><span>Start a new Claude Code session.</span></li>
-          <li><span>Invoke it by name: type <code>/funnel-leak-finder</code>, or just ask <b>"run the funnel leak finder on these numbers."</b></span></li>
-        </ol>
-        <p class="pb-start"><b>Start with the Funnel Leak Finder.</b> Point it at your numbers and it ranks where you're leaking revenue, in dollars, so you know which of the other five to run next.</p>
-      </div>
-    </div>
+      <p>Follow the prompts. Vercel gives you a live URL in seconds. <b>Pro tip:</b> connect Vercel to your GitHub repository and every push updates your site automatically.</p>
+    </div></details>
   </div>
 </section>
 
 <!-- ============ 09 EXAMPLES ============ -->
 <section class="pb-sec" id="examples">
-  <div class="pb-wrap">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">09</span><div><div class="kicker">Section 09 · Ideas</div><h2 class="pb-h">What you can <em>build</em></h2></div></div>
-    <p class="pb-lead"><b>Claude Code can build almost anything.</b> Here's what that looks like in practice.</p>
-
-    <div class="pb-ex">
-      <div><div class="lbl">Websites</div><h4>Landing pages</h4><p>Sales pages, product launches, event registrations, portfolios</p></div>
-      <div><div class="lbl">Websites</div><h4>Full websites</h4><p>Multi-page sites, blogs, documentation sites, company websites</p></div>
-      <div><div class="lbl">Apps</div><h4>Web applications</h4><p>Dashboards, calculators, form builders, data visualizations</p></div>
-      <div><div class="lbl">Apps</div><h4>Internal tools</h4><p>Admin panels, reporting tools, CRM interfaces, inventory managers</p></div>
-      <div><div class="lbl">Automation</div><h4>Data processing</h4><p>CSV transformers, report generators, data cleaners, analysis tools</p></div>
-      <div><div class="lbl">Automation</div><h4>Content generators</h4><p>Email writers, ad copy generators, social media post creators</p></div>
-      <div><div class="lbl">Design</div><h4>Presentations</h4><p>HTML slide decks, pitch decks, training materials</p></div>
-      <div><div class="lbl">Design</div><h4>Email templates</h4><p>Marketing emails, newsletters, transactional emails</p></div>
-      <div><div class="lbl">AI tools</div><h4>Chatbots</h4><p>Customer support bots, FAQ bots, onboarding assistants</p></div>
-      <div><div class="lbl">AI tools</div><h4>AI agents</h4><p>Research assistants, content analyzers, decision support tools</p></div>
-      <div><div class="lbl">Business</div><h4>Analytics tools</h4><p>Campaign trackers, ROI calculators, performance dashboards</p></div>
-      <div><div class="lbl">Business</div><h4>Workflow automations</h4><p>Approval systems, notification bots, task managers</p></div>
-    </div>
-
-    <h3 class="pb-h3">Three real-world examples</h3>
-    <div class="pb-real">
-      <h4><span class="n">01</span>Hook Analyzer Tool</h4>
-      <p class="meta">Time to build: 2–3 hours</p>
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">09</span><div><div class="kicker">Ideas</div><h2 class="pb-h">What you can <em>build</em></h2></div></div>
+  <p class="pb-lead"><b>Claude Code can build almost anything.</b> Here's what that looks like in practice.</p>
+  <div class="pb-ex">
+    <div><div class="pb-lbl">Websites</div><h4>Landing pages</h4><p>Sales pages, product launches, event registrations, portfolios</p></div>
+    <div><div class="pb-lbl">Websites</div><h4>Full websites</h4><p>Multi-page sites, blogs, documentation sites, company websites</p></div>
+    <div><div class="pb-lbl">Apps</div><h4>Web applications</h4><p>Dashboards, calculators, form builders, data visualizations</p></div>
+    <div><div class="pb-lbl">Apps</div><h4>Internal tools</h4><p>Admin panels, reporting tools, CRM interfaces, inventory managers</p></div>
+    <div><div class="pb-lbl">Automation</div><h4>Data processing</h4><p>CSV transformers, report generators, data cleaners, analysis tools</p></div>
+    <div><div class="pb-lbl">Automation</div><h4>Content generators</h4><p>Email writers, ad copy generators, social media post creators</p></div>
+    <div><div class="pb-lbl">Design</div><h4>Presentations</h4><p>HTML slide decks, pitch decks, training materials</p></div>
+    <div><div class="pb-lbl">Design</div><h4>Email templates</h4><p>Marketing emails, newsletters, transactional emails</p></div>
+    <div><div class="pb-lbl">AI tools</div><h4>Chatbots</h4><p>Customer support bots, FAQ bots, onboarding assistants</p></div>
+    <div><div class="pb-lbl">AI tools</div><h4>AI agents</h4><p>Research assistants, content analyzers, decision support tools</p></div>
+    <div><div class="pb-lbl">Business</div><h4>Analytics tools</h4><p>Campaign trackers, ROI calculators, performance dashboards</p></div>
+    <div><div class="pb-lbl">Business</div><h4>Workflow automations</h4><p>Approval systems, notification bots, task managers</p></div>
+  </div>
+  <h3 class="pb-sub">Three real-world examples</h3>
+  <div class="pb-acc pb-real">
+    <details><summary><span class="k">1</span><span class="tx">Hook Analyzer Tool</span><span class="meta">2–3 hours to build</span></summary><div class="body">
       <p><b>What it does:</b> paste any ad and it breaks down why it works (hook type, emotional triggers, power words), then rewrites it in your brand voice.</p>
       <blockquote><b>Prompt used</b>"Build me an HTML tool where I can paste an ad. The tool should analyze the hook type, identify emotional triggers, highlight power words, and then rewrite the ad in my brand voice. Include buttons to generate variations."</blockquote>
-    </div>
-    <div class="pb-real">
-      <h4><span class="n">02</span>Campaign Dashboard</h4>
-      <p class="meta">Time to build: 1–2 hours</p>
+    </div></details>
+    <details><summary><span class="k">2</span><span class="tx">Campaign Dashboard</span><span class="meta">1–2 hours to build</span></summary><div class="body">
       <p><b>What it does:</b> reads your campaign data from a CSV and creates an interactive dashboard showing performance metrics, trends and recommendations.</p>
       <blockquote><b>Prompt used</b>"Read the campaign-data.csv file and build a dashboard. Show total revenue, conversion rate, best performing campaigns, and worst performing ones. Add charts for trends over time. Make it beautiful with a dark theme."</blockquote>
-    </div>
-    <div class="pb-real">
-      <h4><span class="n">03</span>Email Sequence Generator</h4>
-      <p class="meta">Time to build: 1 hour</p>
+    </div></details>
+    <details><summary><span class="k">3</span><span class="tx">Email Sequence Generator</span><span class="meta">1 hour to build</span></summary><div class="body">
       <p><b>What it does:</b> takes your product info and target audience, then generates a complete 5-email nurture sequence with subject lines and body copy.</p>
       <blockquote><b>Prompt used</b>"Read my product-info.md and create a 5-email nurture sequence. Email 1 should introduce the problem, Email 2 should agitate it, Email 3 should present the solution, Email 4 should handle objections, Email 5 should be the hard sell. Generate 3 subject line options for each."</blockquote>
-    </div>
+    </div></details>
   </div>
 </section>
 
 <!-- ============ 10 CHEAT SHEET ============ -->
 <section class="pb-sec" id="cheat-sheet">
-  <div class="pb-wrap pb-wide">
-    <div class="pb-head"><span class="pb-num" aria-hidden="true">10</span><div><div class="kicker">Section 10 · Bookmark this</div><h2 class="pb-h">The cheat <em>sheet</em></h2></div></div>
-    <p class="pb-lead"><b>The commands and keys worth knowing by heart.</b> Type <code>/</code> in any session to see the full list.</p>
-
-    <div class="pb-cheat">
-      <div class="col">
-        <div class="lbl">In your terminal</div>
-        <dl>
-          <div><dt><code>claude</code></dt><dd>Start a session in the current folder</dd></div>
-          <div><dt><code>claude "your task"</code></dt><dd>Start a session with a first prompt</dd></div>
-          <div><dt><code>claude -c</code></dt><dd>Continue your most recent conversation here</dd></div>
-          <div><dt><code>claude -r "name"</code></dt><dd>Resume a past session by name or ID</dd></div>
-          <div><dt><code>claude -p "task"</code></dt><dd>Run one task and exit (great with piped files)</dd></div>
-          <div><dt><code>claude mcp list</code></dt><dd>See your connected tools</dd></div>
-          <div><dt><code>claude update</code></dt><dd>Update to the latest version</dd></div>
-        </dl>
-      </div>
-      <div class="col">
-        <div class="lbl">Inside a session</div>
-        <dl>
-          <div><dt><code>/help</code></dt><dd>Show help and available commands</dd></div>
-          <div><dt><code>/init</code></dt><dd>Create a starting CLAUDE.md for this project</dd></div>
-          <div><dt><code>/memory</code></dt><dd>Edit CLAUDE.md files and see what Claude remembers</dd></div>
-          <div><dt><code>/plan</code></dt><dd>Enter plan mode (research and propose, no edits)</dd></div>
-          <div><dt><code>/clear</code></dt><dd>Start a fresh conversation</dd></div>
-          <div><dt><code>/compact</code></dt><dd>Summarize the conversation to free up space</dd></div>
-          <div><dt><code>/context</code></dt><dd>See how full the conversation is</dd></div>
-          <div><dt><code>/resume</code></dt><dd>Pick up an earlier conversation</dd></div>
-          <div><dt><code>/rewind</code></dt><dd>Roll files and conversation back to an earlier point</dd></div>
-          <div><dt><code>/skills</code></dt><dd>List your installed skills</dd></div>
-          <div><dt><code>/mcp</code></dt><dd>Sign in to and check connected tools</dd></div>
-          <div><dt><code>/permissions</code></dt><dd>Set what Claude may do without asking</dd></div>
-          <div><dt><code>/usage</code></dt><dd>Session cost and plan usage</dd></div>
-          <div><dt><code>/btw</code></dt><dd>Ask a side question without adding it to the conversation</dd></div>
-          <div><dt><code>/exit</code></dt><dd>Exit Claude Code</dd></div>
-        </dl>
-      </div>
-      <div class="col">
-        <div class="lbl">Keys</div>
-        <dl>
-          <div><dt><code>Esc</code></dt><dd>Stop Claude mid-step and redirect, keeping the work so far</dd></div>
-          <div><dt><code>Esc</code> <code>Esc</code></dt><dd>On an empty prompt: open the rewind menu</dd></div>
-          <div><dt><code>Shift+Tab</code></dt><dd>Cycle permission modes (Manual, Accept edits, Plan…)</dd></div>
-          <div><dt><code>Ctrl+C</code></dt><dd>Interrupt; with nothing running, clears input, press again to exit</dd></div>
-          <div><dt><code>Ctrl+V</code></dt><dd>Paste an image from your clipboard</dd></div>
-          <div><dt><code>Ctrl+R</code></dt><dd>Search your previous prompts</dd></div>
-          <div><dt><code>\</code> then <code>Enter</code></dt><dd>New line without sending (works in every terminal)</dd></div>
-          <div><dt><code>@</code></dt><dd>Point at a file (autocompletes paths)</dd></div>
-          <div><dt><code>!</code></dt><dd>At the start: run a terminal command directly</dd></div>
-          <div><dt><code>/</code></dt><dd>At the start: commands and skills</dd></div>
-        </dl>
-      </div>
-    </div>
-    <p class="pb-src">Commands and shortcuts checked against Anthropic's Claude Code documentation at <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">code.claude.com/docs</a>. Claude Code updates often, so if something looks different, <code>/help</code> has the current list.</p>
+  <div class="pb-head"><span class="pb-num" aria-hidden="true">10</span><div><div class="kicker">Bookmark this</div><h2 class="pb-h">The cheat <em>sheet</em></h2></div></div>
+  <p class="pb-lead"><b>The commands and keys worth knowing by heart.</b> Type <code>/</code> in any session for the full list.</p>
+  <div class="pb-cheat">
+    <h3>In your terminal</h3>
+    <div class="row"><span class="pb-chip">claude</span><span>Start a session in the current folder</span></div>
+    <div class="row"><span class="pb-chip">claude "your task"</span><span>Start a session with a first prompt</span></div>
+    <div class="row"><span class="pb-chip">claude -c</span><span>Continue your most recent conversation here</span></div>
+    <div class="row"><span class="pb-chip">claude -r "name"</span><span>Resume a past session by name or ID</span></div>
+    <div class="row"><span class="pb-chip">claude -p "task"</span><span>Run one task and exit (great with piped files)</span></div>
+    <div class="row"><span class="pb-chip">claude mcp list</span><span>See your connected tools</span></div>
+    <div class="row"><span class="pb-chip">claude update</span><span>Update to the latest version</span></div>
+    <div class="row"><span class="pb-chip">claude --version</span><span>Check it's installed</span></div>
+    <h3>Inside a session</h3>
+    <div class="row"><span class="pb-chip">/help</span><span>Show help and available commands</span></div>
+    <div class="row"><span class="pb-chip">/init</span><span>Create a starting CLAUDE.md</span></div>
+    <div class="row"><span class="pb-chip">/memory</span><span>Edit CLAUDE.md, see what Claude remembers</span></div>
+    <div class="row"><span class="pb-chip">/plan</span><span>Plan mode: research and propose, no edits</span></div>
+    <div class="row"><span class="pb-chip">/clear</span><span>Start a fresh conversation</span></div>
+    <div class="row"><span class="pb-chip">/compact</span><span>Summarize to free up space</span></div>
+    <div class="row"><span class="pb-chip">/context</span><span>See how full the conversation is</span></div>
+    <div class="row"><span class="pb-chip">/resume</span><span>Pick up an earlier conversation</span></div>
+    <div class="row"><span class="pb-chip">/rewind</span><span>Roll files and conversation back</span></div>
+    <div class="row"><span class="pb-chip">/skills</span><span>List your installed skills</span></div>
+    <div class="row"><span class="pb-chip">/mcp</span><span>Sign in to and check connected tools</span></div>
+    <div class="row"><span class="pb-chip">/permissions</span><span>Set what Claude may do without asking</span></div>
+    <div class="row"><span class="pb-chip">/usage</span><span>Session cost and plan usage</span></div>
+    <div class="row"><span class="pb-chip">/btw</span><span>Side question, kept out of the conversation</span></div>
+    <h3>Keys</h3>
+    <div class="row"><span class="pb-chip">Esc</span><span>Stop mid-step and redirect, keeping the work so far</span></div>
+    <div class="row"><span class="pb-chip">Esc Esc</span><span>On an empty prompt: open the rewind menu</span></div>
+    <div class="row"><span class="pb-chip">Shift+Tab</span><span>Cycle permission modes</span></div>
+    <div class="row"><span class="pb-chip">Ctrl+C</span><span>Interrupt; with nothing running, clear input, again to exit</span></div>
+    <div class="row"><span class="pb-chip">Ctrl+V</span><span>Paste an image from your clipboard</span></div>
+    <div class="row"><span class="pb-chip">Ctrl+R</span><span>Search your previous prompts</span></div>
+    <div class="row"><span class="pb-chip">\ then Enter</span><span>New line without sending</span></div>
+    <div class="row"><span class="pb-chip">@ &nbsp;! &nbsp;/</span><span>Point at a file · run a terminal command · commands and skills</span></div>
   </div>
+  <p class="pb-src">Commands and shortcuts checked against Anthropic's Claude Code documentation at <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">code.claude.com/docs</a>. Claude Code updates often; <code>/help</code> always has the current list.</p>
 </section>
+
+  </div>
+</div>
 
 <!-- ============ CLOSING CTA ============ -->
 <section class="final pb-final">
@@ -746,16 +701,38 @@ vercel</code></pre></div>
 
 <script>
 (function(){
-  function ev(id,name){var el=document.getElementById(id);if(el)el.addEventListener('click',function(){try{gtag('event',name);}catch(e){}});}
-  ev('pb-skillstack','playbook_skillstack_click');
-  ev('pb-pack','playbook_pack_download');
-  /* highlight the current section in the sticky nav */
-  var links=[].slice.call(document.querySelectorAll('.pb-jump a'));
-  if(!('IntersectionObserver' in window)||!links.length)return;
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  var bar=document.querySelector('.pb-jump .in');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;links.forEach(function(l){l.classList.remove('on');});a.classList.add('on');if(bar.scrollWidth>bar.clientWidth){try{bar.scrollTo({left:a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2,behavior:'smooth'});}catch(_){}}});},{rootMargin:'-45% 0px -50% 0px'});
-  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  function track(name){try{gtag('event',name);}catch(e){}}
+  var mb=document.getElementById('pb-skillstack');if(mb)mb.addEventListener('click',function(){track('playbook_skillstack_click');});
+  [].forEach.call(document.querySelectorAll('.pb-dl'),function(a){a.addEventListener('click',function(){track('playbook_pack_download');});});
+
+  /* copy buttons on every code block and prompt card */
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  function addCopy(host,getText,label){
+    var b=document.createElement('button');b.type='button';b.className='pb-copy';b.textContent='Copy';b.setAttribute('aria-label','Copy '+label);
+    b.addEventListener('click',function(){copyText(getText()).then(function(){b.textContent='Copied';b.classList.add('ok');track('playbook_copy');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1800);},function(){b.textContent='Select';});});
+    host.appendChild(b);
+  }
+  [].forEach.call(document.querySelectorAll('.pb-code'),function(c){var pre=c.querySelector('pre'),bar=c.querySelector('.bar');if(pre&&bar)addCopy(bar,function(){return pre.innerText.trim();},(bar.textContent||'code').trim());});
+  [].forEach.call(document.querySelectorAll('.pb-pc'),function(c){var pre=c.querySelector('pre'),top=c.querySelector('.top'),h=c.querySelector('h3');if(pre&&top)addCopy(top,function(){return pre.innerText.trim();},'prompt: '+(h?h.textContent:''));});
+
+  /* reading progress */
+  var bar=document.querySelector('.pb-progress i');
+  function prog(){var d=document.documentElement,max=d.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';}
+  window.addEventListener('scroll',prog,{passive:true});window.addEventListener('resize',prog);prog();
+
+  /* open a habit/accordion when its anchor is targeted */
+  function openTarget(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(el&&el.tagName==='DETAILS')el.open=true;}
+  window.addEventListener('hashchange',openTarget);openTarget();
+
+  /* active section in rail + mobile bar */
+  if(!('IntersectionObserver' in window))return;
+  var links=[].slice.call(document.querySelectorAll('.pb-rail ol a, .pb-jump a'));
+  var jbar=document.querySelector('.pb-jump .in');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;links.forEach(function(l){var on=l.getAttribute('href')==='#'+id;l.classList.toggle('on',on);if(on&&l.parentNode===jbar&&jbar.scrollWidth>jbar.clientWidth){try{jbar.scrollTo({left:l.offsetLeft-(jbar.clientWidth-l.offsetWidth)/2,behavior:'smooth'});}catch(_){}}});});},{rootMargin:'-40% 0px -55% 0px'});
+  [].forEach.call(document.querySelectorAll('.pb-content > .pb-sec'),function(s){io.observe(s);});
 })();
 </script>
 </body>
