@@ -135,6 +135,23 @@
         .sev-major { background: #DDBF98; color: #fff; }
         .sev-minor { background: #e8e4dd; color: #6a6a6a; }
 
+        /* ---- fix it with Claude ---- */
+        .fix-claude { margin-top: 1rem; border: 1px dashed #cdbfae; background: #FDFBF8; padding: .85rem 1rem .9rem; }
+        .fc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: .45rem; }
+        .fc-k { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #14110F; }
+        .fc-copy { font: 700 10px/1 'DM Sans', sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #9C5B33; background: none; border: 1px solid #9C5B33; padding: .5rem .8rem; min-height: 32px; cursor: pointer; flex: none; transition: background .2s, color .2s; }
+        .fc-copy:hover, .fc-copy.done { background: #9C5B33; color: #fff; }
+        .fc-prompt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; color: #39322C; overflow-wrap: anywhere; }
+        .fc-skill { display: inline-block; margin-top: .55rem; font-size: 12px; color: #9C5B33; border-bottom: 1px solid rgba(156,91,51,.4); text-decoration: none; }
+        .chip-money { background: #14110F; color: #DDBF98; }
+        .trust-line { font-size: 12px; line-height: 1.5; color: #6b625a; font-style: italic; max-width: 40rem; }
+        .dl-skip { font-size: 13px; color: #6b625a; border-bottom: 1px solid currentColor; text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .rec-card > .flex { flex-direction: column; gap: .35rem; }
+            .rec-num { font-size: 2.3rem; }
+            .fix-claude { margin-left: -.25rem; margin-right: -.25rem; }
+        }
         @media (max-width: 768px) {
             h1 { font-size: 2.25rem !important; }
             h2 { font-size: 1.75rem !important; }
@@ -315,7 +332,7 @@
                 <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
                 <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
                 <div class="v4-two">
-                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li><li>Speed, tracking and email settings</li></ul></div>
+                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li></ul></div>
                     <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don't pay</li></ul></div>
                 </div>
                 <p class="v4-math">One fix in the sample was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.</p>
@@ -364,7 +381,7 @@
              Dismissible; hidden on print. -->
         <div id="apply-dock" class="no-print" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#14110F;color:#fff;box-shadow:0 0 0 rgba(0,0,0,.18);transform:translateY(100%);transition:transform .35s ease;">
             <div style="max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;">
-                <span style="font-size:13px;line-height:1.4;max-width:620px;">That's what a stranger sees on one page. The <strong>Revenue Recovery Audit™</strong> goes through your whole funnel and puts a dollar figure on every leak. I take four a month.</span>
+                <span id="apply-dock-text" style="font-size:13px;line-height:1.4;max-width:620px;">That's what a stranger sees on one page. The <strong>Revenue Recovery Audit™</strong> goes through your whole funnel and puts a dollar figure on every leak. I take four a month.</span>
                 <span style="display:flex;align-items:center;gap:14px;">
                     <a id="apply-dock-cta" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_dock" class="inline-block bg-white text-bordeaux px-7 py-3 font-bold uppercase tracking-[0.15em]" style="font-size:11px;white-space:nowrap;">Apply for an audit call</a>
                     <button id="apply-dock-close" aria-label="Dismiss" style="background:none;border:none;color:rgba(255,255,255,.6);font-size:20px;line-height:1;cursor:pointer;padding:4px;">&times;</button>
@@ -381,6 +398,12 @@
 
 <script>
 const SCAN_URL = 'https://marisha-email-api.vercel.app/api/scan';
+// Transparency line shown near the top of every report. Edit the wording here.
+const TRANSPARENCY_LINE = 'This is my instant scan, built on the method I use in every audit. The full audit is done by me and my team, by hand.';
+// Where the report's CTAs point.
+const APPLY_HREF = '/apply/?utm_source=audit_report';
+const SKILLS_HREF = '/playbook/?utm_source=audit_report#skills';
+const SKILL_PAGE_HREF = '/skills/?utm_source=audit_report';
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
 function goTo(name) {
@@ -511,33 +534,49 @@ function roundNice(n) {
     if (n >= 10000) return Math.round(n / 1000) * 1000;
     return Math.round(n / 100) * 100;
 }
+// Who the ending should sell to. Revenue is entered monthly; $2M a year = big enough for the $10K audit.
+let lastNumbers = null;
+let lastRecCount = 7;
+function fitOf(n) {
+    if (!n) return 'none';
+    if ((n.adSpend || 0) >= 20000 || (n.revenue || 0) * 12 >= 2000000) return 'big';
+    return 'small';
+}
 function computeDollars() {
     const val = id => Number((document.getElementById(id)?.value || '').replace(/[^0-9.]/g, ''));
-    const revenue = val('d_revenue'), adSpend = val('d_adSpend'), leads = val('d_leads'), offerPrice = val('d_offerPrice');
+    const revenue = val('d_revenue'), adSpend = val('d_adSpend'), offerPrice = val('d_offerPrice');
     const err = document.getElementById('dollar-error');
     if (!(revenue > 0)) { err.classList.remove('hidden'); return; }
     err.classList.add('hidden');
+    lastNumbers = { revenue, adSpend, offerPrice };
+    const fit = fitOf(lastNumbers);
     const S = lastOverall;
     const gap = Math.min(0.65, Math.max(0.06, (94 - S) / 94));
     const annualRev = revenue * 12;
     const high = Math.min(roundNice(annualRev * gap * 0.35), roundNice(annualRev * 0.6));
     const low = roundNice(high * 0.55);
     const lines = [
-        `Your site scored ${S}/100 against the top 10% of pages, which leaves roughly ${Math.round(gap * 100)}% of this funnel's conversion power unrealized. I count only about a third of that gap as recoverable with the fixes above. On ${fmtMoney(annualRev)} a year in revenue, that is ${fmtMoney(low)} to ${fmtMoney(high)} left on the table every 12 months.`
+        `Your site scored ${S}/100 against the top 10% of pages, which leaves roughly ${Math.round(gap * 100)}% of this funnel's conversion power unrealized. I count only about a third of that gap as recoverable with the changes below. On ${fmtMoney(annualRev)} a year in revenue, that's ${fmtMoney(low)} to ${fmtMoney(high)} left on the table every 12 months.`
     ];
     if (adSpend > 0) lines.push(`At ${fmtMoney(adSpend)} a month in ads, the same gap means about ${fmtMoney(roundNice(adSpend * 12 * gap * 0.3))} of your annual spend buys clicks the page then loses.`);
     if (offerPrice > 0) lines.push(`And every extra sale a month is worth ${fmtMoney(offerPrice * 12)} a year at your price point, so small conversion wins compound fast.`);
+    const cta = fit === 'big'
+        ? `<a href="${APPLY_HREF}" onclick="try{gtag('event','apply_click',{from:'dollars_block',score:${S}})}catch(e){}" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">Apply for an audit call</a>
+                <span class="text-xs text-white/60">Free to apply. 4-minute form. If we're not a fit, you keep this report.</span>`
+        : `<a href="#plan" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">See the ${lastRecCount} changes ↓</a>
+                <span class="text-xs text-white/60">Each one comes with a prompt you can hand to Claude.</span>`;
     document.getElementById('dollar-result').innerHTML = `
         <div class="mb-16 bg-bordeaux text-white p-8 lg:p-10">
             <p class="text-gold text-[11px] tracking-[0.3em] uppercase font-semibold mb-4">Your Annual Leak, Estimated</p>
             <h2 class="text-2xl lg:text-4xl text-white leading-snug mb-4"><span class="big-num" id="leak-low">$0</span>–<span class="big-num" id="leak-high">$0</span> a year left on the table at your current score.</h2>
             <p class="text-sm text-white/75 leading-relaxed max-w-2xl">${lines.join(' ')}</p>
-            <p class="text-sm text-white/90 leading-relaxed max-w-2xl mt-4">The Revenue Recovery Audit™ finds the leaks behind this number and tells you which to fix first.</p>
+            <p class="text-sm text-white/90 leading-relaxed max-w-2xl mt-4">${fit === 'big' ? 'The Revenue Recovery Audit™ finds the leaks behind this number and tells you which to fix first.' : `The ${lastRecCount} changes below are where this money comes back. Start with number one.`}</p>
             <div class="flex flex-wrap gap-4 items-center mt-7">
-                <a href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_dollars" onclick="try{gtag('event','apply_click',{from:'dollars_block',score:${S}})}catch(e){}" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">Apply for an audit call</a>
-                <span class="text-xs text-white/60">Free to apply. 4-minute form. If we're not a fit, you keep this report.</span>
+                ${cta}
             </div>
         </div>`;
+    renderEnding();
+    updateDock(fit);
     countUp(document.getElementById('leak-low'), low, { dur: 1200, fmt: v => fmtMoney(roundNice(v)) });
     countUp(document.getElementById('leak-high'), high, { dur: 1600, fmt: v => fmtMoney(roundNice(v)) });
     document.getElementById('dollar-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -569,7 +608,7 @@ function showApplyDock(score) {
     const cta = document.getElementById('apply-dock-cta');
     if (cta && !cta.dataset.wired) {
         cta.dataset.wired = '1';
-        cta.addEventListener('click', () => { try { if (typeof gtag === 'function') gtag('event', 'apply_click', { from: 'sticky_dock', score }); } catch (e) {} });
+        cta.addEventListener('click', () => { try { if (typeof gtag === 'function') gtag('event', cta.dataset.kind === 'skills' ? 'skills_click' : 'apply_click', { from: 'sticky_dock', score }); } catch (e) {} });
     }
     const close = document.getElementById('apply-dock-close');
     if (close && !close.dataset.wired) {
@@ -578,38 +617,97 @@ function showApplyDock(score) {
     }
 }
 
-// Ending tier: based on the same 0-100 score the report shows (same cut-offs as the verdict band).
-function tierBlock(score) {
+// Ending: picked by fit when they entered numbers, otherwise by score (same cut-offs as the verdict band).
+// big fit (ads >= $20K/mo or revenue >= $2M/yr) -> apply primary; small fit -> skills primary, audit quiet;
+// no numbers -> apply primary, skills secondary.
+function applyBtn(from, score, cls = 'v4-cta') {
+    return `<a class="${cls}" href="${APPLY_HREF}" onclick="try{gtag('event','apply_click',{from:'${from}',score:${score}})}catch(e){}">Apply for an audit call</a>`;
+}
+function skillsBtn(from, score, cls = 'v4-alt') {
+    return `<a class="${cls}" href="${SKILLS_HREF}" onclick="try{gtag('event','skills_click',{from:'${from}',score:${score}})}catch(e){}">Get the six free skills</a>`;
+}
+function tierBlock(score, fit) {
     const sc = `<div class="score"><b>${score}</b><span>/ 100</span></div>`;
+    if (fit === 'big') return `
+            <div class="v4-tier big">${sc}<p class="tname">Worth a call</p>
+                <h2 class="text-3xl lg:text-4xl">At your size, these leaks are real money.</h2>
+                <p class="t">The full audit goes past the page into your ads, emails, checkout and follow-up, and puts a dollar figure on every leak.</p>
+                <p class="m">The audit is $10,000. $100,000 found, or you pay nothing.</p>
+                <div class="row">${applyBtn('ending_big', score)}${skillsBtn('ending_big', score)}</div>
+            </div>`;
+    if (fit === 'small') return `
+            <div class="v4-tier">${sc}<p class="tname">Your next step</p>
+                <h2 class="text-3xl lg:text-4xl">Fix these yourself first, with Claude.</h2>
+                <p class="t">At your stage, the fastest money is making the ${lastRecCount} changes above yourself. The six free skills are the prompts I use, set up so Claude does the heavy lifting.</p>
+                <div class="row">${skillsBtn('ending_small', score, 'v4-cta')}<a class="v4-alt" href="${APPLY_HREF}" style="opacity:.7" onclick="try{gtag('event','apply_click',{from:'ending_small',score:${score}})}catch(e){}">Or apply for the full audit</a></div>
+            </div>`;
     if (score < 60) return `
             <div class="v4-tier big">${sc}<p class="tname">Big leaks</p>
                 <h2 class="text-3xl lg:text-4xl">This is worth a full audit.</h2>
                 <p class="t">A score this low means the page itself is leaking. The full audit checks what happens after it, in your own numbers.</p>
-                <p class="m">One fix in the sample was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.</p>
-                <div class="row"><a class="v4-cta" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_big" onclick="try{gtag('event','apply_click',{from:'tier_big',score:${score}})}catch(e){}">Apply for an audit call</a><a class="v4-alt" href="../assets/sample-audit.pdf" target="_blank" rel="noopener" onclick="try{gtag('event','sample_click',{from:'tier_big',score:${score}})}catch(e){}">See a sample audit</a></div>
+                <p class="m">One fix in the <a href="../assets/sample-audit.pdf" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor" onclick="try{gtag('event','sample_click',{from:'tier_big',score:${score}})}catch(e){}">sample audit</a> was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.</p>
+                <div class="row">${applyBtn('tier_big', score)}${skillsBtn('tier_big', score)}</div>
             </div>`;
     if (score < 80) return `
             <div class="v4-tier">${sc}<p class="tname">Some leaks</p>
                 <h2 class="text-3xl lg:text-4xl">See what a full audit finds.</h2>
                 <p class="t">Your page is leaking in places. The full audit goes past the page into your ads, emails and follow-up, and puts a dollar figure on each leak.</p>
-                <p class="m">Read page 5 first: the top fix was worth $1.0M a year, the top two $1.4M.</p>
-                <div class="row"><a class="v4-cta" href="../assets/sample-audit.pdf" target="_blank" rel="noopener" onclick="try{gtag('event','sample_click',{from:'tier_some',score:${score}})}catch(e){}">Open the sample audit</a><a class="v4-alt" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_some" onclick="try{gtag('event','apply_click',{from:'tier_some',score:${score}})}catch(e){}">Apply for an audit call</a></div>
+                <p class="m">In the <a href="../assets/sample-audit.pdf" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor" onclick="try{gtag('event','sample_click',{from:'tier_some',score:${score}})}catch(e){}">sample audit</a>, the top fix was worth $1.0M a year, the top two $1.4M.</p>
+                <div class="row">${applyBtn('tier_some', score)}${skillsBtn('tier_some', score)}</div>
             </div>`;
     return `
             <div class="v4-tier">${sc}<p class="tname">Healthy</p>
-                <h2 class="text-3xl lg:text-4xl">Your page holds up. Keep it sharp.</h2>
-                <p class="t">Start with the fixes above. These free guides cover the leaks that usually sit behind a healthy page.</p>
+                <h2 class="text-3xl lg:text-4xl">Your page holds up. The leaks are behind it.</h2>
+                <p class="t">Start with the changes above. These free guides cover the leaks that usually sit behind a healthy page.</p>
                 <ul class="v4-guides">
                     <li><a href="../blog/webinar-show-up-rate.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Webinar show-up rate: why 72% of sign-ups don't show</a></li>
                     <li><a href="../blog/post-webinar-email-sequence.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Post-webinar email sequence: the 7-day plan</a></li>
                     <li><a href="../blog/emails-going-to-spam.html" onclick="try{gtag('event','guide_click',{from:'tier_healthy'})}catch(e){}">Why your emails go to spam, and how to fix it</a></li>
                 </ul>
-                <div class="row"><a class="v4-cta" href="../blog/">All free guides</a><a class="v4-alt" href="../apply/?utm_source=scan&utm_medium=report&utm_campaign=site_scan_tier_healthy" onclick="try{gtag('event','apply_click',{from:'tier_healthy',score:${score}})}catch(e){}">Apply for an audit call</a></div>
+                <div class="row">${applyBtn('tier_healthy', score)}${skillsBtn('tier_healthy', score)}</div>
             </div>`;
+}
+function renderEnding() {
+    const el = document.getElementById('ending-tier');
+    if (el) el.innerHTML = tierBlock(lastOverall, fitOf(lastNumbers));
+}
+// Sticky dock follows the fit: smaller businesses get the free skills, not a $10K pitch.
+function updateDock(fit) {
+    const cta = document.getElementById('apply-dock-cta');
+    const txt = document.getElementById('apply-dock-text');
+    if (!cta || !txt) return;
+    if (fit === 'small') {
+        cta.textContent = 'Get the six free skills';
+        cta.href = SKILLS_HREF;
+        cta.dataset.kind = 'skills';
+        txt.innerHTML = 'Want to make these changes yourself? My <strong>six free Claude skills</strong> are the prompts I use in every audit.';
+    }
+}
+
+// -------- "Fix it with Claude" copy button --------
+function copyPrompt(btn) {
+    const text = (window.__prompts || [])[Number(btn.dataset.i)] || '';
+    const done = () => {
+        btn.textContent = 'Copied'; btn.classList.add('done');
+        setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 2000);
+        try { if (typeof gtag === 'function') gtag('event', 'prompt_copy', { rec: Number(btn.dataset.i) + 1 }); } catch (e) {}
+    };
+    const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (ok) done(); else { btn.textContent = 'Select & copy'; }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
 }
 
 function renderResults(d) {
     lastOverall = d.overall;
+    lastNumbers = null;
+    lastRecCount = (d.audit && d.audit.recommendations || []).length || 7;
     const a = d.audit;
     const b = band(d.overall);
     const circumference = 2 * Math.PI * 54;
@@ -647,14 +745,22 @@ function renderResults(d) {
     const IMPACT_CHIP = { high: 'sev-critical', medium: 'sev-major', low: 'sev-minor' };
     const EFFORT_DOTS = { 'quick-win': 1, 'half-day': 2, project: 3 };
     const EFFORT_LABEL = { 'quick-win': 'Quick win', 'half-day': 'Half a day', project: 'Project' };
-    const AREA_LABEL = { headline: 'Headline', hero: 'First fold', cta: 'Call to action', copy: 'Copy', 'social-proof': 'Social proof', offer: 'Offer', forms: 'Forms', navigation: 'Navigation', speed: 'Speed', mobile: 'Mobile', trust: 'Trust', email: 'Email', tracking: 'Tracking', journey: 'Journey' };
+    const AREA_LABEL = { headline: 'Headline', hero: 'First fold', cta: 'Call to action', copy: 'Copy', 'social-proof': 'Social proof', offer: 'Offer', pricing: 'Price framing', checkout: 'Checkout', upsell: 'After the first yes', 'follow-up': 'Follow-up', forms: 'Forms', navigation: 'Navigation', speed: 'Speed', mobile: 'Mobile', trust: 'Trust', email: 'Email', tracking: 'Tracking', journey: 'Journey' };
 
+    window.__prompts = a.recommendations.map(r => r.claudePrompt || '');
+    const fixWithClaude = (r, i) => r.claudePrompt ? `
+                    <div class="fix-claude">
+                        <div class="fc-head"><span class="fc-k">Fix it with Claude</span><button type="button" class="fc-copy no-print" data-i="${i}" onclick="copyPrompt(this)">Copy prompt</button></div>
+                        <p class="fc-prompt">${esc(r.claudePrompt)}</p>
+                        ${r.skill ? `<a class="fc-skill no-print" href="${SKILL_PAGE_HREF}" onclick="try{gtag('event','skill_click',{skill:'${esc(r.skill).replace(/'/g, '')}',rec:${i + 1}})}catch(e){}">Run it with the free ${esc(r.skill)} →</a>` : ''}
+                    </div>` : '';
     const recs = a.recommendations.map((r, i) => `
         <div class="rec-card reveal p-6 lg:p-8" style="border-left-color:${IMPACT_EDGE[r.impact]}">
             <div class="flex gap-5">
                 <span class="rec-num flex-none select-none">${String(i + 1).padStart(2, '0')}</span>
                 <div class="flex-1 min-w-0">
                     <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                        ${r.lever === 'money' ? '<span class="chip chip-money">Money lever</span>' : ''}
                         <span class="${IMPACT_CHIP[r.impact]} chip">${r.impact} impact</span>
                         <span class="chip bg-cream-dark text-gray-600">${AREA_LABEL[r.area] || esc(r.area)}</span>
                         <span class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-gray-500 font-semibold ml-1">
@@ -674,7 +780,7 @@ function renderResults(d) {
                     <div class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
                         <p><span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 block mb-0.5">Why it leaks</span>${esc(r.why)}</p>
                         <p><span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 block mb-0.5">What to expect</span>${esc(r.expectedResult || '')}</p>
-                    </div>
+                    </div>${fixWithClaude(r, i)}
                 </div>
             </div>
         </div>`).join('');
@@ -699,6 +805,7 @@ function renderResults(d) {
         </div>`;
     }).join('');
 
+    if (a.journey && Array.isArray(a.journey.pages)) a.journey.pages = a.journey.pages.filter(pg => pg && (pg.url || pg.verdict || pg.keyIssue));
     const journeyFlow = a.journey && a.journey.pages.length ? `
         <div class="flex flex-col md:flex-row items-stretch gap-2 mb-6">
             <div class="bg-bordeaux text-white p-5 flex-1 reveal">
@@ -729,7 +836,9 @@ function renderResults(d) {
                 <p class="text-[11px] tracking-[0.2em] uppercase text-gray-500">${esc(host)}</p>
             </div>
             <h1 class="text-4xl lg:text-6xl leading-tight mb-4">Verdict: <span class="${b.accent} italic">${b.label}.</span></h1>
-            <p class="text-lg lg:text-xl text-gray-600 leading-relaxed max-w-2xl mb-6">Scored against the top 10% of pages, not the average.</p>
+            ${a.openingNote ? `<p class="text-lg lg:text-xl text-gray-800 leading-relaxed max-w-2xl mb-3">${esc(a.openingNote)}</p>` : ''}
+            <p class="text-sm text-gray-500 leading-relaxed max-w-2xl mb-2">Scored against the top 10% of pages, not the average.</p>
+            <p class="trust-line mb-6">${esc(TRANSPARENCY_LINE)}</p>
             <button onclick="try{gtag('event','pdf_save',{score:${d.overall}})}catch(e){};window.print()" class="no-print text-xs uppercase tracking-[0.2em] font-semibold text-bordeaux border border-bordeaux px-5 py-3 hover:bg-bordeaux hover:text-white transition-colors">Save as PDF / share with your team</button>
         </div>
 
@@ -757,6 +866,36 @@ function renderResults(d) {
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${gradeCards}</div>
         </div>
+
+        <!-- DOLLARS (money first: right after the score, before the changes) -->
+        <div class="no-print mb-6 bg-white border border-gray-200 p-6 lg:p-10 reveal" id="dollar-block">
+            <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-3">In Your Numbers</p>
+            <h2 class="text-2xl lg:text-3xl mb-2">Want this in dollars? One number.</h2>
+            <p class="text-gray-600 leading-relaxed mb-5 max-w-2xl">Your monthly revenue. I'll turn your score into a yearly figure before you read the fixes.</p>
+            <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
+                <div class="flex-1">
+                    <label for="d_revenue" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly revenue ($)</label>
+                    <input type="text" inputmode="numeric" id="d_revenue" placeholder="120,000" onkeydown="if(event.key==='Enter')computeDollars()">
+                </div>
+                <button onclick="computeDollars()" class="btn-primary bg-bordeaux text-white px-7 py-4 font-bold uppercase tracking-[0.15em] text-xs sm:self-end" style="min-height:56px">Show me the dollars →</button>
+            </div>
+            <details class="mt-4 max-w-xl">
+                <summary class="cursor-pointer text-xs text-gray-500 select-none">Run ads? Add spend and price for sharper math (optional)</summary>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                    <div>
+                        <label for="d_adSpend" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly ad spend ($)</label>
+                        <input type="text" inputmode="numeric" id="d_adSpend" placeholder="20,000">
+                    </div>
+                    <div>
+                        <label for="d_offerPrice" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Offer price ($)</label>
+                        <input type="text" inputmode="numeric" id="d_offerPrice" placeholder="2,000">
+                    </div>
+                </div>
+            </details>
+            <p id="dollar-error" class="text-sm text-bordeaux mt-3 hidden">Enter your monthly revenue to calculate.</p>
+            <p class="mt-5"><a href="#plan" class="dl-skip">Skip, show me the ${a.recommendations.length} changes ↓</a></p>
+        </div>
+        <div id="dollar-result" class="mb-10"></div>
 
         ${d.screenshots && d.screenshots.desktop ? `
         <!-- 03 · FIRST FOLD -->
@@ -827,14 +966,14 @@ function renderResults(d) {
         </div>` : ''}
 
         <!-- 06 · ACTION PLAN -->
-        <div class="mb-16">
+        <div class="mb-16" id="plan" style="scroll-margin-top:24px">
             ${sectionHead('04', 'Your Conversion Action Plan', `The ${a.recommendations.length} changes I'd make, in order.`)}
-            <p class="text-gray-600 mb-8 max-w-2xl -mt-2">Hand this list to whoever builds your site. Each change says what to do, why it leaks, and what to expect.</p>
+            <p class="text-gray-600 mb-8 max-w-2xl -mt-2">Hand this list to whoever builds your site, or paste each prompt into Claude and do it yourself.</p>
             <div class="space-y-5">${recs}</div>
         </div>
 
-        <!-- 07 · UNDER THE HOOD -->
-        <div class="mb-16 reveal">
+        <!-- 07 · UNDER THE HOOD (only on a partial report, where these checks are all we have) -->
+        ${d.degraded ? `<div class="mb-16 reveal">
             <details class="bg-white border border-gray-200">
                 <summary class="cursor-pointer px-6 py-5 select-none">
                     <span class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold">Under the Hood</span>
@@ -847,7 +986,7 @@ function renderResults(d) {
                 </summary>
                 <div class="grid md:grid-cols-2 gap-6 p-6 pt-2">${infraSections}</div>
             </details>
-        </div>
+        </div>` : ''}
 
         <!-- 08 · TOP PRIORITY -->
         <div class="mb-16 bg-bordeaux text-white p-8 lg:p-10 relative overflow-hidden reveal">
@@ -857,44 +996,16 @@ function renderResults(d) {
             <p class="text-sm lg:text-base text-white/85 leading-relaxed max-w-2xl">${esc(a.topPriority.detail)}</p>
         </div>
 
-        <!-- 09 · DOLLARS -->
-        <div class="no-print mb-16 bg-white border border-gray-200 p-8 lg:p-10 reveal" id="dollar-block">
-            <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-4">In Your Numbers</p>
-            <h2 class="text-2xl lg:text-3xl mb-3">Want to see what these leaks cost you in actual dollars?</h2>
-            <p class="text-gray-600 leading-relaxed mb-6 max-w-2xl">Drop in your numbers and I'll calculate it against your score. Monthly revenue is the only one I need; the rest sharpen the math.</p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5 max-w-3xl">
-                <div>
-                    <label class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly revenue ($)</label>
-                    <input type="text" inputmode="numeric" id="d_revenue" placeholder="120,000">
-                </div>
-                <div>
-                    <label class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly ad spend ($)</label>
-                    <input type="text" inputmode="numeric" id="d_adSpend" placeholder="20,000">
-                </div>
-                <div>
-                    <label class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Leads / month</label>
-                    <input type="text" inputmode="numeric" id="d_leads" placeholder="1,500">
-                </div>
-                <div>
-                    <label class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Offer price ($)</label>
-                    <input type="text" inputmode="numeric" id="d_offerPrice" placeholder="2,000">
-                </div>
-            </div>
-            <button onclick="computeDollars()" class="btn-primary bg-bordeaux text-white px-8 py-4 font-bold uppercase tracking-[0.15em] text-xs">Calculate My Leak →</button>
-            <p id="dollar-error" class="text-sm text-bordeaux mt-3 hidden">Enter your monthly revenue to calculate.</p>
-        </div>
-        <div id="dollar-result"></div>
-
         <!-- 10 · YOUR TIER -->
         <div class="border-t border-bordeaux/20 pt-12 mb-8 reveal">
             <p class="text-base lg:text-lg text-gray-700 leading-relaxed max-w-2xl mb-8">${esc(a.closingNote)}</p>
-            ${tierBlock(d.overall)}
+            <div id="ending-tier">${tierBlock(d.overall, fitOf(lastNumbers))}</div>
             <div class="v4-bridge">
                 <p class="eyebrow">Outside and inside</p>
                 <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
                 <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
                 <div class="v4-two">
-                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li><li>Speed, tracking and email settings</li></ul></div>
+                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li></ul></div>
                     <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don&#39;t pay</li></ul></div>
                 </div>
             </div>
