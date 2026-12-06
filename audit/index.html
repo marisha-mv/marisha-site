@@ -895,7 +895,7 @@ function renderResults(d) {
                 </div>
             </details>
             <p id="dollar-error" class="text-sm text-bordeaux mt-3 hidden">Enter your monthly revenue to calculate.</p>
-            <p class="mt-5"><a href="#plan" class="dl-skip">Skip, show me the ${a.recommendations.length} changes ↓</a></p>
+            <p class="mt-5"><a href="#plan" class="dl-skip">Skip, show me the ${a.recommendations.length === 1 ? 'change' : a.recommendations.length + ' changes'} ↓</a></p>
         </div>
         <div id="dollar-result" class="mb-10"></div>
 
@@ -969,7 +969,7 @@ function renderResults(d) {
 
         <!-- 06 · ACTION PLAN -->
         <div class="mb-16" id="plan" style="scroll-margin-top:24px">
-            ${sectionHead('04', 'Your Conversion Action Plan', `The ${a.recommendations.length} changes I'd make, in order.`)}
+            ${sectionHead('04', 'Your Conversion Action Plan', (a.recommendations.length === 1 ? `The one change I'd make first.` : `The ${a.recommendations.length} changes I'd make, in order.`))}
             <p class="text-gray-600 mb-8 max-w-2xl -mt-2">Hand this list to whoever builds your site, or paste each prompt into Claude and do it yourself.</p>
             <div class="space-y-5">${recs}</div>
         </div>
