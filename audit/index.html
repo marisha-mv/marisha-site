@@ -481,9 +481,11 @@ async function startScan() {
         const res = await fetch(SCAN_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url, firstName, email }),
+            body: JSON.stringify({ url, firstName, email, stream: true }),
         });
-        const data = await res.json();
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) { data = { ok: false }; }
         finishSteps();
         if (!res.ok || !data.ok) throw Object.assign(new Error('scan_failed'), { friendly: data.message });
         setTimeout(() => { renderResults(data); goTo('results'); try { if (typeof gtag === 'function') gtag('event', 'scan_completed', { score: data.overall }); } catch (e) {} }, 600);
