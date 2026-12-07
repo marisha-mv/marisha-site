@@ -253,6 +253,190 @@
   #screen-intro .text-lg{font-size:17px}
   .au-next li,.au-trust p,.v4-run .note{font-size:16px}
 }
+/* results v2 (r2): editorial report layout */
+.r2{color:#14110F}
+.r2 .r2-k{display:block;font:600 11px/1.3 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9C5B33;margin-bottom:8px}
+.r2-sec{margin-bottom:88px}
+.r2-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:#14110F;color:#F6F0E7;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.r2-btn:hover{background:#9C5B33}
+.r2-link{background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0;font:500 12px/1 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#39322C;cursor:pointer}
+
+/* cover */
+.r2-cover{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start;padding-bottom:48px;margin-bottom:40px;border-bottom:1px solid rgba(20,17,15,.14)}
+.r2-eyebrow{font:600 11px/1.5 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9C5B33;margin-bottom:22px}
+.r2-eyebrow span{color:#B9AD9F;margin:0 6px}
+.r2-cover h1{font-size:clamp(44px,6vw,76px);line-height:1;margin-bottom:26px}
+.r2-cover h1 em{color:#9C5B33}
+.r2-lede{font:400 20px/1.6 'DM Sans',sans-serif;color:#2A2420;max-width:620px;margin-bottom:30px}
+.r2-cover-act{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.r2-scorecard{background:#fff;border:1px solid #E5DED4;padding:28px 26px 22px;box-shadow:0 24px 60px -32px rgba(20,17,15,.28)}
+.r2-score-top{display:flex;gap:20px;align-items:center;padding-bottom:20px;margin-bottom:8px;border-bottom:1px solid #EDE6DC}
+.r2-ring{position:relative;width:118px;height:118px;flex:none}
+.r2-ring svg{width:100%;height:100%}
+.r2-ring > div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.r2-ring b{font:300 52px/.9 'Cormorant',Georgia,serif;letter-spacing:-.03em}
+.r2-ring span{font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.2em;color:#8E8378;margin-top:6px}
+.r2-band{font:400 30px/1.05 'Cormorant',Georgia,serif;margin-bottom:6px}
+.r2-vs{font-size:13px;line-height:1.45;color:#6F655C}
+.r2-pill{padding:12px 0;border-bottom:1px solid #F3EDE4}
+.r2-pill:last-child{border-bottom:0}
+.r2-pill-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.r2-pill-name{font:600 13px/1 'DM Sans',sans-serif;letter-spacing:.06em}
+.r2-pill-q{font-size:12px;color:#8E8378;flex:1}
+.r2-pill-score{display:flex;align-items:baseline;gap:8px}
+.r2-pill-score b{font:600 15px/1 'DM Sans',sans-serif}
+.r2-pill-score i{font:italic 400 20px/1 'Cormorant',Georgia,serif;color:#9C5B33;min-width:22px;text-align:right}
+.r2-bar{height:4px;background:#F3EDE4;overflow:hidden}
+.r2-bar span{display:block;height:100%;background:#9C5B33;transition:width 1.2s cubic-bezier(.25,1,.5,1)}
+
+/* why this score */
+.r2-why-score{margin-bottom:72px;max-width:860px}
+.r2-why-score ul{list-style:none;margin:0;padding:0}
+.r2-why-score li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid #E5DED4;font-size:17px;line-height:1.5;color:#2A2420}
+.r2-why-score li::before{content:"";position:absolute;left:0;top:22px;width:14px;height:1px;background:#9C5B33}
+.r2-more{margin-top:14px}
+.r2-more summary{cursor:pointer;font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6F655C;padding:8px 0;list-style:none}
+.r2-more summary::after{content:" +";color:#9C5B33}
+.r2-more[open] summary::after{content:" −"}
+.r2-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin-top:14px}
+.r2-notes p{font-size:15px;line-height:1.55;color:#39322C}
+
+/* start here */
+.r2-first{position:relative;overflow:hidden;background:#14110F;color:#EDE6DC;padding:40px 40px 38px}
+.r2-first .r2-k{color:#DDBF98}
+.r2-first h2{color:#F6F0E7;font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;max-width:760px}
+.r2-first p{font-size:17px;line-height:1.6;color:#D9CFC3;max-width:700px}
+.r2-first-n{position:absolute;right:-8px;top:-34px;font:italic 300 190px/1 'Cormorant',Georgia,serif;color:rgba(255,255,255,.05);pointer-events:none}
+.r2-index{background:#fff;border:1px solid #E5DED4;border-top:0;padding:26px 40px 14px}
+.r2-index-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
+.r2-index-h a{font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#39322C;text-decoration:none;border-bottom:1px solid #C9BFB2;padding-bottom:3px}
+.r2-index ol{list-style:none;margin:0;padding:0}
+.r2-index li a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid #EDE6DC;text-decoration:none;color:inherit;transition:padding .2s,color .2s}
+.r2-index li:first-child a{border-top:0}
+.r2-index li a:hover{padding-left:6px;color:#9C5B33}
+.r2-ix-n{font:italic 400 24px/1 'Cormorant',Georgia,serif;color:#9C5B33}
+.r2-ix-t{font:400 22px/1.25 'Cormorant',Georgia,serif}
+.r2-ix-m{display:flex;align-items:center;gap:8px;font:500 11px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8E8378;white-space:nowrap}
+.r2-ix-m em,.r2-fix-meta em{font-style:normal;background:#9C5B33;color:#fff;padding:4px 7px;letter-spacing:.14em}
+.r2-dot{width:3px;height:3px;border-radius:50%;background:#C9BFB2}
+
+/* first fold */
+.r2-fold{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.r2-fold figure{margin:0}
+.r2-fold.solo{grid-template-columns:1fr;max-width:880px}
+.r2-fold figcaption{margin-top:16px;font-size:15px;line-height:1.6;color:#39322C}
+.r2-fold-m .phone-frame{width:78%;margin:0 auto}
+
+/* stranger test */
+.r2-stranger{position:relative;background:#fff;border:1px solid #E5DED4;padding:36px 40px}
+.r2-stranger .stamp{position:absolute;top:28px;right:28px}
+.r2-stranger blockquote{font:italic 400 clamp(22px,2.4vw,28px)/1.45 'Cormorant',Georgia,serif;color:#2A2420;max-width:780px;padding-left:22px;border-left:2px solid #DDBF98}
+.r2-chips{display:flex;flex-wrap:wrap;gap:8px}
+.r2-chips span{font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#F3EDE4;color:#9C5B33;padding:8px 10px}
+.r2-headline{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid #E5DED4}
+.r2-headline > div{padding:30px 32px}
+.r2-headline > div:first-child{background:#FAF7F2}
+.r2-headline > div:first-child .h{color:#8E8378;text-decoration:line-through;text-decoration-color:rgba(156,91,51,.45);text-decoration-thickness:1px}
+.r2-headline > div + div{background:#14110F;color:#EDE6DC}
+.r2-headline > div + div .r2-k{color:#DDBF98}
+.r2-headline .h{font:400 clamp(22px,2.4vw,28px)/1.3 'Cormorant',Georgia,serif;margin-bottom:10px}
+.r2-headline > div + div .h{color:#F6F0E7}
+.r2-headline .s{font-size:15px;line-height:1.6;color:#D9CFC3}
+
+/* journey */
+.r2-journey{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:1px solid #E5DED4;background:#fff}
+.r2-journey li{position:relative;padding:24px 26px;border-left:1px solid #E5DED4}
+.r2-journey li:first-child{border-left:0}
+.r2-journey li.start{background:#14110F;color:#D9CFC3}
+.r2-journey li.start .r2-k{color:#DDBF98}
+.r2-journey li.start .u{color:#F6F0E7}
+.r2-journey li + li::before{content:"→";position:absolute;left:-13px;top:24px;width:24px;height:24px;border-radius:50%;background:#DDBF98;color:#14110F;font-size:13px;display:flex;align-items:center;justify-content:center}
+.r2-journey .u{font:400 20px/1.2 'Cormorant',Georgia,serif;margin-bottom:8px;word-break:break-word}
+.r2-journey p{font-size:14px;line-height:1.55}
+.r2-journey .role{font-size:13px;color:#8E8378;margin-bottom:10px}
+.r2-journey .iss{margin-top:10px;color:#2A2420}
+.r2-journey .iss b{color:#9C5B33}
+.r2-seams{background:#FAF7F2;border:1px solid #E5DED4;padding:24px 28px}
+.r2-seams p:last-child{font-size:16px;line-height:1.65;color:#2A2420}
+
+/* fixes */
+.r2-intro{font-size:17px;line-height:1.6;color:#39322C;max-width:660px;margin:-8px 0 32px}
+.r2-fixes{display:flex;flex-direction:column;gap:28px}
+.r2-fix{background:#fff;border:1px solid #E5DED4;padding:36px 40px;scroll-margin-top:24px}
+.r2-fix-head{display:grid;grid-template-columns:64px 1fr;gap:12px;margin-bottom:24px}
+.r2-fix-n{font:italic 300 56px/.8 'Cormorant',Georgia,serif;color:#DDBF98}
+.r2-fix-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:600 10.5px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8E8378;margin-bottom:12px}
+.r2-fix-meta > span{display:inline-flex;align-items:center;gap:5px}
+.r2-fix-meta .imp-high{color:#9C5B33}
+.r2-fix h3{font-size:clamp(26px,2.8vw,34px);line-height:1.12}
+.r2-ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;border:1px solid #E5DED4;margin-bottom:22px}
+.r2-now{background:#FAF7F2;padding:22px 24px}
+.r2-now .r2-k{color:#8E8378}
+.r2-now p{font:italic 400 19px/1.45 'Cormorant',Georgia,serif;color:#5A5048}
+.r2-do{padding:22px 26px;border-left:3px solid #9C5B33;background:#fff}
+.r2-do p{font:500 17px/1.6 'DM Sans',sans-serif;color:#14110F}
+.r2-why{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px}
+.r2-why p{font-size:15px;line-height:1.6;color:#39322C}
+.r2-why .r2-k{color:#6F655C;letter-spacing:.18em}
+.r2-prompt{border-top:1px solid #EDE6DC;padding-top:4px}
+.r2-prompt summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;padding:14px 0}
+.r2-prompt summary::-webkit-details-marker{display:none}
+.r2-prompt-l{display:flex;align-items:baseline;gap:10px;font:600 12px/1.3 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#14110F}
+.r2-claude{color:#C96442;font-size:15px}
+.r2-prompt-s{font-weight:400;letter-spacing:0;text-transform:none;color:#8E8378;font-size:13px}
+.r2-prompt-open{font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9C5B33;border:1px solid #DDBF98;padding:9px 12px;white-space:nowrap}
+.r2-prompt[open] .r2-prompt-open{font-size:0}
+.r2-prompt[open] .r2-prompt-open::after{content:"Hide";font-size:11px}
+.r2-prompt-b{background:#FAF7F2;border:1px solid #EDE6DC;padding:20px 22px;margin-bottom:6px}
+.r2-prompt-b .fc-prompt{font:400 13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#2A2420;white-space:pre-wrap}
+.r2-prompt-a{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.r2-prompt-a .fc-copy{background:#14110F;color:#F6F0E7;border:0;padding:11px 16px;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.r2-prompt-a .fc-copy.done{background:#2f7d4f}
+.r2-prompt-a .fc-skill{font-size:13px;color:#9C5B33}
+
+/* dollars */
+.r2-dollars{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#FAF7F2;border:1px solid #E5DED4;padding:36px 40px;margin-bottom:24px}
+.r2-dollars h2{font-size:clamp(26px,2.8vw,34px);margin-bottom:10px}
+.r2-sub{font-size:15px;line-height:1.6;color:#39322C}
+.r2-dl-row{display:flex;gap:10px;align-items:flex-end}
+.r2-dollars label{display:block;font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6F655C;margin-bottom:6px}
+.r2-dollars input{width:100%;min-height:52px;padding:0 14px;border:1px solid #D9CFC3;background:#fff;font-size:16px}
+#dollar-result:not(:empty){margin-bottom:56px}
+
+/* note from Marisha */
+.r2-note{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:start;padding:56px 0 48px;margin-top:56px;border-top:1px solid rgba(20,17,15,.14)}
+.r2-note img{width:120px;height:120px;object-fit:cover;object-position:50% 30%;border-radius:50%}
+.r2-note-t{font:400 clamp(20px,2vw,24px)/1.5 'Cormorant',Georgia,serif;color:#2A2420;max-width:720px}
+.r2-sign{font:italic 400 30px/1 'Cormorant',Georgia,serif;color:#9C5B33;margin:18px 0 18px}
+
+/* mobile */
+@media (max-width:860px){
+  .r2-cover{grid-template-columns:1fr;gap:36px}
+  .r2-lede{font-size:18px}
+  .r2-fold,.r2-headline,.r2-ba,.r2-why,.r2-notes,.r2-dollars{grid-template-columns:1fr}
+  .r2-fold-m .phone-frame{width:62%}
+  .r2-journey{grid-auto-flow:row}
+  .r2-journey li{border-left:0;border-top:1px solid #E5DED4}
+  .r2-journey li:first-child{border-top:0}
+  .r2-journey li + li::before{content:"↓";left:24px;top:-12px}
+  .r2-do{border-left:0;border-top:3px solid #9C5B33}
+  .r2-sec{margin-bottom:64px}
+  .r2-first,.r2-index,.r2-fix,.r2-stranger,.r2-dollars{padding-left:22px;padding-right:22px}
+  .r2-index li a{grid-template-columns:34px 1fr}
+  .r2-ix-m{grid-column:2;white-space:normal;flex-wrap:wrap}
+  .r2-fix-head{grid-template-columns:44px 1fr}
+  .r2-fix-n{font-size:42px}
+  .r2-stranger .stamp{position:static;display:inline-block;margin-bottom:16px}
+  .r2-prompt-s{display:none}
+  .r2-note{grid-template-columns:72px 1fr;gap:18px}
+  .r2-note img{width:72px;height:72px}
+  .r2-dl-row{flex-direction:column;align-items:stretch}
+}
+@media print{
+  .r2-scorecard,.r2-first{box-shadow:none}
+  .r2-fix{break-inside:avoid}
+  .r2-prompt summary{display:none}
+}
 </style>
 <link rel="stylesheet" href="/assets/mobile.css">
 </head>
@@ -498,9 +682,9 @@ async function startScan() {
 
 // -------- rendering (v2) --------
 function band(score) {
-    if (score >= 80) return { label: 'Sharp, with money on the table', accent: 'text-green-700', stamp: '#2f7d4f' };
-    if (score >= 60) return { label: 'Leaking', accent: 'text-gold-deep', stamp: '#9C5B33' };
-    return { label: 'Bleeding', accent: 'text-bordeaux', stamp: '#9C5B33' };
+    if (score >= 80) return { label: 'Healthy', accent: 'text-green-700', stamp: '#2f7d4f' };
+    if (score >= 60) return { label: 'Some leaks', accent: 'text-gold-deep', stamp: '#9C5B33' };
+    return { label: 'Big leaks', accent: 'text-bordeaux', stamp: '#9C5B33' };
 }
 function grade(score) {
     if (score >= 90) return 'A';
@@ -565,14 +749,14 @@ function computeDollars() {
     const cta = fit === 'big'
         ? `<a href="${APPLY_HREF}" onclick="try{gtag('event','apply_click',{from:'dollars_block',score:${S}})}catch(e){}" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">Apply for an audit call</a>
                 <span class="text-xs text-white/60">Free to apply. 4-minute form. If we're not a fit, you keep this report.</span>`
-        : `<a href="#plan" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">See the ${lastRecCount} changes ↓</a>
+        : `<a href="#start" class="inline-block bg-white text-bordeaux px-9 py-4 font-bold uppercase tracking-[0.15em] text-xs hover:bg-gold hover:text-white transition-colors">Back to the changes ↑</a>
                 <span class="text-xs text-white/60">Each one comes with a prompt you can hand to Claude.</span>`;
     document.getElementById('dollar-result').innerHTML = `
         <div class="mb-16 bg-bordeaux text-white p-8 lg:p-10">
             <p class="text-gold text-[11px] tracking-[0.3em] uppercase font-semibold mb-4">Your Annual Leak, Estimated</p>
             <h2 class="text-2xl lg:text-4xl text-white leading-snug mb-4"><span class="big-num" id="leak-low">$0</span>–<span class="big-num" id="leak-high">$0</span> a year left on the table at your current score.</h2>
             <p class="text-sm text-white/75 leading-relaxed max-w-2xl">${lines.join(' ')}</p>
-            <p class="text-sm text-white/90 leading-relaxed max-w-2xl mt-4">${fit === 'big' ? 'The Revenue Recovery Audit™ finds the leaks behind this number and tells you which to fix first.' : `The ${lastRecCount} changes below are where this money comes back. Start with number one.`}</p>
+            <p class="text-sm text-white/90 leading-relaxed max-w-2xl mt-4">${fit === 'big' ? 'The Revenue Recovery Audit™ finds the leaks behind this number and tells you which to fix first.' : `The ${lastRecCount} changes above are where this money comes back. Start with number one.`}</p>
             <div class="flex flex-wrap gap-4 items-center mt-7">
                 ${cta}
             </div>
@@ -604,6 +788,16 @@ function showApplyDock(score) {
     const dock = document.getElementById('apply-dock');
     if (!dock) return;
     if (sessionStorage.getItem('applyDockDismissed') === '1') return;
+    const plan = document.getElementById('plan');
+    if (plan && !window.__dockReady) {
+        if (!window.__dockWait) {
+            window.__dockWait = true;
+            const onScroll = () => { if (plan.getBoundingClientRect().top < innerHeight * 0.5) { removeEventListener('scroll', onScroll); window.__dockReady = true; showApplyDock(score); } };
+            addEventListener('scroll', onScroll, { passive: true });
+        }
+        return;
+    }
+    document.body.style.paddingBottom = '72px';
     dock.style.display = 'block';
     // let layout settle, then slide up
     requestAnimationFrame(() => requestAnimationFrame(() => { dock.style.transform = 'translateY(0)'; }));
@@ -749,44 +943,6 @@ function renderResults(d) {
     const EFFORT_LABEL = { 'quick-win': 'Quick win', 'half-day': 'Half a day', project: 'Project' };
     const AREA_LABEL = { headline: 'Headline', hero: 'First fold', cta: 'Call to action', copy: 'Copy', 'social-proof': 'Social proof', offer: 'Offer', pricing: 'Price framing', checkout: 'Checkout', upsell: 'After the first yes', 'follow-up': 'Follow-up', forms: 'Forms', navigation: 'Navigation', speed: 'Speed', mobile: 'Mobile', trust: 'Trust', email: 'Email', tracking: 'Tracking', journey: 'Journey' };
 
-    window.__prompts = a.recommendations.map(r => r.claudePrompt || '');
-    const fixWithClaude = (r, i) => r.claudePrompt ? `
-                    <div class="fix-claude">
-                        <div class="fc-head"><span class="fc-k">Fix it with Claude</span><button type="button" class="fc-copy no-print" data-i="${i}" onclick="copyPrompt(this)">Copy prompt</button></div>
-                        <p class="fc-prompt">${esc(r.claudePrompt)}</p>
-                        ${r.skill ? `<a class="fc-skill no-print" href="${SKILL_PAGE_HREF}" onclick="try{gtag('event','skill_click',{skill:'${esc(r.skill).replace(/'/g, '')}',rec:${i + 1}})}catch(e){}">Run it with the free ${esc(r.skill)} →</a>` : ''}
-                    </div>` : '';
-    const recs = a.recommendations.map((r, i) => `
-        <div class="rec-card reveal p-6 lg:p-8" style="border-left-color:${IMPACT_EDGE[r.impact]}">
-            <div class="flex gap-5">
-                <span class="rec-num flex-none select-none">${String(i + 1).padStart(2, '0')}</span>
-                <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                        ${r.lever === 'money' ? '<span class="chip chip-money">Money lever</span>' : ''}
-                        <span class="${IMPACT_CHIP[r.impact]} chip">${r.impact} impact</span>
-                        <span class="chip bg-cream-dark text-gray-600">${AREA_LABEL[r.area] || esc(r.area)}</span>
-                        <span class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-gray-500 font-semibold ml-1">
-                            ${[1,2,3].map(n => `<span class="effort-dot ${n <= EFFORT_DOTS[r.effort] ? 'on' : ''}"></span>`).join('')}
-                            ${EFFORT_LABEL[r.effort] || esc(r.effort)}
-                        </span>
-                    </div>
-                    <h3 class="text-xl lg:text-2xl mb-4">${esc(r.title)}</h3>
-                    <div class="evidence px-4 py-3 mb-4">
-                        <p class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 not-italic mb-1">On your site now</p>
-                        <p class="text-sm text-gray-600">${esc(r.current)}</p>
-                    </div>
-                    <div class="bg-cream-dark/60 px-4 py-3 mb-4 border-l-2 border-bordeaux">
-                        <p class="text-[10px] tracking-[0.2em] uppercase font-semibold text-bordeaux mb-1">What I'd do</p>
-                        <p class="text-sm lg:text-base text-gray-900 leading-relaxed font-medium">${esc(r.change)}</p>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
-                        <p><span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 block mb-0.5">Why it leaks</span>${esc(r.why)}</p>
-                        <p><span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-500 block mb-0.5">What to expect</span>${esc(r.expectedResult || '')}</p>
-                    </div>${fixWithClaude(r, i)}
-                </div>
-            </div>
-        </div>`).join('');
-
     const infraCounts = d.infra.findings.reduce((m, f) => (m[f.status] = (m[f.status] || 0) + 1, m), {});
     const infraSections = ['speed', 'deliverability', 'capture', 'tracking'].map(sec => {
         const rows = d.infra.findings.filter(f => f.section === sec);
@@ -807,175 +963,169 @@ function renderResults(d) {
         </div>`;
     }).join('');
 
-    if (a.journey && Array.isArray(a.journey.pages)) a.journey.pages = a.journey.pages.filter(pg => pg && (pg.url || pg.verdict || pg.keyIssue));
-    const journeyFlow = a.journey && a.journey.pages.length ? `
-        <div class="flex flex-col md:flex-row items-stretch gap-2 mb-6">
-            <div class="bg-bordeaux text-white p-5 flex-1 reveal">
-                <p class="text-[10px] tracking-[0.2em] uppercase font-semibold text-gold mb-2">Start · Your homepage</p>
-                <p class="text-sm text-white/85 leading-relaxed">${esc(host)}</p>
-                <p class="text-xs text-white/60 mt-2">Where the promise gets made.</p>
-            </div>
-            ${a.journey.pages.map(pg => `
-            <div class="hidden md:flex items-center flow-arrow select-none">→</div>
-            <div class="md:hidden text-center flow-arrow select-none leading-none">↓</div>
-            <div class="bg-white border border-gray-200 p-5 flex-1 reveal">
-                <p class="text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-1 break-all">${esc(pg.url.replace(/^https?:\/\//, ''))}</p>
-                <p class="text-[10px] tracking-[0.2em] uppercase font-semibold text-bordeaux mb-2">${esc(pg.role)}</p>
-                <p class="text-xs text-gray-700 leading-relaxed mb-2">${esc(pg.verdict)}</p>
-                <p class="text-xs leading-relaxed"><strong class="text-bordeaux">Key issue:</strong> ${esc(pg.keyIssue)}</p>
-            </div>`).join('')}
-        </div>` : '';
+    window.__prompts = a.recommendations.map(r => r.claudePrompt || '');
+    const recsN = a.recommendations.length;
+    const IMPACT_TXT = { high: 'High impact', medium: 'Medium impact', low: 'Low impact' };
+    const shortHost = host.replace(/^www\./, '');
 
-    const html = `
-    <div class="fade-in-calc">
-        <!-- 01 · VERDICT -->
-        <div class="mb-14 pb-10 border-b border-bordeaux/20 reveal in">
-            <div class="flex flex-wrap items-center gap-3 mb-6">
-                <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold">Your Website Audit</p>
-                <span class="text-gray-400">·</span>
-                <p class="text-[11px] tracking-[0.2em] uppercase text-gray-500">${dateStr}</p>
-                <span class="text-gray-400">·</span>
-                <p class="text-[11px] tracking-[0.2em] uppercase text-gray-500">${esc(host)}</p>
-            </div>
-            <h1 class="text-4xl lg:text-6xl leading-tight mb-4">Verdict: <span class="${b.accent} italic">${b.label}.</span></h1>
-            ${a.openingNote ? `<p class="text-lg lg:text-xl text-gray-800 leading-relaxed max-w-2xl mb-3">${esc(a.openingNote)}</p>` : ''}
-            <p class="text-sm text-gray-500 leading-relaxed max-w-2xl mb-2">Scored against the top 10% of pages, not the average.</p>
-            <p class="trust-line mb-6">${esc(TRANSPARENCY_LINE)}</p>
-            <button onclick="try{gtag('event','pdf_save',{score:${d.overall}})}catch(e){};window.print()" class="no-print text-xs uppercase tracking-[0.2em] font-semibold text-bordeaux border border-bordeaux px-5 py-3 hover:bg-bordeaux hover:text-white transition-colors">Save as PDF / share with your team</button>
-        </div>
+    // --- the pillar rows inside the score card ---
+    const pillarRows = PILLAR_META.map(([key, name, q]) => {
+        const p = a.pillars[key];
+        return `
+            <div class="r2-pill">
+                <div class="r2-pill-top"><span class="r2-pill-name">${name}</span><span class="r2-pill-q">${q}</span><span class="r2-pill-score"><b data-count="${p.score}">0</b><i>${grade(p.score)}</i></span></div>
+                <div class="r2-bar"><span class="pillar-bar" style="width:0%" data-w="${p.score}%"></span></div>
+            </div>`;
+    }).join('');
+    const pillarNotes = PILLAR_META.map(([key, name]) => `<div><span class="r2-k">${name} · ${a.pillars[key].score}</span><p>${esc(a.pillars[key].verdict)}</p></div>`).join('');
 
-        <!-- 02 · SCORE + GRADE CARDS -->
-        <div class="mb-16 pb-12 border-b border-gray-200">
-            <div class="grid md:grid-cols-[176px_1fr] gap-10 items-center mb-8 reveal">
-                <div class="flex justify-center md:justify-start">
-                    <div class="relative w-44 h-44">
-                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-                            <circle cx="60" cy="60" r="54" stroke="#e5e5e5" stroke-width="8" fill="none"></circle>
-                            <circle class="score-ring" cx="60" cy="60" r="54" stroke="#9C5B33" stroke-width="8" fill="none" stroke-linecap="square" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}" data-offset="${offset}"></circle>
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center">
-                            <p class="text-6xl font-bold big-num" data-count="${d.overall}">0</p>
-                            <p class="text-[10px] uppercase tracking-[0.25em] text-gray-500 mt-1">/ 100</p>
-                        </div>
-                    </div>
-                </div>
+    // --- at-a-glance index of the fixes ---
+    const index = a.recommendations.map((r, i) => `
+            <li><a href="#fix-${i + 1}" onclick="try{gtag('event','fix_index_click',{rec:${i + 1}})}catch(e){}">
+                <span class="r2-ix-n">${String(i + 1).padStart(2, '0')}</span>
+                <span class="r2-ix-t">${esc(r.title)}</span>
+                <span class="r2-ix-m">${r.lever === 'money' ? '<em>Money</em>' : ''}${IMPACT_TXT[r.impact] || ''}<span class="r2-dot"></span>${EFFORT_LABEL[r.effort] || esc(r.effort || '')}</span>
+            </a></li>`).join('');
+
+    // --- the fix cards ---
+    const recs = a.recommendations.map((r, i) => `
+        <article class="r2-fix reveal" id="fix-${i + 1}">
+            <header class="r2-fix-head">
+                <span class="r2-fix-n">${String(i + 1).padStart(2, '0')}</span>
                 <div>
-                    <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-3">Why This Score</p>
-                    <div class="space-y-2">
-                        ${a.scoreReasons.map(r => `<p class="flex gap-3 text-sm lg:text-base text-gray-800"><span class="text-bordeaux font-bold flex-none">→</span><span>${esc(r)}</span></p>`).join('')}
+                    <p class="r2-fix-meta">${r.lever === 'money' ? '<em>Money lever</em>' : ''}<span class="imp-${r.impact}">${IMPACT_TXT[r.impact] || ''}</span><span>${AREA_LABEL[r.area] || esc(r.area || '')}</span><span>${[1,2,3].map(n => `<span class="effort-dot ${n <= EFFORT_DOTS[r.effort] ? 'on' : ''}"></span>`).join('')} ${EFFORT_LABEL[r.effort] || esc(r.effort || '')}</span></p>
+                    <h3>${esc(r.title)}</h3>
+                </div>
+            </header>
+            <div class="r2-ba">
+                <div class="r2-now"><span class="r2-k">On your site now</span><p>${esc(r.current)}</p></div>
+                <div class="r2-do"><span class="r2-k">What I'd do</span><p>${esc(r.change)}</p></div>
+            </div>
+            <div class="r2-why">
+                <p><span class="r2-k">Why it costs you</span>${esc(r.why)}</p>
+                ${r.expectedResult ? `<p><span class="r2-k">What changes</span>${esc(r.expectedResult)}</p>` : ''}
+            </div>
+            ${r.claudePrompt ? `
+            <details class="r2-prompt">
+                <summary><span class="r2-prompt-l"><span class="r2-claude">✳</span>Do it with Claude <span class="r2-prompt-s">a prompt written for this fix</span></span><span class="r2-prompt-open no-print">Show prompt</span></summary>
+                <div class="r2-prompt-b">
+                    <p class="fc-prompt">${esc(r.claudePrompt)}</p>
+                    <div class="r2-prompt-a no-print">
+                        <button type="button" class="fc-copy" data-i="${i}" onclick="copyPrompt(this)">Copy prompt</button>
+                        ${r.skill ? `<a class="fc-skill" href="${SKILL_PAGE_HREF}" onclick="try{gtag('event','skill_click',{skill:'${esc(r.skill).replace(/'/g, '')}',rec:${i + 1}})}catch(e){}">Or run it with the free ${esc(r.skill)} →</a>` : ''}
                     </div>
                 </div>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${gradeCards}</div>
-        </div>
+            </details>` : ''}
+        </article>`).join('');
 
-        <!-- DOLLARS (money first: right after the score, before the changes) -->
-        <div class="no-print mb-6 bg-white border border-gray-200 p-6 lg:p-10 reveal" id="dollar-block">
-            <p class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold mb-3">In Your Numbers</p>
-            <h2 class="text-2xl lg:text-3xl mb-2">Want this in dollars? One number.</h2>
-            <p class="text-gray-600 leading-relaxed mb-5 max-w-2xl">Your monthly revenue. I'll turn your score into a yearly figure before you read the fixes.</p>
-            <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
-                <div class="flex-1">
-                    <label for="d_revenue" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly revenue ($)</label>
-                    <input type="text" inputmode="numeric" id="d_revenue" placeholder="120,000" onkeydown="if(event.key==='Enter')computeDollars()">
+    const sameAsHome = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') === shortHost.replace(/\/$/, '');
+    if (a.journey && Array.isArray(a.journey.pages)) a.journey.pages = a.journey.pages.filter(pg => pg && (pg.url || pg.verdict || pg.keyIssue) && !sameAsHome(pg.url));
+    const journeyFlow = a.journey && a.journey.pages.length ? `
+        <ol class="r2-journey">
+            <li class="start reveal"><span class="r2-k">Step 1 · Your homepage</span><p class="u">${esc(shortHost)}</p><p>Where the promise gets made.</p></li>
+            ${a.journey.pages.map((pg, k) => `
+            <li class="reveal"><span class="r2-k">Step ${k + 2}</span><p class="u">${esc((pg.url || '').replace(/^https?:\/\/(www\.)?/, ''))}</p>${pg.role ? `<p class="role">${esc(pg.role)}</p>` : ''}<p>${esc(pg.verdict || '')}</p>${pg.keyIssue ? `<p class="iss"><b>The catch:</b> ${esc(pg.keyIssue)}</p>` : ''}</li>`).join('')}
+        </ol>` : '';
+
+    const tp = a.topPriority || {};
+    const html = `
+    <div class="fade-in-calc r2">
+        <!-- COVER -->
+        <section class="r2-cover reveal in">
+            <div class="r2-cover-l">
+                <p class="r2-eyebrow">Website audit <span>·</span> ${esc(shortHost)} <span>·</span> ${dateStr}</p>
+                <h1>Verdict: <em>${b.label}.</em></h1>
+                ${a.openingNote ? `<p class="r2-lede">${esc(a.openingNote)}</p>` : ''}
+                <div class="r2-cover-act no-print">
+                    <a href="#start" class="r2-btn">See what to fix first ↓</a>
+                    <button type="button" class="r2-link" onclick="try{gtag('event','pdf_save',{score:${d.overall}})}catch(e){};document.querySelectorAll('details').forEach(x=>x.open=true);window.print()">Save as PDF</button>
                 </div>
-                <button onclick="computeDollars()" class="btn-primary bg-bordeaux text-white px-7 py-4 font-bold uppercase tracking-[0.15em] text-xs sm:self-end" style="min-height:56px">Show me the dollars →</button>
             </div>
-            <details class="mt-4 max-w-xl">
-                <summary class="cursor-pointer text-xs text-gray-500 select-none">Run ads? Add spend and price for sharper math (optional)</summary>
-                <div class="grid grid-cols-2 gap-3 mt-3">
-                    <div>
-                        <label for="d_adSpend" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Monthly ad spend ($)</label>
-                        <input type="text" inputmode="numeric" id="d_adSpend" placeholder="20,000">
+            <aside class="r2-scorecard">
+                <div class="r2-score-top">
+                    <div class="r2-ring">
+                        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="#EDE6DC" stroke-width="6" fill="none"></circle><circle class="score-ring" cx="60" cy="60" r="54" stroke="#9C5B33" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}" data-offset="${offset}" transform="rotate(-90 60 60)"></circle></svg>
+                        <div><b data-count="${d.overall}">0</b><span>/ 100</span></div>
                     </div>
-                    <div>
-                        <label for="d_offerPrice" class="block text-[10px] uppercase tracking-[0.12em] font-semibold mb-1 text-gray-600">Offer price ($)</label>
-                        <input type="text" inputmode="numeric" id="d_offerPrice" placeholder="2,000">
-                    </div>
+                    <div><p class="r2-k">Overall score</p><p class="r2-band">${b.label}</p><p class="r2-vs">Against the top 10% of pages, not the average.</p></div>
                 </div>
-            </details>
-            <p id="dollar-error" class="text-sm text-bordeaux mt-3 hidden">Enter your monthly revenue to calculate.</p>
-            <p class="mt-5"><a href="#plan" class="dl-skip">Skip, show me the ${a.recommendations.length === 1 ? 'change' : a.recommendations.length + ' changes'} ↓</a></p>
-        </div>
-        <div id="dollar-result" class="mb-10"></div>
+                ${pillarRows}
+            </aside>
+        </section>
+
+        <!-- WHY THIS SCORE -->
+        <section class="r2-why-score reveal">
+            <p class="r2-k">Why this score</p>
+            <ul>${a.scoreReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+            <details class="r2-more"><summary>How each part scored</summary><div class="r2-notes">${pillarNotes}</div></details>
+        </section>
+
+        <!-- START HERE -->
+        <section id="start" class="r2-sec" style="scroll-margin-top:24px">
+            ${tp.title ? `
+            <div class="r2-first reveal">
+                <span class="r2-first-n" aria-hidden="true">№1</span>
+                <p class="r2-k">If you only do one thing</p>
+                <h2>${esc(tp.title)}</h2>
+                <p>${esc(tp.detail || '')}</p>
+            </div>` : ''}
+            <div class="r2-index reveal">
+                <div class="r2-index-h"><p class="r2-k">${recsN === 1 ? 'The change I’d make' : `The ${recsN} changes I’d make, in order`}</p><a href="#plan" class="no-print">Read them in full ↓</a></div>
+                <ol>${index}</ol>
+            </div>
+        </section>
 
         ${d.screenshots && d.screenshots.desktop ? `
-        <!-- 03 · FIRST FOLD -->
-        <div class="mb-16 reveal">
-            ${sectionHead('01', 'Your First Fold, As Visitors See It', 'This is the moment you win or lose the click.')}
-            <div class="grid md:grid-cols-5 gap-8 items-start">
-                <div class="md:col-span-3">
+        <!-- FIRST FOLD -->
+        <section class="r2-sec reveal">
+            ${sectionHead('01', 'Your first screen, as a visitor sees it', 'This is where you win or lose the click.')}
+            <div class="r2-fold${d.screenshots.mobile ? '' : ' solo'}">
+                <figure>
                     <div class="browser-frame">
-                        <div class="browser-bar">
-                            <span class="browser-dot" style="background:#e0564f"></span>
-                            <span class="browser-dot" style="background:#e5a93d"></span>
-                            <span class="browser-dot" style="background:#5fb865"></span>
-                            <span class="browser-url">${esc(host)}</span>
-                        </div>
-                        <img src="data:image/jpeg;base64,${d.screenshots.desktop}" alt="Desktop first fold" class="w-full block">
+                        <div class="browser-bar"><span class="browser-dot" style="background:#e0564f"></span><span class="browser-dot" style="background:#e5a93d"></span><span class="browser-dot" style="background:#5fb865"></span><span class="browser-url">${esc(host)}</span></div>
+                        <img src="data:image/jpeg;base64,${d.screenshots.desktop}" alt="Desktop first screen" class="w-full block">
                     </div>
-                    <p class="text-sm text-gray-700 leading-relaxed mt-4"><span class="chip bg-cream-dark text-gray-600 mr-2">Desktop</span>${esc(a.firstFoldVisual.desktop)}</p>
-                </div>
-                <div class="md:col-span-2">
-                    ${d.screenshots.mobile ? `
-                    <div class="phone-frame w-2/3 mx-auto md:mx-0">
-                        <div class="phone-notch"></div>
-                        <img src="data:image/jpeg;base64,${d.screenshots.mobile}" alt="Mobile first fold" class="w-full">
-                    </div>` : ''}
-                    <p class="text-sm text-gray-700 leading-relaxed mt-4"><span class="chip sev-critical mr-2">Phone</span>${esc(a.firstFoldVisual.mobile)}</p>
-                </div>
+                    <figcaption><span class="r2-k">On a laptop</span>${esc(a.firstFoldVisual.desktop)}</figcaption>
+                </figure>
+                ${d.screenshots.mobile ? `
+                <figure class="r2-fold-m">
+                    <div class="phone-frame"><div class="phone-notch"></div><img src="data:image/jpeg;base64,${d.screenshots.mobile}" alt="Phone first screen" class="w-full"></div>
+                    <figcaption><span class="r2-k">On a phone</span>${esc(a.firstFoldVisual.mobile)}</figcaption>
+                </figure>` : ''}
             </div>
-        </div>` : ''}
+        </section>` : ''}
 
-        <!-- 04 · 5-SECOND TEST -->
-        <div class="mb-16 reveal">
-            ${sectionHead('02', 'The 5-Second Stranger Test', a.fiveSecond.passes ? 'A stranger understands what you sell.' : "A stranger can't tell what you sell.")}
-            <div class="bg-white border border-gray-200 p-6 lg:p-10 mb-6 relative overflow-hidden">
-                <span class="stamp no-print absolute top-6 right-6" style="color:${a.fiveSecond.passes ? '#2f7d4f' : '#9C5B33'}">${a.fiveSecond.passes ? 'Pass' : 'Fail'}</span>
-                <p class="text-[11px] tracking-[0.25em] uppercase font-semibold text-gray-500 mb-4">What a cold visitor concludes in 5 seconds</p>
-                <p class="serif italic text-xl lg:text-2xl text-gray-800 leading-relaxed max-w-3xl"><span class="text-gold text-4xl align-top leading-none mr-1">"</span>${esc(a.fiveSecond.strangerRead)}</p>
-                ${a.fiveSecond.missing.length ? `
-                <p class="text-[11px] tracking-[0.25em] uppercase font-semibold text-gray-500 mt-8 mb-3">Missing from your first fold</p>
-                <div class="flex flex-wrap gap-2">
-                    ${a.fiveSecond.missing.map(m => `<span class="chip" style="background:#F1E4D9;color:#9C5B33">${esc(m)}</span>`).join('')}
-                </div>` : ''}
+        <!-- STRANGER TEST -->
+        <section class="r2-sec reveal">
+            ${sectionHead('02', 'The 5-second stranger test', a.fiveSecond.passes ? 'A stranger gets what you sell.' : "A stranger can't tell what you sell.")}
+            <div class="r2-stranger">
+                <span class="stamp no-print" style="color:${a.fiveSecond.passes ? '#2f7d4f' : '#9C5B33'}">${a.fiveSecond.passes ? 'Pass' : 'Fail'}</span>
+                <p class="r2-k">What a cold visitor thinks in 5 seconds</p>
+                <blockquote>${esc(a.fiveSecond.strangerRead)}</blockquote>
+                ${a.fiveSecond.missing.length ? `<p class="r2-k" style="margin-top:22px">Missing from your first screen</p><div class="r2-chips">${a.fiveSecond.missing.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
             </div>
-            <div class="border border-gray-200 relative">
-                <div class="grid md:grid-cols-2 items-stretch">
-                    <div class="bg-cream-dark p-6 lg:p-8">
-                        <p class="text-[11px] tracking-[0.25em] uppercase font-semibold text-gray-500 mb-3">Your headline now</p>
-                        <p class="serif text-xl lg:text-2xl leading-snug text-gray-700 italic">"${esc((d.page && d.page.h1) || (d.page && d.page.title) || 'No headline found on the page')}"</p>
-                    </div>
-                    <div class="bg-bordeaux text-white p-6 lg:p-8">
-                        <p class="text-[11px] tracking-[0.25em] uppercase font-semibold text-gold mb-3">Rewritten to convert</p>
-                        <p class="serif text-xl lg:text-2xl leading-snug mb-3">"${esc(a.fiveSecond.rewrittenHeadline)}"</p>
-                        <p class="text-sm text-white/80 leading-relaxed">${esc(a.fiveSecond.rewrittenSubhead)}</p>
-                    </div>
-                </div>
-                <div class="no-print hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-gold text-white items-center justify-center serif italic text-xl shadow-lg" style="border-radius:999px">→</div>
+            <div class="r2-headline">
+                <div><p class="r2-k">Your headline now</p><p class="h">“${esc((d.page && d.page.h1) || (d.page && d.page.title) || 'No headline found on the page')}”</p></div>
+                <div><p class="r2-k">How I’d write it</p><p class="h">“${esc(a.fiveSecond.rewrittenHeadline)}”</p><p class="s">${esc(a.fiveSecond.rewrittenSubhead)}</p></div>
             </div>
-        </div>
+        </section>
 
         ${a.journey && (a.journey.pages.length || a.journey.seams) ? `
-        <!-- 05 · JOURNEY -->
-        <div class="mb-16">
-            ${sectionHead('03', "The Buyer's Journey", a.journey.pages.length ? 'I followed your funnel the way a buyer would.' : 'Where does a buyer go next?')}
+        <!-- JOURNEY -->
+        <section class="r2-sec">
+            ${sectionHead('03', "The buyer's path", a.journey.pages.length ? 'I clicked through your site the way a buyer would.' : 'Where does a buyer go next?')}
             ${journeyFlow}
-            <div class="bg-cream-dark p-6 reveal">
-                <p class="text-[11px] tracking-[0.2em] uppercase font-semibold text-gray-500 mb-2">The seams: where pages hand off to each other</p>
-                <p class="text-sm lg:text-base text-gray-800 leading-relaxed">${esc(a.journey.seams)}</p>
-            </div>
-        </div>` : ''}
+            ${a.journey.seams ? `<div class="r2-seams reveal"><p class="r2-k">Where the pages hand off</p><p>${esc(a.journey.seams)}</p></div>` : ''}
+        </section>` : ''}
 
-        <!-- 06 · ACTION PLAN -->
-        <div class="mb-16" id="plan" style="scroll-margin-top:24px">
-            ${sectionHead('04', 'Your Conversion Action Plan', (a.recommendations.length === 1 ? `The one change I'd make first.` : `The ${a.recommendations.length} changes I'd make, in order.`))}
-            <p class="text-gray-600 mb-8 max-w-2xl -mt-2">Hand this list to whoever builds your site, or paste each prompt into Claude and do it yourself.</p>
-            <div class="space-y-5">${recs}</div>
-        </div>
+        <!-- THE CHANGES -->
+        <section class="r2-sec" id="plan" style="scroll-margin-top:24px">
+            ${sectionHead('04', 'Your action plan', (recsN === 1 ? `The one change I'd make first.` : `The ${recsN} changes, in full.`))}
+            <p class="r2-intro">Each one shows what's on your page now and exactly what I'd put there instead. Hand it to whoever builds your site, or open the prompt and let Claude do it.</p>
+            <div class="r2-fixes">${recs}</div>
+        </section>
 
-        <!-- 07 · UNDER THE HOOD (only on a partial report, where these checks are all we have) -->
-        ${d.degraded ? `<div class="mb-16 reveal">
+        ${d.degraded ? `<section class="r2-sec reveal">
             <details class="bg-white border border-gray-200">
                 <summary class="cursor-pointer px-6 py-5 select-none">
                     <span class="text-gold-deep text-[11px] tracking-[0.3em] uppercase font-semibold">Under the Hood</span>
@@ -988,28 +1138,53 @@ function renderResults(d) {
                 </summary>
                 <div class="grid md:grid-cols-2 gap-6 p-6 pt-2">${infraSections}</div>
             </details>
-        </div>` : ''}
+        </section>` : ''}
 
-        <!-- 08 · TOP PRIORITY -->
-        <div class="mb-16 bg-bordeaux text-white p-8 lg:p-10 relative overflow-hidden reveal">
-            <span class="serif italic absolute -right-4 -top-10 text-[11rem] leading-none text-white/5 select-none">№1</span>
-            <p class="text-gold text-[11px] tracking-[0.3em] uppercase font-semibold mb-4">If You Only Do One Thing</p>
-            <h3 class="text-2xl lg:text-3xl mb-3 text-white">${esc(a.topPriority.title)}</h3>
-            <p class="text-sm lg:text-base text-white/85 leading-relaxed max-w-2xl">${esc(a.topPriority.detail)}</p>
-        </div>
-
-        <!-- 10 · YOUR TIER -->
-        <div class="border-t border-bordeaux/20 pt-12 mb-8 reveal">
-            <p class="text-base lg:text-lg text-gray-700 leading-relaxed max-w-2xl mb-8">${esc(a.closingNote)}</p>
-            <div id="ending-tier">${tierBlock(d.overall, fitOf(lastNumbers))}</div>
-            <div class="v4-bridge">
-                <p class="eyebrow">Outside and inside</p>
-                <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
-                <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
-                <div class="v4-two">
-                    <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first fold, on desktop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li></ul></div>
-                    <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don&#39;t pay</li></ul></div>
+        <!-- DOLLARS (optional, after the value) -->
+        <section class="no-print r2-dollars reveal" id="dollar-block">
+            <div>
+                <p class="r2-k">In your numbers</p>
+                <h2>What is this score costing you a year?</h2>
+                <p class="r2-sub">Type your monthly revenue and I'll turn the score into a yearly figure.</p>
+            </div>
+            <div>
+                <div class="r2-dl-row">
+                    <div class="flex-1">
+                        <label for="d_revenue">Monthly revenue ($)</label>
+                        <input type="text" inputmode="numeric" id="d_revenue" placeholder="120,000" onkeydown="if(event.key==='Enter')computeDollars()">
+                    </div>
+                    <button onclick="computeDollars()" class="r2-btn">Show me →</button>
                 </div>
+                <details class="mt-3">
+                    <summary class="cursor-pointer text-xs text-gray-500 select-none">Run ads? Add spend and price for sharper math</summary>
+                    <div class="grid grid-cols-2 gap-3 mt-3">
+                        <div><label for="d_adSpend">Monthly ad spend ($)</label><input type="text" inputmode="numeric" id="d_adSpend" placeholder="20,000"></div>
+                        <div><label for="d_offerPrice">Offer price ($)</label><input type="text" inputmode="numeric" id="d_offerPrice" placeholder="2,000"></div>
+                    </div>
+                </details>
+                <p id="dollar-error" class="text-sm text-bordeaux mt-3 hidden">Enter your monthly revenue to calculate.</p>
+            </div>
+        </section>
+        <div id="dollar-result"></div>
+
+        <!-- A NOTE FROM MARISHA + NEXT STEP -->
+        <section class="r2-note reveal">
+            <img src="/img/portrait-480.jpg" alt="Marisha Lakhiani" loading="lazy">
+            <div>
+                <p class="r2-k">A note from me</p>
+                <p class="r2-note-t">${esc(a.closingNote)}</p>
+                <p class="r2-sign">Marisha</p>
+                <p class="trust-line">${esc(TRANSPARENCY_LINE)}</p>
+            </div>
+        </section>
+        <div id="ending-tier">${tierBlock(d.overall, fitOf(lastNumbers))}</div>
+        <div class="v4-bridge">
+            <p class="eyebrow">Outside and inside</p>
+            <h2 class="text-3xl lg:text-5xl mb-4">This scan sees what a stranger sees. <span class="italic" style="color:#9C5B33">The audit sees your numbers.</span></h2>
+            <p class="v4-bl">Your page is only the front door. Most of the money leaks after it.</p>
+            <div class="v4-two">
+                <div><span class="k">Free website audit · outside</span><h3>What a stranger sees</h3><ul><li>Your first screen, on laptop and phone</li><li>Whether your proof backs up your promises</li><li>Where a buyer gets stuck on the page</li></ul></div>
+                <div><span class="k">Revenue Recovery Audit™ · inside</span><h3>What your numbers show</h3><ul><li>Your ad account, emails, checkout and follow-up</li><li>A dollar figure on every leak, a year</li><li>Every fix ranked by what it brings back</li><li>$100,000 found, or you don&#39;t pay</li></ul></div>
             </div>
         </div>
     </div>`;
