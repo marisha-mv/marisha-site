@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LSN4H7Q0SC"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-LSN4H7Q0SC');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your LinkedIn Command Center | Marisha Lakhiani</title>
+<meta name="description" content="Free. A Claude skill that interviews you, researches your niche and writes your own LinkedIn voice, pillars, rhythm and comment list, plus the Command Center app to run it all.">
+<meta property="og:title" content="Build Your LinkedIn Command Center | Marisha Lakhiani">
+<meta property="og:description" content="Your voice, your research, your rhythm. A free Claude skill + the Command Center app.">
+<link rel="canonical" href="https://marishalakhiani.com/command-center/">
+<meta property="og:url" content="https://marishalakhiani.com/command-center/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marishalakhiani.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131313">
+<style>
+  :root{--paper:#EFEDE8;--paper-2:#E6E3DD;--ink:#131313;--ink-2:#4A4A48;--ink-3:#8A8884;--white:#F8F7F4;--line-soft:#CFCCC5;--wine:#7A1E3F;--rose:#C64672;--amber:#C98A2D}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  .kicker{font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wine)}
+  .ticker{background:var(--ink);color:var(--white);overflow:hidden;padding:9px 0}
+  .ticker-track{display:flex;width:max-content;animation:tk 26s linear infinite}
+  .ticker-track span{font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;padding-right:20px}
+  .ticker-track span i{font-style:normal;color:var(--rose);padding-right:20px}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  .hero{display:grid;gap:34px;padding:48px 0 40px;align-items:center}
+  @media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr}}
+  .hero h1{font-family:Cormorant,Georgia,serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,7.5vw,4rem);line-height:.92;letter-spacing:-.02em;margin:16px 0 0}
+  .hero h1 .accent{color:var(--wine)}
+  .hero .sub{margin:18px 0 0;max-width:46ch;font-size:1.02rem;color:var(--ink-2)}
+  .hero .sub b{color:var(--ink);font-weight:600}
+  .ticks{list-style:none;margin:18px 0 0}
+  .ticks li{padding:7px 0 7px 26px;position:relative;font-size:.95rem;border-top:1px solid var(--line-soft)}
+  .ticks li::before{content:"✓";position:absolute;left:2px;color:var(--wine);font-weight:700}
+
+  .gate{background:var(--ink);color:var(--white);padding:26px}
+  .gate h2{font-family:Cormorant,Georgia,serif;font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1}
+  .gate p{color:#C4C2BE;font-size:.9rem;margin:10px 0 16px}
+  .gate input[type=email]{width:100%;background:transparent;border:1px solid #444;color:#fff;font:400 16px/1 'DM Sans',sans-serif;padding:15px 16px}
+  .gate input[type=email]:focus{outline:none;border-color:var(--amber)}
+  .gate .btn{width:100%;margin-top:10px}
+  .gate .fine{font-size:.72rem;color:#8F8C86;margin:10px 0 0}
+  .gate .err{color:#F3A6BF;font-size:.85rem;margin-top:8px;display:none}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wine);color:var(--white);border:1px solid var(--wine);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:16px 24px;text-decoration:none;cursor:pointer;transition:.18s;font-family:inherit}
+  .btn:hover{background:transparent;color:var(--wine)}
+  .gate .btn:hover{color:var(--white);border-color:var(--white)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--white)}
+  .btn.sm{padding:11px 16px;font-size:.62rem}
+
+  section{padding:40px 0}
+  .sec-head{font-family:Cormorant,Georgia,serif;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:-.01em;margin:6px 0 20px;line-height:1}
+  .lead{color:var(--ink-2);max-width:62ch;margin:-6px 0 22px}
+  .cards{display:grid;gap:14px}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  @media(min-width:860px){.cards.three{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--white);border:1px solid var(--line-soft);padding:22px}
+  .card .n{font-family:Cormorant,Georgia,serif;font-weight:900;font-size:1.1rem;color:var(--rose)}
+  .card h3{font-family:Cormorant,Georgia,serif;font-weight:700;text-transform:uppercase;font-size:.98rem;letter-spacing:.01em;margin:8px 0 7px}
+  .card p{font-size:.9rem;color:var(--ink-2)}
+
+  .dark{background:var(--ink);color:var(--white)}
+  .dark .sec-head{color:var(--white)} .dark .kicker{color:var(--amber)} .dark .lead{color:#C4C2BE}
+  .flow{display:grid;gap:10px;counter-reset:f}
+  @media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+  .flow div{border:1px solid #333;padding:18px}
+  .flow b{display:block;font-family:Cormorant,Georgia,serif;text-transform:uppercase;font-size:.95rem;color:var(--amber);margin-bottom:6px}
+  .flow p{font-size:.88rem;color:#C4C2BE}
+
+  #kit[hidden]{display:none}
+  .step{display:grid;gap:16px;padding:30px 0;border-top:1px solid var(--line-soft)}
+  @media(min-width:760px){.step{grid-template-columns:120px 1fr}}
+  .step .no{font-family:Cormorant,Georgia,serif;font-weight:900;font-size:3rem;line-height:.8;color:var(--wine)}
+  .step h3{font-family:Cormorant,Georgia,serif;font-weight:800;text-transform:uppercase;font-size:1.35rem;line-height:1.05;margin-bottom:8px}
+  .step p,.step li{font-size:.95rem;color:var(--ink-2)}
+  .step ol,.step ul{padding-left:20px;margin-top:8px}
+  .step li{margin:5px 0}
+  .step code{background:var(--paper-2);padding:2px 6px;font-size:.85rem}
+  .say{display:inline-block;background:var(--ink);color:var(--white);padding:10px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;margin:8px 0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .note{background:var(--white);border-left:2px solid var(--wine);padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin-top:12px}
+  pre.prompt{background:var(--white);border:1px solid var(--line-soft);border-left:2px solid var(--wine);padding:14px;max-height:280px;overflow:auto;font-size:.74rem;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:12px}
+  .unlocked{background:var(--wine);color:var(--white);padding:14px 18px;font-size:.92rem}
+
+  details{background:var(--white);border:1px solid var(--line-soft);margin-bottom:10px}
+  summary{cursor:pointer;list-style:none;padding:16px 18px;font-family:Cormorant,Georgia,serif;font-weight:700;text-transform:uppercase;font-size:.9rem;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--wine);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 18px 16px;font-size:.92rem;color:var(--ink-2)}
+
+  .final{background:var(--wine);color:var(--white);text-align:center;padding:52px 0}
+  .final h2{font-family:Cormorant,Georgia,serif;font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,6vw,2.6rem);line-height:.95}
+  .final p{margin:14px auto 24px;max-width:44ch;color:#F0DCE4}
+  .final .btn{background:var(--white);color:var(--wine);border-color:var(--white)}
+  .final .btn:hover{background:transparent;color:var(--white)}
+</style>
+<link rel="stylesheet" href="/assets/ml-skin.css">
+<link rel="stylesheet" href="/assets/mobile.css">
+</head>
+<body class="ml-lb">
+<header class="ml-top"><div class="ml-wrap">
+<a class="ml-mono" href="/" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
+<nav aria-label="Main"><ul><li><a href="/apply/">The Audit</a></li><li><a href="/checklist/">Free Scorecard</a></li><li><a href="/audit/">Free Website Audit</a></li><li><a href="/blog/">Guides</a></li></ul></nav>
+<a class="ml-btn" href="/apply/?utm_source=command_center&utm_medium=nav#apply">Apply for an audit call</a></div></header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Your voice <i>●</i> Your research <i>●</i> Your rhythm <i>●</i> Built by your own Claude <i>●</i> Free <i>●</i></span>
+  <span>Your voice <i>●</i> Your research <i>●</i> Your rhythm <i>●</i> Built by your own Claude <i>●</i> Free <i>●</i></span>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Free · Claude skill + app</div>
+      <h1>Your LinkedIn<br><span class="accent">Command Center</span></h1>
+      <p class="sub">Most LinkedIn advice is someone else's voice. This one is built from yours. <b>Your Claude interviews you, researches your niche and writes your own rules</b>, then the Command Center runs your week: what to post, what to write, who to comment on, and what's working.</p>
+      <ul class="ticks">
+        <li>A Claude skill that builds your <b>LinkedIn Brain</b> in about 25 minutes</li>
+        <li>The Command Center app: Today, Planner, Ideas, Comments, Numbers</li>
+        <li>Step-by-step: how to connect it all</li>
+      </ul>
+    </div>
+    <form class="gate" id="gate" novalidate>
+      <h2>Get the kit</h2>
+      <p>Pop your email in and the downloads and setup guide open right here. You'll also get my Wednesday letter: one real revenue leak, torn apart.</p>
+      <label for="em" class="hp">Email</label>
+      <input type="email" id="em" name="email" placeholder="you@company.com" autocomplete="email" required>
+      <div class="hp" aria-hidden="true"><input type="text" name="company_url" id="company_url" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="go">Send me the Command Center</button>
+      <p class="err" id="err">That email doesn't look right. Try again?</p>
+      <p class="fine">Free. Unsubscribe in one click.</p>
+    </form>
+  </div>
+</div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2 class="sec-head">Built from you, not a template.</h2>
+    <p class="lead">Nothing in here is mine. Your Claude does the research, writes the prompts and builds the plan around your proof and your voice.</p>
+    <div class="flow">
+      <div><b>1 · Interview</b><p>Claude asks about you, your audience, your offer and your real results, and reads posts you've written.</p></div>
+      <div><b>2 · Research</b><p>It searches your niche: what's working this month, 15 to 30 creators worth commenting on, the gaps nobody answers.</p></div>
+      <div><b>3 · Your prompts</b><p>It writes your voice rules, proof bank, pillars, posting rhythm and first 7 post ideas. Your LinkedIn Brain.</p></div>
+      <div><b>4 · Connect</b><p>Load the Brain into the Command Center, add your LinkedIn numbers and tracked link, and run the weekly rhythm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="kicker">Inside the Command Center</div>
+  <h2 class="sec-head">One place for the whole week.</h2>
+  <div class="cards three">
+    <div class="card"><div class="n">01</div><h3>Today</h3><p>Today's slot from your rhythm, posts out this week, comments done and followers against your goal.</p></div>
+    <div class="card"><div class="n">02</div><h3>Planner</h3><p>Idea to posted. A live caption check (hook length, body length, links, AI tells) and one-tap prompts to draft in your voice.</p></div>
+    <div class="card"><div class="n">03</div><h3>Ideas</h3><p>Seven a week from your own research. Keep or pass with a reason, so next week's batch learns.</p></div>
+    <div class="card"><div class="n">04</div><h3>Comments</h3><p>Your researched watchlist, a daily target split across bigger voices, peers and your local market, and A/B comment drafts.</p></div>
+    <div class="card"><div class="n">05</div><h3>Numbers</h3><p>Import your LinkedIn export, add each week by hand, see what drove it. No bots on your account.</p></div>
+    <div class="card"><div class="n">06</div><h3>Rulebook</h3><p>Your positioning, voice, proof, pillars and never-say list in one place. Every prompt uses it.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="kit" hidden>
+  <div class="unlocked" id="unlocked">You're in. Here's everything, in order. Bookmark this page.</div>
+
+  <div class="step"><div class="no">01</div><div>
+    <h3>Get the kit</h3>
+    <p>Pick the skill if you use Claude (best: it stays installed and runs your week). Use the prompt if you won't install anything, or you use ChatGPT.</p>
+    <div class="row">
+      <a class="btn" href="linkedin-command-center.zip" download data-ev="dl_skill">Download the skill (.zip)</a>
+      <button class="btn ghost" type="button" id="copyPrompt" data-ev="copy_prompt">Copy the prompt</button>
+      <a class="btn ghost" href="app/" target="_blank" rel="noopener" data-ev="open_app">Open the app</a>
+    </div>
+    <details style="margin-top:14px"><summary>See the prompt</summary><pre class="prompt" id="promptText">Loading…</pre></details>
+  </div></div>
+
+  <div class="step"><div class="no">02</div><div>
+    <h3>Install the skill</h3>
+    <p><b>On claude.ai</b> (web or desktop):</p>
+    <ol>
+      <li>Keep the file zipped. Go to <b>Settings → Capabilities</b> and find <b>Skills</b>.</li>
+      <li>Press <b>Upload skill</b> and choose <code>linkedin-command-center.zip</code>. Make sure it's switched on.</li>
+      <li>In a chat, open the tools menu in the message box and switch on <b>Web search</b>. The research step needs it.</li>
+    </ol>
+    <p style="margin-top:10px"><b>In Claude Code:</b> unzip into <code>~/.claude/skills/</code> so the file sits at <code>~/.claude/skills/linkedin-command-center/SKILL.md</code>, then start a new session.</p>
+    <div class="note">Custom skills need a Claude plan that includes them (Pro and up at the time of writing). On a free plan, use the copy-paste prompt instead: it does the same setup in one chat.</div>
+  </div></div>
+
+  <div class="step"><div class="no">03</div><div>
+    <h3>Build your LinkedIn Brain</h3>
+    <p>First create a <b>Project</b> in Claude called "LinkedIn" (Projects → New project) and start a chat inside it. Then say:</p>
+    <div class="say">set up my LinkedIn command center</div>
+    <p>Give it about 25 minutes. It will:</p>
+    <ul>
+      <li>Interview you in short rounds: who you are, who you're for, your offer, your <b>real results with numbers</b>.</li>
+      <li>Ask you to paste 3 to 10 things you've written, and your LinkedIn export if you have it (Profile → Analytics → Content → Export).</li>
+      <li>Research your niche, find 15 to 30 creators to comment on, and show you what it found with sources.</li>
+      <li>Write your voice rules and read them back until you say "that's me".</li>
+      <li>Hand you your Brain twice: a readable document and a block of code starting with <code>{</code>.</li>
+    </ul>
+    <div class="note">Save the readable Brain into your LinkedIn Project's knowledge (Project → Add content). From then on, every chat in that Project knows your voice and proof.</div>
+  </div></div>
+
+  <div class="step"><div class="no">04</div><div>
+    <h3>Connect it all</h3>
+    <ol>
+      <li><b>Load your Brain.</b> Open the <a href="app/" target="_blank" rel="noopener">Command Center app</a>, paste the code block into the first screen and press <b>Load my brain</b>. Your data stays in your browser. Download a backup from Setup every week or two (that's also how you move computers). Prefer your own copy? <a href="command-center.html" download>Download the app as a file</a> and open it in Chrome or Safari.</li>
+      <li><b>Connect your numbers.</b> LinkedIn → Analytics → Content → Export (365 days). In the app, Numbers → <b>Import LinkedIn export</b>. Then add each new week by hand on Mondays. Don't connect bots, scrapers or browser automation to your LinkedIn login: it can restrict your account and cut your reach.</li>
+      <li><b>Connect your call to action.</b> In Setup, check your link (newsletter, lead magnet or booking page). Every post's <b>Insert first comment</b> button adds a tracked link (<code>utm_source=linkedin</code>), so your email tool shows exactly which posts bring in leads. Type that weekly number into Numbers.</li>
+      <li><b>Connect the app to Claude.</b> Every Claude button in the app has <b>Copy prompt</b> and <b>Open in Claude</b>. Run them inside your LinkedIn Project, then paste the answer back.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><div class="no">05</div><div>
+    <h3>Run your week</h3>
+    <ul>
+      <li><b>Sunday, 10 min:</b> say <span class="say" style="padding:4px 8px;margin:0">plan my week</span>, paste the ideas into Ideas, keep three.</li>
+      <li><b>Posting days:</b> open Today, say <span class="say" style="padding:4px 8px;margin:0">draft idea 2</span>, clear the caption check, post by hand, reply to every comment for 90 minutes.</li>
+      <li><b>Every day, 15 min:</b> your comments from the watchlist. Say <span class="say" style="padding:4px 8px;margin:0">comments for today</span> and paste the posts.</li>
+      <li><b>Monday, 10 min:</b> add last week's numbers, say <span class="say" style="padding:4px 8px;margin:0">weekly review</span>, paste the notes into Numbers.</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="wrap">
+  <div class="kicker">Questions</div>
+  <h2 class="sec-head">Before you start.</h2>
+  <details><summary>Does it post for me?</summary><p>No, on purpose. Claude drafts, you post by hand. Automated posting and bots on your account can get it restricted, and LinkedIn quietly cuts the reach of posts that read as machine-written.</p></details>
+  <details><summary>Where does my data go?</summary><p>Your Brain, posts and numbers are saved in your own browser. Nothing is sent to me or anyone else. Download a backup from Setup now and then.</p></details>
+  <details><summary>Do I need paid Claude?</summary><p>The installable skill needs a Claude plan that includes custom skills. The copy-paste prompt works on any plan, and in ChatGPT too. The app is free and works without Claude, though the prompts are made for it.</p></details>
+  <details><summary>I already post on LinkedIn. Is this for me?</summary><p>Even more so. Give it your LinkedIn export and it will tell you what's already working for you before it plans anything new.</p></details>
+  <details><summary>Can I change my Brain later?</summary><p>Yes. Tell Claude what changed ("new result: ...", "that draft didn't sound like me") and say "update my brain". Paste the new code block into the app's Setup tab. Your posts and numbers stay.</p></details>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Getting leads but not sales?</h2>
+    <p>LinkedIn brings people in. If they're not buying, the leak is usually somewhere after the click. Find it in 60 seconds.</p>
+    <a class="btn" href="/checklist/?utm_source=command_center&utm_medium=page&utm_campaign=final">Take the free 10-Leak Scorecard</a>
+  </div>
+</section>
+
+<footer class="ml-foot"><div class="ml-wrap">
+<div class="ml-links"><a class="ml-mono" href="/">Marisha <i>Lakhiani</i></a><ul><li><a href="/apply/">The Audit</a></li><li><a href="/checklist/">Free Scorecard</a></li><li><a href="/audit/">Free Website Audit</a></li><li><a href="/skills/">Skill Pack</a></li><li><a href="/blog/">Guides</a></li><li><a href="/skill-stack/">My Brain</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.linkedin.com/in/marishahl/" rel="me noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/marishalakhiani/" rel="me noopener">Instagram</a></li></ul></div>
+<small>© <span id="footer-year">2026</span> Marisha Lakhiani · Revenue Recovery Audit™</small>
+</div></footer>
+
+<script>
+(function(){
+  var API="https://marisha-email-api.vercel.app/api/subscribe",KEY="cc_unlocked",ts=Date.now();
+  var q={};location.search.replace(/^\?/,"").split("&").forEach(function(kv){if(!kv)return;var p=kv.split("=");q[decodeURIComponent(p[0])]=decodeURIComponent((p[1]||"").replace(/\+/g," "))});
+  function ev(name){try{gtag("event",name,{page:"command_center"})}catch(e){}}
+  function unlock(scroll){var k=document.getElementById("kit");k.hidden=false;loadPrompt();if(scroll)k.scrollIntoView({behavior:"smooth",block:"start"})}
+  var promptLoaded=false,promptText="";
+  function loadPrompt(){if(promptLoaded)return;promptLoaded=true;fetch("PROMPT.md").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){promptText=t;document.getElementById("promptText").textContent=t}).catch(function(){document.getElementById("promptText").innerHTML='Couldn\'t load it here. <a href="PROMPT.md" target="_blank" rel="noopener">Open the prompt</a>.'})}
+  try{if(localStorage.getItem(KEY)==="1")unlock(false)}catch(e){}
+  document.getElementById("gate").addEventListener("submit",function(e){
+    e.preventDefault();var em=document.getElementById("em").value.trim(),err=document.getElementById("err"),btn=document.getElementById("go");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.style.display="block";return}
+    err.style.display="none";btn.disabled=true;btn.textContent="Opening your kit…";
+    var body={email:em,magnet:"linkedin-command-center",utm_source:q.utm_source||"command_center",utm_medium:q.utm_medium||"page",utm_campaign:q.utm_campaign||"command-center",utm_content:q.utm_content||"",company_url:document.getElementById("company_url").value,form_ts:ts};
+    var done=function(){try{localStorage.setItem(KEY,"1")}catch(x){}ev("cc_signup");btn.textContent="You're in ↓";unlock(true)};
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(done,done);
+  });
+  document.getElementById("copyPrompt").addEventListener("click",function(){var b=this;function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy the prompt"},2000)}
+    var go=function(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){document.querySelector("#kit details").open=true});else document.querySelector("#kit details").open=true};
+    if(promptText)go(promptText);else fetch("PROMPT.md").then(function(r){return r.text()}).then(function(t){promptText=t;go(t)});});
+  document.querySelectorAll("[data-ev]").forEach(function(a){a.addEventListener("click",function(){ev(a.getAttribute("data-ev"))})});
+})();
+</script>
+</body>
+</html>
