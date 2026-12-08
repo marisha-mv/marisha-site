@@ -109,6 +109,37 @@ gtag('config', 'G-LSN4H7Q0SC');
   .final p{margin:14px auto 24px;max-width:44ch;color:#F0DCE4}
   .final .btn{background:var(--white);color:var(--wine);border-color:var(--white)}
   .final .btn:hover{background:transparent;color:var(--white)}
+
+  .shotwrap{max-width:1120px;margin-top:-6px}
+  .frame{margin:0;background:#fff;border:1px solid var(--line-soft);box-shadow:0 30px 60px -30px rgba(19,19,19,.35),0 8px 20px -10px rgba(19,19,19,.15);border-radius:10px;overflow:hidden}
+  .frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#F2F0EC;border-bottom:1px solid var(--line-soft)}
+  .frame .bar i{width:9px;height:9px;border-radius:50%;background:#D6D2CB}
+  .frame .bar span{margin-left:8px;font-size:.66rem;letter-spacing:.06em;color:var(--ink-3)}
+  .frame img{display:block;width:100%;height:auto}
+  .cap{font-size:.75rem;color:var(--ink-3);text-align:center;margin-top:12px}
+  .pain{padding-top:56px;padding-bottom:64px}
+  .two-col{display:grid;gap:22px}
+  @media(min-width:860px){.two-col{grid-template-columns:1fr 1fr}.two-col .flow{grid-template-columns:1fr 1fr}}
+  .chat{background:#1d1d1d;border:1px solid #333;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .hint-ex{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#8F8C86}
+  .msg{max-width:88%;padding:10px 13px;font-size:.86rem;line-height:1.45;border-radius:14px}
+  .msg.you{align-self:flex-end;background:var(--wine);color:#fff;border-bottom-right-radius:4px}
+  .msg.ai{align-self:flex-start;background:#2b2b2b;color:#E6E3DD;border-bottom-left-radius:4px}
+  .msg.research{border-left:2px solid var(--amber)}
+  .msg.research b{display:block;color:var(--amber);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .feat{padding-top:56px}
+  .frow{display:grid;gap:22px;align-items:center;margin:0 0 56px}
+  @media(min-width:860px){.frow{grid-template-columns:.8fr 1.2fr;gap:40px}.frow.rev{grid-template-columns:1.2fr .8fr}.frow.rev .ftext{order:2}}
+  .ftext .n{font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+  .ftext h3{font-family:Cormorant,Georgia,serif;font-weight:800;text-transform:uppercase;font-size:1.45rem;line-height:1.02;margin:10px 0 10px}
+  .ftext p{color:var(--ink-2);font-size:.95rem}
+  .get{background:var(--ink);color:var(--white);padding:52px 0;text-align:left}
+  .get .sec-head{color:var(--white)}
+  .ticks.light li{border-top-color:#333;color:#E6E3DD}
+  .ticks.light li::before{color:var(--amber)}
+  .get .btn{margin-top:26px}
+  .get .btn:hover{color:var(--white);border-color:var(--white)}
+  @media(min-width:820px){.wrap.shotwrap{padding:0 22px}}
 </style>
 <link rel="stylesheet" href="/assets/ml-skin.css">
 <link rel="stylesheet" href="/assets/mobile.css">
@@ -129,7 +160,7 @@ gtag('config', 'G-LSN4H7Q0SC');
     <div>
       <div class="kicker">Free · Claude skill + app</div>
       <h1>Your LinkedIn<br><span class="accent">Command Center</span></h1>
-      <p class="sub">Most LinkedIn advice is someone else's voice. This one is built from yours. <b>Your Claude interviews you, researches your niche and writes your own rules</b>, then the Command Center runs your week: what to post, what to write, who to comment on, and what's working.</p>
+      <p class="sub">Stop staring at the post box. <b>Your own Claude interviews you, researches your niche and writes your LinkedIn rules in your voice</b>, then the Command Center tells you what to post, drafts it, picks who to comment on and shows what's working.</p>
       <ul class="ticks">
         <li>A Claude skill that builds your <b>LinkedIn Brain</b> in about 25 minutes</li>
         <li>The Command Center app: Today, Planner, Ideas, Comments, Numbers</li>
@@ -149,30 +180,79 @@ gtag('config', 'G-LSN4H7Q0SC');
   </div>
 </div>
 
+<div class="wrap shotwrap">
+  <figure class="frame hero-shot"><div class="bar"><i></i><i></i><i></i><span>Your LinkedIn Command Center · Today</span></div><img src="img/today.jpg" width="1600" height="1000" alt="The Today screen: today's posting slot, posts this week, comments done, followers against target, last week's numbers and the week's plan" fetchpriority="high"></figure>
+  <p class="cap">The Today screen, filled in for a sample user. Yours fills in from your own Brain.</p>
+</div>
+
+<section class="wrap pain">
+  <div class="kicker">Sound familiar?</div>
+  <h2 class="sec-head">You know LinkedIn works.<br>You just can't make it work every week.</h2>
+  <div class="cards three">
+    <div class="card"><h3>The blank box</h3><p>You open LinkedIn to post, stare at the box for twenty minutes, write something safe, and get 200 impressions. Then you don't post for three weeks.</p></div>
+    <div class="card"><h3>The AI voice</h3><p>You tried ChatGPT. It wrote "In today's fast-paced landscape". Everyone could tell, and LinkedIn shows generic AI posts to fewer people.</p></div>
+    <div class="card"><h3>No idea what's working</h3><p>Some posts fly, most don't, and you can't say why. So you can't repeat the good ones, and nothing turns into leads.</p></div>
+  </div>
+</section>
+
 <section class="dark">
   <div class="wrap">
     <div class="kicker">How it works</div>
-    <h2 class="sec-head">Built from you, not a template.</h2>
-    <p class="lead">Nothing in here is mine. Your Claude does the research, writes the prompts and builds the plan around your proof and your voice.</p>
-    <div class="flow">
-      <div><b>1 · Interview</b><p>Claude asks about you, your audience, your offer and your real results, and reads posts you've written.</p></div>
-      <div><b>2 · Research</b><p>It searches your niche: what's working this month, 15 to 30 creators worth commenting on, the gaps nobody answers.</p></div>
-      <div><b>3 · Your prompts</b><p>It writes your voice rules, proof bank, pillars, posting rhythm and first 7 post ideas. Your LinkedIn Brain.</p></div>
-      <div><b>4 · Connect</b><p>Load the Brain into the Command Center, add your LinkedIn numbers and tracked link, and run the weekly rhythm.</p></div>
+    <h2 class="sec-head">Your own Claude builds it around you.</h2>
+    <p class="lead">Nothing in here is mine. No borrowed voice, no generic templates. Your Claude interviews you, does the research and writes the rules from your answers.</p>
+    <div class="two-col">
+      <div class="flow">
+        <div><b>1 · Interview</b><p>Who you are, who you're for, what you sell, and your real results with numbers. It reads 3 to 10 posts you've written.</p></div>
+        <div><b>2 · Research</b><p>It searches your niche: what's working this month, 15 to 30 creators worth commenting on, and the questions nobody answers well.</p></div>
+        <div><b>3 · Your rules</b><p>Your voice (read back until you say "that's me"), proof bank, pillars, weekly rhythm and first 7 post ideas. Your LinkedIn Brain.</p></div>
+        <div><b>4 · Connect</b><p>Load the Brain into the Command Center, import your LinkedIn numbers, add your tracked link. Done.</p></div>
+      </div>
+      <div class="chat" aria-label="Example of the setup conversation"><div class="hint-ex">Example setup conversation</div>
+        <div class="msg you">set up my LinkedIn command center</div>
+        <div class="msg ai">Let's build your Brain. Two quick ones first: what do you do, said the way you'd say it at dinner? And who do you most want reading your posts?</div>
+        <div class="msg you">I help B2B founders stop closing every deal themselves. Founders of $1M to $10M service companies.</div>
+        <div class="msg ai">Got it. What results have you got that you're happy to say in public? Numbers if you have them.</div>
+        <div class="msg ai research"><b>Research summary</b>What works for you: posts that open with a real sales call do 2.3x your average.<br>Hot in your niche: buying groups are now 6 to 10 people (source).<br>Your watchlist: 24 creators across 3 groups.</div>
+        <div class="msg ai">Here's your voice, written from your own posts. Does this sound like you?</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap feat">
   <div class="kicker">Inside the Command Center</div>
   <h2 class="sec-head">One place for the whole week.</h2>
-  <div class="cards three">
-    <div class="card"><div class="n">01</div><h3>Today</h3><p>Today's slot from your rhythm, posts out this week, comments done and followers against your goal.</p></div>
-    <div class="card"><div class="n">02</div><h3>Planner</h3><p>Idea to posted. A live caption check (hook length, body length, links, AI tells) and one-tap prompts to draft in your voice.</p></div>
-    <div class="card"><div class="n">03</div><h3>Ideas</h3><p>Seven a week from your own research. Keep or pass with a reason, so next week's batch learns.</p></div>
-    <div class="card"><div class="n">04</div><h3>Comments</h3><p>Your researched watchlist, a daily target split across bigger voices, peers and your local market, and A/B comment drafts.</p></div>
-    <div class="card"><div class="n">05</div><h3>Numbers</h3><p>Import your LinkedIn export, add each week by hand, see what drove it. No bots on your account.</p></div>
-    <div class="card"><div class="n">06</div><h3>Rulebook</h3><p>Your positioning, voice, proof, pillars and never-say list in one place. Every prompt uses it.</p></div>
+  <div class="frow">
+    <div class="ftext"><div class="n">01 · Planner</div><h3>Write in your voice, and know it's ready before you post.</h3><p>Every post moves from idea to posted. One tap builds a prompt from your Brain so Claude drafts in your voice using only your real numbers. The caption check catches what kills reach: a hook that's too long, links in the body, em dashes and AI words.</p></div>
+    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>Planner</span></div><img src="img/planner.jpg" width="1600" height="1111" alt="The Planner: posts by stage, a drafted post, Claude prompt buttons and a caption check scoring 9 out of 9" loading="lazy"></figure>
+  </div>
+  <div class="frow rev">
+    <div class="ftext"><div class="n">02 · Ideas</div><h3>Seven ideas a week, from your own proof.</h3><p>Every Sunday Claude researches what moved in your niche and pitches seven posts, each tied to a real result of yours and a reason it could travel. Keep the good ones, pass the rest with a reason, and next week's batch gets sharper.</p></div>
+    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>Ideas</span></div><img src="img/ideas.jpg" width="1600" height="1000" alt="Idea cards with hook, angle, proof, why it could travel, and keep or pass buttons" loading="lazy"></figure>
+  </div>
+  <div class="frow">
+    <div class="ftext"><div class="n">03 · Numbers</div><h3>See what actually drove the week.</h3><p>Import your LinkedIn export, then add each week by hand in two minutes. Impressions, leads and followers against the week before, a 12-week chart, and a note on what drove it. No bots touching your account.</p></div>
+    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>Numbers</span></div><img src="img/numbers.jpg" width="1600" height="1000" alt="Weekly numbers: impressions, leads, followers and profile views with change versus the week before, and a chart" loading="lazy"></figure>
+  </div>
+  <div class="frow rev">
+    <div class="ftext"><div class="n">04 · Comments</div><h3>Ten smart comments a day, on the right people.</h3><p>Commenting is how strangers find you. Your watchlist comes from the research, split across bigger voices, peers and your local market. Paste a post, get two comment options in your voice, post one by hand.</p></div>
+    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>Comments</span></div><img src="img/comments.jpg" width="1600" height="1000" alt="The Comments screen: today's count by group, comment drafts and the researched watchlist" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--amber)">In about 25 minutes you'll have</div>
+    <h2 class="sec-head">A LinkedIn system that sounds like you.</h2>
+    <ul class="ticks light">
+      <li>Your voice written down, so every draft sounds like you</li>
+      <li>A proof bank, so Claude never invents a number about you</li>
+      <li>3 to 4 content pillars and a posting rhythm you'll actually keep</li>
+      <li>A researched list of 15 to 30 people to comment on</li>
+      <li>Your first 7 post ideas, with the trends behind them</li>
+      <li>A Command Center that runs your week, and a tracked link that shows which posts bring in leads</li>
+    </ul>
+    <a class="btn" href="#gate" data-ev="cta_mid">Get the free kit</a>
   </div>
 </section>
 
