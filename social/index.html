@@ -347,6 +347,13 @@ document.querySelectorAll("form.capture[data-magnet]").forEach(form => {
     e.preventDefault();
     const magnet = form.dataset.magnet;
     const email = form.email.value.trim();
+    // Open the resource in a new tab IMMEDIATELY, inside the click, so pop-up blockers allow
+    // it (a tab opened after the network call would be blocked). The capture still runs
+    // below; if the tab is blocked, the on-page "Open it now →" link is the backup.
+    var instant = MAGNET_RESOURCE[magnet];
+    if (instant) {
+      try { window.open(instant, "_blank", "noopener"); track("resource_open", { magnet: magnet, via: "auto_new_tab" }); } catch (_) {}
+    }
     // Fire the real-time Substack subscribe from the visitor's own browser, in parallel
     // with the server capture (Omnisend + beehiiv). CSV import is the never-miss backstop.
     subscribeSubstack(email);
