@@ -30,12 +30,22 @@ omnisend.push(["track", "$pageViewed"]);
 </script>
 <link rel="stylesheet" href="../../assets/cro-home.css">
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 </head>
 <body><header class="top"><div class="wrap">
 <a class="mono" href="../../" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
 <nav aria-label="Main"><ul class="cap"><li><a href="../../apply/" aria-current=page>The Audit</a></li><li><a href="../../checklist/">Leak Scorecard</a></li><li><a href="../../audit/">Website X-Ray</a></li><li><a href="../../blog/">Guides</a></li></ul></nav>
 </div></header>
-<main><section class="phead bone"><div class="wrap">
+<main><section class="phead bone" id="ty-book" hidden><div class="wrap center">
+<p class="cap cog">Application received</p><h1 class="d1" style="margin-top:22px">You're a fit. <em>Pick your time.</em></h1>
+<p class="lead" style="max-width:600px;margin:26px auto 0">From your answers, the audit could be a fit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
+</div>
+<div class="wrap" style="margin-top:48px"><div class="form" style="padding:10px"><div id="ty-widget" style="min-width:280px;height:760px"></div></div>
+<p class="cro-inbox" style="margin-top:28px"><b>One thing to do now:</b> add <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> to your contacts, so your confirmation and anything I send before the call doesn't land in spam.</p>
+<div class="three" style="margin-top:64px"><div><span class="k">01</span><h3>Bring your numbers</h3><p>Revenue, cost per customer, and what customers buy after the first sale, if you have them. Rough is fine.</p></div><div><span class="k">02</span><h3>Have your business open</h3><p>Your website, your offer page and your main emails, so we can look at them together.</p></div><div><span class="k">03</span><h3>Ask anything</h3><p>I'll tell you honestly whether the audit is a fit, and how to secure a spot. No pressure either way.</p></div></div>
+<p style="margin-top:40px;color:var(--muted,#6b6560)">Can't find a time that works? Email <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> and I'll find one.</p>
+</div></section>
+<section class="phead bone" id="ty-wait"><div class="wrap">
 <p class="cap cog">Application received</p><h1 class="d1" style="margin-top:22px;max-width:900px">Got it. <em>I'll be in touch.</em></h1>
 <p class="lead" style="max-width:600px;margin-top:26px">Your application is in front of me. I read every one myself.</p>
 <p class="cro-inbox"><b>One thing to do now:</b> add <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> to your contacts. If you're approved, your private booking link comes from that address, and you don't want it in spam.</p>
@@ -53,5 +63,28 @@ omnisend.push(["track", "$pageViewed"]);
 function u(){var y=window.scrollY>700,hide=false;if(h){var r=h.getBoundingClientRect();hide=r.top<window.innerHeight&&r.bottom>0;}s.classList.toggle('show',y&&!hide);}
 window.addEventListener('scroll',u,{passive:true});u();})();
 
+</script>
+<script>
+/* Qualified applicants book right away (Marisha, 12 Dec 2026). /apply sends
+   qualified people here with ?book=1; name and email come from sessionStorage. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('book')!=='1') return;
+  var wait=document.getElementById('ty-wait'), book=document.getElementById('ty-book');
+  var tips=document.querySelector('section.sec.paper');
+  wait.hidden=true; book.hidden=false; if(tips) tips.hidden=true;
+  var name='',email='';
+  try{name=sessionStorage.getItem('rra_applicant_name')||'';email=sessionStorage.getItem('rra_applicant_email')||'';}catch(e){}
+  var url='https://calendly.com/weconquermedia/30min?hide_gdpr_banner=1&primary_color=9c5b33'+(name?'&name='+encodeURIComponent(name):'')+(email?'&email='+encodeURIComponent(email):'');
+  var w=document.getElementById('ty-widget'); w.className='calendly-inline-widget'; w.setAttribute('data-url',url);
+  var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
+  try{gtag('event','rra_booking_shown')}catch(e){}
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.event!=='calendly.event_scheduled') return;
+    try{gtag('event','rra_call_booked')}catch(x){}
+    if(!email) return;
+    try{fetch('https://marisha-email-api.vercel.app/api/call-booked',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({email:email,firstName:name})})}catch(x){}
+  });
+})();
 </script>
 </body></html>

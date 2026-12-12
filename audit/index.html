@@ -720,12 +720,12 @@ function roundNice(n) {
     if (n >= 10000) return Math.round(n / 1000) * 1000;
     return Math.round(n / 100) * 100;
 }
-// Who the ending should sell to. Revenue is entered monthly; $2M a year = big enough for the $10K audit.
+// Who the ending should sell to. Revenue is entered monthly; $1M a year = big enough for the audit.
 let lastNumbers = null;
 let lastRecCount = 7;
 function fitOf(n) {
     if (!n) return 'none';
-    if ((n.adSpend || 0) >= 20000 || (n.revenue || 0) * 12 >= 2000000) return 'big';
+    if ((n.adSpend || 0) >= 20000 || (n.revenue || 0) * 12 >= 1000000) return 'big';
     return 'small';
 }
 function computeDollars() {
@@ -814,7 +814,7 @@ function showApplyDock(score) {
 }
 
 // Ending: picked by fit when they entered numbers, otherwise by score (same cut-offs as the verdict band).
-// big fit (ads >= $20K/mo or revenue >= $2M/yr) -> apply primary; small fit -> skills primary, audit quiet;
+// big fit (ads >= $20K/mo or revenue >= $1M/yr) -> apply primary; small fit -> skills primary, audit quiet;
 // no numbers -> apply primary, skills secondary.
 function applyBtn(from, score, cls = 'v4-cta') {
     return `<a class="${cls}" href="${APPLY_HREF}" onclick="try{gtag('event','apply_click',{from:'${from}',score:${score}})}catch(e){}">Apply for an audit call</a>`;

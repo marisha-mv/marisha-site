@@ -120,9 +120,12 @@ var open=ORDER.filter(function(k){return ans[k]==0;});var stages={};open.forEach
 setTier(fixed);}
 var MATH='One fix in the sample was worth $1.0M a year. The audit is $10,000. $100,000 found, or you pay nothing.';
 function setTier(fixed){var leaks=10-fixed,box=document.getElementById('scTier'),smp=document.getElementById('resSample'),apply='../apply/?utm_source=scorecard&utm_medium=result&utm_campaign=score-'+fixed+'#apply';
- var t=leaks>=6?['big','Big leaks: '+leaks+' of 10','This is worth a full audit.',MATH,'Apply for an audit call',apply,'Or see a full sample audit first','../assets/sample-audit.pdf']
-  :leaks>=3?['some','Some leaks: '+leaks+' of 10','See what a full audit finds.','Read page 5 first: the top fix was worth $1.0M a year, the top two $1.4M.','Open the sample audit','../assets/sample-audit.pdf','Or apply for an audit call',apply]
-  :['few','Healthy: '+leaks+' of 10 open','Keep it sharp with the free guides.','Fix what is left one leak at a time. Each guide has the exact steps.','Read the free guides','../blog/','Or apply for an audit call',apply];
+ // Same band name as the headline above (one label per score, never two).
+ var band=['Optimised','Healthy, but leaking','Critical gaps','Hemorrhaging'][fixed>=8?0:fixed>=5?1:fixed>=3?2:3];
+ var tname=band+': '+leaks+' of 10 leak'+(leaks===1?'':'s')+' open';
+ var t=leaks>=6?['big',tname,'This is worth a full audit.',MATH,'Apply for an audit call',apply,'Or see a full sample audit first','../assets/sample-audit.pdf']
+  :leaks>=3?['some',tname,'See what a full audit finds.','Read page 5 first: the top fix was worth $1.0M a year, the top two $1.4M.','Open the sample audit','../assets/sample-audit.pdf','Or apply for an audit call',apply]
+  :['few',tname,'Keep it sharp with the free guides.','Fix what is left one leak at a time. Each guide has the exact steps.','Read the free guides','../blog/','Or apply for an audit call',apply];
  window.__scTier=t[0];if(box){box.hidden=false;document.getElementById('scTierName').textContent=t[1];document.getElementById('scTierHead').textContent=t[2];document.getElementById('scTierLine').textContent=t[3];}
  cta.textContent=t[4];cta.setAttribute('href',t[5]);if(/\.pdf$/.test(t[5]))cta.setAttribute('target','_blank');else cta.removeAttribute('target');
  if(smp){smp.textContent=t[6];smp.setAttribute('href',t[7]);if(/\.pdf$/.test(t[7]))smp.setAttribute('target','_blank');else smp.removeAttribute('target');}
