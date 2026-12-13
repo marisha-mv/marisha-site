@@ -142,7 +142,7 @@ footer a{color:var(--muted)}
 <script src="/leaks/leaks-data.js"></script>
 <script>
 /* Research webhook: every completed scorecard is POSTed here (fire-and-forget). Leave empty to disable. Schema: /leaks/README.md */
-var LEAKS_WEBHOOK_URL = "";
+var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/app9Ye9eBp6aTwg0r/wfl72qiM8QoWMXJAU/wtrruG5j9lZbniJ6Y";
 (function(){
   var L=window.LEAKS, app=document.getElementById('app');
   var answers=new Array(L.Q.length), idx=0, gateShownAt=0;
@@ -161,11 +161,12 @@ var LEAKS_WEBHOOK_URL = "";
     var payload={event:eventName,timestamp:new Date().toISOString(),session_id:sessionId,variant:L.VARIANT,answers:ans,
       layer_scores:layers,total_leaks:s.leaks,weakest_layer:s.weakest>=0?L.LAYER_IDS[s.weakest]:null,utm:utm,page:location.pathname};
     if(contact){for(var k in contact)payload[k]=contact[k];}
-    var body=JSON.stringify(payload);
+    // Airtable's webhook needs a form-encoded body; the JSON goes in one field called payload.
+    var body='payload='+encodeURIComponent(JSON.stringify(payload));
     try{
-      if(navigator.sendBeacon&&navigator.sendBeacon(LEAKS_WEBHOOK_URL,new Blob([body],{type:'text/plain'})))return;
+      if(navigator.sendBeacon&&navigator.sendBeacon(LEAKS_WEBHOOK_URL,new Blob([body],{type:'application/x-www-form-urlencoded'})))return;
     }catch(e){}
-    try{fetch(LEAKS_WEBHOOK_URL,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}}).catch(function(){});}catch(e){}
+    try{fetch(LEAKS_WEBHOOK_URL,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'}}).catch(function(){});}catch(e){}
   }
 
   function question(){
