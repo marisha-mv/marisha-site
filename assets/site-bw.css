@@ -1,0 +1,111 @@
+/* Homepage + /apply previews: black and white, same system as the approved /social.
+   Loads AFTER home.css, cro-*.css, copy-v4.css, mobile.css and only overrides colour and type.
+   Section A: variables. Section B: auto-generated neutral twins of every rule that used a warm literal colour.
+   Section C: hand overrides (fonts, bold titles, buttons, logos, radius). */
+:root{
+  --bone:#FFFFFF; --paper:#FFFFFF; --ink:#0A0A0A; --ink-2:#262626; --muted:#6B6B6B;
+  --line:#E5E5E5; --line-d:rgba(255,255,255,.18);
+  --cognac:#0A0A0A; --champagne:#E5E5E5; --stone:#A3A3A3; --night:#0A0A0A;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{background:#FFFFFF;color:#0A0A0A;font-family:var(--sans)}
+/* from assets/home.css */
+.dark{color:#E7E7E7}
+.dark .lead{color:#DADADA}
+.dark .muted{color:#939393}
+.bar{color:#E7E7E7}
+.ph{background:#EDEDED;color:#383838}
+.hero{background:#CECECE}
+.hero::after{background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,.55) 52%,var(--night) 100%)}
+.name{color:#F1F1F1}
+.hero-tag{color:#F1F1F1}
+.bone .ghost,.paper .ghost,.ghost.on-light{-webkit-text-stroke:1px rgba(10,10,10,.13)}
+.marq span{color:#E7E7E7}
+.leak p{color:#BBBBBB}
+.plate{background:#E6E6E6}
+.case blockquote{color:#E7E7E7}
+.find li{color:#BBBBBB}
+.find b{color:#F1F1F1}
+.stage{color:#F1F1F1}
+.stage::after{background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.2) 55%,rgba(10,10,10,.05) 100%)}
+.res:nth-child(3) .ph2{background:#6F6F6F}
+.res:nth-child(4) .ph2{background:#9E9E9E}
+.res .ph2::after{background:linear-gradient(to top,rgba(10,10,10,.7),transparent)}
+.dark .fine{color:#858585}
+.score .lead{color:#E6E6E6}
+.foot{color:#BBBBBB}
+.foot-name{color:#F1F1F1}
+.foot small{color:#858585}
+.leak h3{color:#F1F1F1}
+.leak p{color:#CDCDCD}
+.find li{color:#CDCDCD}
+.find li.fix{color:#F1F1F1}
+.dark .muted{color:#ABABAB}
+.press .cap{color:#ABABAB}
+.press li{color:#E7E7E7}
+.arrows button{color:#F1F1F1}
+.arrows button:hover{background:#F1F1F1}
+.os-rail figcaption{color:#ABABAB}
+.os-foot blockquote{color:#F1F1F1}
+.foot .mono{color:#F1F1F1}
+.top{background:rgba(238,238,238,.9)}
+.band span{color:#CDCDCD}
+.promise .lead{color:#E6E6E6}
+.field input,.field select,.field textarea{border:1px solid #C6C6C6}
+.err{color:#B42318}
+.result .rscore small{color:#ABABAB}
+.yours li{color:#E7E7E7}
+.bands div{color:#ABABAB}
+.bands b{color:#F1F1F1}
+.ptable .bad{color:#B42318}
+.ptable .good{color:#5C5C5C}
+.prose{color:#252525}
+.cta-box p{color:#CDCDCD}
+/* from assets/cro-apply.css */
+.ap-doc img,.ap-stack img,.ap-spread img,.ap-steps .ap-me img,.ap-snap img{box-shadow:0 30px 60px -28px rgba(10,10,10,.45),0 2px 6px rgba(10,10,10,.08)}
+.ap-layers>li::before{background:linear-gradient(90deg,rgba(195,195,195,.10),rgba(195,195,195,.02))}
+.ap-layers>li:hover::before{background:linear-gradient(90deg,rgba(195,195,195,.18),rgba(195,195,195,.04))}
+.ap-lt p{color:#BBBBBB}
+.ap-chips li{border:1px solid rgba(195,195,195,.45);color:#E7E7E7}
+.ap-bench{color:#DADADA}
+.ap-eq{color:#F1F1F1}
+.ap-scale li.bad::before{background:#B42318}
+.ap-scale b{color:#F1F1F1}
+.ap-scale span{color:#BBBBBB}
+.ap-steps>li.ap-me{color:#E7E7E7}
+.ap-steps>li.ap-me+li.ap-me{border-left:1px solid #252525}
+.ap-me h3{color:#F1F1F1}
+.ap-me p{color:#BBBBBB}
+.ap-me .ap-tag{border-color:rgba(195,195,195,.45)}
+.ap-snap{color:#E7E7E7}
+.vn{border:1px solid rgba(10,10,10,.12)}
+.ap-leak{border:1px solid rgba(10,10,10,.1)}
+.ap-mini{border-top:1px solid rgba(238,238,238,.18)}
+.ap-mini li{border-bottom:1px solid rgba(238,238,238,.18)}
+.ap-tl li{border-bottom:1px solid rgba(10,10,10,.12)}
+/* from assets/copy-v4.css */
+.dark .bl{color:#F1F1F1}
+.dark .math span{color:#BBBBBB}
+.dark .math-line{color:#F1F1F1}
+.case .case-lead{color:#F1F1F1}
+.cmp .win{color:#E7E7E7}
+.cmp .win li{color:#DADADA}
+.cmp .win h3{color:#F1F1F1}
+.promise .math span{color:#E6E6E6}
+.ap-for{border-left:2px solid var(--cognac,#0A0A0A);background:rgba(102,102,102,.06)}
+
+/* C. hand overrides */
+/* titles bold, including the italic words */
+/* :not(#_) lifts specificity over section rules like .leak h3{font:500 ...} */
+:is(h1,h2,h3):not(#_),:is(h1,h2,h3):not(#_) :is(em,i){font-weight:700}
+/* em accents were cognac; keep them black on light, white on dark */
+em,.i{color:inherit}
+/* tracked uppercase labels */
+.cap{letter-spacing:.16em}
+/* sharp corners */
+.btn,button,input,select,textarea,.card,.tile,.ph,.plate{border-radius:0}
+/* focus */
+:focus-visible{outline:2px solid #0A0A0A;outline-offset:2px}
+.dark :focus-visible{outline-color:#FFFFFF}
+/* selection */
+::selection{background:#0A0A0A;color:#FFFFFF}
