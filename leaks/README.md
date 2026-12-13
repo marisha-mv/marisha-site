@@ -2,8 +2,8 @@
 
 A new scorecard, tested against `/checklist/` (which stays live and untouched).
 
-- `/leaks/`: revenue-band cards on the landing page start the quiz. Then: proof matched to the band, "where do you think you're leaking?" (misdiagnosis question), 15 leak questions by layer (quick fix on every open leak, a mirror line on 5 key ones), a section screen after each of the first 4 layers (tracker + proof, authority screen after Conversion), 3 qualifiers, an optional note, then an analysis loader that asks one commitment question. Then the Leak Score teaser (score and payoff free, layer bars blurred) and a first name + email gate.
-- `/leaks/report/`: built from the URL (`?a=<15 option digits>&b=<band index>&k=<belief index>&f=<fix index>&u=<urgency index>`) plus first name and email kept in sessionStorage. No personal data goes in the URL. CTA by audience: qualified (band $1M+, wants guidance or done with me, this month or quarter) books a call at /apply/thank-you/?book=1 (name and email prefilled), other $1M+ goes to /apply/, under $1M gets the $19 Claude skills pack. `VIDEO_READY` adds the video button for everyone.
+- `/leaks/`: revenue-band cards on the landing page start the quiz. Then (v2.1): "What are you aiming for this year?" (target ladder for their band), proof matched to the band, "What's your biggest business challenge right now?" (the misdiagnosis question, answers mapped to the 5 layers), 15 leak questions by layer (quick fix on every open leak, a mirror line on 5 key ones), a section screen after each of the first 4 layers (tracker + proof, authority screen after Conversion), 3 qualifiers, an optional note, then an analysis loader that asks one commitment question. Then the Leak Score teaser (score and payoff free, layer bars blurred) and a first name + email gate.
+- `/leaks/report/`: built from the URL (`?a=<15 option digits>&b=<band index>&k=<challenge index>&t=<target index within the band's ladder>&f=<fix index>&u=<urgency index>`) plus first name and email kept in sessionStorage. No personal data goes in the URL. CTA by audience: qualified (band $1M+, wants guidance or done with me, this month or quarter) books a call at /apply/thank-you/?book=1 (name and email prefilled), other $1M+ goes to /apply/, under $1M gets the $19 Claude skills pack. `VIDEO_READY` adds the video button for everyone.
 - `leaks-data.js`: questions, options, mirrors, bands, beliefs, qualifiers, section proof, scoring. `leaks-app.js`: the quiz flow and the webhook. Edit copy in these two files.
 - Testimonials are always labelled as Marisha's: "My clients", "MY CLIENT · Name", and "MY RESULT" for her own Black Friday result.
 
@@ -61,7 +61,8 @@ Two events per person, sharing `session_id`:
   "utm": { "utm_source": "instagram", "utm_campaign": "leak" },
 
   "revenue_band": "under_1m | 1m_3m | 3m_10m | 10m_plus (both events)",
-  "belief_layer": "acquisition | conversion | order_value | lifetime_value | measurement | not_sure",
+  "target_band": "what they aim for this year; ladder depends on revenue_band. under_1m: to_1m | 1m_3m | 3m_plus | hold; 1m_3m: 3m_5m | 5m_10m | 10m_plus | hold; 3m_10m: to_10m | 10m_20m | 20m_plus | hold; 10m_plus: to_20m | 20m_50m | 50m_plus | hold (v2.1+)",
+  "belief_layer": "their answer to \"What's your biggest business challenge right now?\" mapped to a layer: acquisition | conversion | order_value | lifetime_value | measurement | not_sure",
   "goal_12m": "more_revenue_same_traffic | higher_margins | repeat_customers | less_dependence",
   "preferred_fix": "diy_checklist | guided | done_with_me",
   "urgency": "this_month | this_quarter | this_year | exploring",

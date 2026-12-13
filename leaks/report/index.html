@@ -114,7 +114,7 @@ details ul{margin-top:12px}
   var a=q.a||'', saved={};
   try{saved=JSON.parse(sessionStorage.getItem('leak_report')||'{}')||{};}catch(e){saved={};}
   function pick(list,i){i=parseInt(i,10);return (i>=0&&i<list.length)?list[i]:null;}
-  var bandO=pick(L.BANDS,q.b), belO=pick(L.BELIEFS,q.k), fixO=pick(L.QUALS[1].opts,q.f), urgO=pick(L.QUALS[2].opts,q.u);
+  var bandO=pick(L.BANDS,q.b), tgtO=bandO?pick(L.targetsFor(bandO.id),q.t):null, belO=pick(L.BELIEFS,q.k), fixO=pick(L.QUALS[1].opts,q.f), urgO=pick(L.QUALS[2].opts,q.u);
 
   if(!L.valid(a)){
     app.innerHTML='<div class="empty"><p class="kick">Your leak report</p><h1 style="margin-top:10px">We couldn\'t find your answers.</h1><p class="sub">Take the 3-minute scorecard and your report will appear here.</p><a class="btn" href="/leaks/">Take the scorecard</a></div>';
@@ -126,12 +126,14 @@ details ul{margin-top:12px}
 
   var payoff;
   if(w<0) payoff='<p class="payoff">No open leaks on these checks. Any money left on the table is in the details of your numbers, and that\'s what an audit finds.</p>';
-  else if(belO&&belO.layer===w) payoff='<p class="payoff">You were right: <b>'+weakName+'</b> is your weakest layer.</p>';
-  else if(!belO||belO.layer<0) payoff='<p class="payoff">You weren\'t sure where the leak was. Your answers point to: <b>'+weakName+'</b>.</p>';
-  else payoff='<p class="payoff">You thought: <b>'+L.LAYERS[belO.layer]+'</b>. Your answers point to: <b>'+weakName+'</b>.</p>';
+  else if(belO&&belO.layer===w) payoff='<p class="payoff">You said your biggest challenge is '+esc(belO.say)+', and your answers agree: <b>'+weakName+'</b> is your weakest layer.</p>';
+  else if(!belO||belO.layer<0) payoff='<p class="payoff">You weren\'t sure what your biggest challenge is. Your answers point to: <b>'+weakName+'</b>.</p>';
+  else payoff='<p class="payoff">You said your biggest challenge is '+esc(belO.say)+'. Your answers point to: <b>'+weakName+'</b>.</p>';
+  var tline=bandO&&tgtO?L.targetLine(bandO.id,tgtO):'';
+  var target=tline?'<p class="sub target">'+esc(tline)+'</p>':'';
 
   var head='<p class="kick">Your leak report</p><h1 style="margin-top:10px">'+(name?name+', here\'s':'Here\'s')+' what we found</h1>'+
-    '<div class="score100"><b>'+n+'</b><span>/ 100 Leak Score</span></div><span class="sband">'+esc(band)+'</span>'+payoff+
+    '<div class="score100"><b>'+n+'</b><span>/ 100 Leak Score</span></div><span class="sband">'+esc(band)+'</span>'+payoff+target+
     (w>=0?'<p class="sub">You have '+s.leaks+' open leak'+(s.leaks===1?'':'s')+' across the 5 layers. Your weakest layer is <b>'+weakName+'</b>.</p>':'');
 
   var bars='<h2 class="sec">Your 5 layers</h2><div class="bars" aria-label="Share of each layer that is fixed">'+L.LAYERS.map(function(nm,k){

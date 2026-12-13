@@ -113,14 +113,30 @@
     { id: '3m_10m', label: '$3M to $10M', mid: 6500000 },
     { id: '10m_plus', label: '$10M+', mid: 10000000 }
   ];
+  /* "Biggest challenge" question. ids and layer mapping unchanged from v2.0 (data compatibility); say = how the payoff quotes it back. */
   var BELIEFS = [
-    { id: 'acquisition', label: 'Getting customers', layer: 0 },
-    { id: 'conversion', label: 'Turning visitors into buyers', layer: 1 },
-    { id: 'order_value', label: 'What each customer spends', layer: 2 },
-    { id: 'lifetime_value', label: 'Getting them to buy again', layer: 3 },
-    { id: 'measurement', label: 'Knowing my numbers', layer: 4 },
+    { id: 'acquisition', label: 'Getting enough customers', say: 'getting enough customers', layer: 0 },
+    { id: 'conversion', label: 'Turning interest into sales', say: 'turning interest into sales', layer: 1 },
+    { id: 'order_value', label: 'Customers don\u2019t spend enough', say: 'customers not spending enough', layer: 2 },
+    { id: 'lifetime_value', label: 'Customers don\u2019t come back', say: 'customers not coming back', layer: 3 },
+    { id: 'measurement', label: 'I\u2019m not sure where the money goes', say: 'not knowing where the money goes', layer: 4 },
     { id: 'not_sure', label: 'Not sure', layer: -1 }
   ];
+  /* "What are you aiming for this year?" Ladders relative to the revenue band picked on the landing page.
+     aim = how the report phrases it ("aiming for ..."). hold = profit-focused line instead. */
+  var TARGETS = {
+    under_1m: [ { id: 'to_1m', label: '$1M', aim: '$1M' }, { id: '1m_3m', label: '$1M to $3M', aim: '$1M to $3M' }, { id: '3m_plus', label: '$3M+', aim: '$3M+' }, { id: 'hold', label: 'Holding steady, more profit', hold: true } ],
+    '1m_3m': [ { id: '3m_5m', label: '$3M to $5M', aim: '$3M to $5M' }, { id: '5m_10m', label: '$5M to $10M', aim: '$5M to $10M' }, { id: '10m_plus', label: '$10M+', aim: '$10M+' }, { id: 'hold', label: 'Holding steady, more profit', hold: true } ],
+    '3m_10m': [ { id: 'to_10m', label: 'Up to $10M', aim: 'up to $10M' }, { id: '10m_20m', label: '$10M to $20M', aim: '$10M to $20M' }, { id: '20m_plus', label: '$20M+', aim: '$20M+' }, { id: 'hold', label: 'Holding steady, more profit', hold: true } ],
+    '10m_plus': [ { id: 'to_20m', label: 'Up to $20M', aim: 'up to $20M' }, { id: '20m_50m', label: '$20M to $50M', aim: '$20M to $50M' }, { id: '50m_plus', label: '$50M+', aim: '$50M+' }, { id: 'hold', label: 'Holding steady, more profit', hold: true } ]
+  };
+  function targetsFor(bandId) { return TARGETS[bandId] || []; }
+  /* One true line for the report's "What we found", from their band and target. */
+  function targetLine(bandId, t) {
+    var b = band(bandId); if (!b || !t) return '';
+    if (t.hold) return 'You\u2019re aiming to hold steady and make more profit this year. Fixing leaks is the fastest way to do that: more profit from the customers and traffic you already have.';
+    return 'You\u2019re at ' + b.label + ' and aiming for ' + t.aim + ' this year. Fixing leaks is the fastest way to close that gap without buying more traffic.';
+  }
   var QUALS = [
     { id: 'goal_12m', ask: 'What do you want most in the next 12 months?', opts: [
       { id: 'more_revenue_same_traffic', label: 'More revenue from the same traffic' },
@@ -214,7 +230,7 @@
 
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
-  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, SECTIONS: SECTIONS, bandProof: bandProof, BANDS: BANDS, BELIEFS: BELIEFS, QUALS: QUALS, COMMIT: COMMIT,
+  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, SECTIONS: SECTIONS, bandProof: bandProof, BANDS: BANDS, BELIEFS: BELIEFS, TARGETS: TARGETS, targetsFor: targetsFor, targetLine: targetLine, QUALS: QUALS, COMMIT: COMMIT,
     isLeakScore: isLeakScore, valid: valid, option: option, score: score, score100: score100, scoreBand: scoreBand, band: band, bandTen: bandTen,
     qualified: qualified, rankedLeaks: rankedLeaks, tenPercent: tenPercent, money: money };
 })();
