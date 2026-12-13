@@ -93,9 +93,9 @@
   /* Results FOUND in Marisha's audits (not results achieved). Approved by Marisha to name publicly, 13 Dec 2026.
      Always shown with "found in my audit". line = exact approved wording. */
   var AUDITS = [
-    { id: 'augment', company: 'Augment Business School', layer: 3, big: '$1.1M to $2.2M', line: '10,000 buyers, one product. My audit found $1.1M to $2.2M in Year 1 revenue from a second purchase they weren\u2019t offering.' },
-    { id: 'prep_expert', company: 'Prep Expert, Dr. Shaan Patel', layer: 1, big: '$2.35M a year', line: 'Ad spend per webinar went up 4x, same-day ROAS fell from 4.49x to 1.36x. My audit found $2.35M a year in net revenue on the same ad spend.' },
-    { id: 'woo', company: 'Well-Oiled Operations', layer: 0, big: '$8.26M a year', line: 'Webinar show-up fell from 24.8% to 15.6%. My audit found an $8.26M annual opportunity in show-up and cost per lead.' }
+    { id: 'augment', company: 'Augment Business School', layer: 3, big: 'Up to $2.2M', line: 'The fix: a second product for the buyers they already had. Worth up to $2.2M in year one.' },
+    { id: 'prep_expert', company: 'Prep Expert, Dr. Shaan Patel', layer: 1, big: '$2.35M a year', line: 'The fix: a new pitch and a sibling pack so families buy together. Worth $2.35M a year on the same ad spend.' },
+    { id: 'woo', company: 'Well-Oiled Operations', layer: 0, big: '$8.26M a year', line: 'The fix: a show-up system that gets more registrants into the webinar. Part of an $8.26M a year opportunity.' }
   ];
   function auditFor(layer) { for (var i = 0; i < AUDITS.length; i++) if (AUDITS[i].layer === layer) return AUDITS[i]; return null; }
   function auditProof(a) { return { big: a.big, line: a.line, audit: true, company: a.company }; }
