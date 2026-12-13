@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LSN4H7Q0SC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LSN4H7Q0SC');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AI Profit Score Report | Marisha Lakhiani</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai-score/ai.css?v=3">
+<style>
+.sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(24px,5.6vw,32px)}
+.kick2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.dial{display:flex;align-items:center;gap:18px;margin-top:18px}
+.dial svg{flex:none;width:132px;height:132px}
+.dial .dtxt b{font-family:var(--head);font-weight:900;font-size:22px;display:block}
+.dial .dtxt span{color:var(--soft);font-size:15px}
+.sys{margin-top:18px;border:2px solid var(--ink);border-radius:14px;padding:18px}
+.sys .n{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sys h3{font-family:var(--head);font-weight:900;font-size:24px;line-height:1.1;margin:6px 0 0}
+.sys .q{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;background:var(--hl);padding:3px 8px;border-radius:5px}
+.sys p{margin-top:10px;font-size:16px}
+.sys .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sys .nums div{background:var(--card);border-radius:10px;padding:12px}
+.sys .nums b{display:block;font-family:var(--head);font-weight:900;font-size:22px}
+.sys .nums span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.sys .ready{font-size:14.5px;color:var(--soft);margin-top:12px}
+.sys .mv{margin-top:14px;border-left:4px solid var(--wine);padding:4px 0 4px 12px;font-size:15px}
+.sys .mv b{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-bottom:3px}
+.leave{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.leave div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.leave b{display:block}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details summary{cursor:pointer;font-weight:700}
+details p,details li{font-size:15px;color:var(--soft);margin-top:8px}
+details ul{padding-left:18px;margin:6px 0 0}
+.video{margin-top:16px;aspect-ratio:16/9;background:#111014;border-radius:14px;display:grid;place-items:center;color:#fff;text-align:center;padding:16px}
+.video p{color:#C9C6CF;font-size:15px;max-width:34ch}
+.video b{display:block;font-family:var(--head);font-weight:900;font-size:20px;color:#fff;margin-bottom:6px}
+.cta{margin-top:18px;background:var(--card);border-radius:16px;padding:22px}
+.cta h2{font-size:clamp(24px,5.6vw,30px)}
+.cta .sub{font-size:17px;margin-top:10px}
+.cta ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.cta li{margin-top:6px}
+.btn2{display:block;width:100%;margin-top:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:16px 20px;font:700 17px/1.2 var(--body);text-align:center;text-decoration:none}
+.empty{margin-top:30px}
+</style>
+</head>
+<body>
+<header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
+<main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
+<footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
+<script src="/ai-score/ai-data.js?v=1"></script>
+<script>
+/* Switch to true and set VIDEO_SRC when the AI education video is ready. */
+var VIDEO_READY = false, VIDEO_SRC = "";
+(function () {
+  var A = window.AIS, app = document.getElementById('app');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ev(n, p) { try { gtag('event', n, p || {}); } catch (e) {} }
+  var d = null; try { d = A.decode(new URLSearchParams(location.search).get('d')); } catch (e) {}
+  var who = {}; try { who = JSON.parse(sessionStorage.getItem('ai_report') || '{}') || {}; } catch (e) { who = {}; }
+  var first = (who.first_name || '').split(' ')[0];
+  if (!d || !d.band) {
+    app.innerHTML = '<section class="empty"><h1>Your report link is incomplete.</h1><p class="sub">Take the AI Profit Score again and your report will build itself.</p><a class="btn" href="/ai-score/">Take the AI Profit Score</a></section>';
+    return;
+  }
+  var consumer = d.band === A.CONSUMER;
+  var M = A.moneyFmt;
+
+  function dial(n) {
+    var r = 54, c = 2 * Math.PI * r, off = c * (1 - n / 100);
+    return '<svg viewBox="0 0 132 132" role="img" aria-label="Score ' + n + ' out of 100"><circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#F6F5F7" stroke-width="14"/>' +
+      '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="#111014" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 66 66)"/>' +
+      '<text x="66" y="74" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="900" font-size="34" fill="#111014">' + n + '</text></svg>';
+  }
+  function ladder(name) { return '<div class="ladder" aria-hidden="true">' + A.SCORE_BANDS.map(function (b) { return '<span class="' + (b.name === name ? 'on' : '') + '">' + b.name + '</span>'; }).join('') + '</div>'; }
+
+  if (consumer) { renderConsumer(); return; }
+
+  var s = A.score(d), m = A.money(d), seg = A.segment(d);
+  ev('ai_report_view', { score: s.total, band: s.band.name, segment: seg });
+
+  function matrixSvg() {
+    var W = 560, H = 380, L = 44, T = 14, R = W - 12, B = H - 40, mx = (L + R) / 2, my = (T + B) / 2;
+    var rows = m.matrix.rows.filter(function (r) { return r.hours > 0 || r.money > 0; });
+    var maxH = Math.max.apply(null, rows.map(function (r) { return r.hours; }).concat([1]));
+    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your AI Leverage Matrix">' +
+      '<rect x="' + L + '" y="' + T + '" width="' + (mx - L - 3) + '" height="' + (my - T - 3) + '" fill="#FFE45C"/>' +
+      '<rect x="' + (mx + 3) + '" y="' + T + '" width="' + (R - mx - 3) + '" height="' + (my - T - 3) + '" fill="#F6F5F7"/>' +
+      '<rect x="' + L + '" y="' + (my + 3) + '" width="' + (mx - L - 3) + '" height="' + (B - my - 3) + '" fill="#F6F5F7"/>' +
+      '<rect x="' + (mx + 3) + '" y="' + (my + 3) + '" width="' + (R - mx - 3) + '" height="' + (B - my - 3) + '" fill="#F6F5F7"/>';
+    var lab = function (x, y, t) { return '<text x="' + x + '" y="' + y + '" font-family="Archivo,Inter,sans-serif" font-weight="900" font-size="16" fill="#76727C">' + t + '</text>'; };
+    out += lab(L + 10, T + 20, 'BUILD THIS FIRST') + lab(mx + 13, T + 20, 'MAKE IT SMARTER') + lab(L + 10, my + 23, 'AUTOMATE AND FORGET') + lab(mx + 13, my + 23, 'LEAVE IT');
+    out += '<text x="16" y="' + my + '" transform="rotate(-90 16 ' + my + ')" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#76727C">MONEY ↑</text>';
+    out += '<text x="' + L + '" y="' + (H - 12) + '" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#76727C">← More hours</text><text x="' + mx + '" y="' + (H - 12) + '" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#76727C">TIME</text><text x="' + R + '" y="' + (H - 12) + '" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#76727C">Fewer hours →</text>';
+    var slots = {};
+    rows.forEach(function (r, i) {
+      var left = r.timeHigh, top = r.moneyHigh;
+      var x0 = left ? L : mx + 3, x1 = left ? mx - 3 : R, y0 = top ? T + 30 : my + 33, y1 = top ? my - 3 : B;
+      var f = left ? (1 - Math.min(r.hours / maxH, 1)) : (1 - Math.min(r.hours / Math.max(maxH, 1), 1));
+      var key = r.quad; slots[key] = (slots[key] || 0) + 1; var k = slots[key] - 1;
+      var x = x0 + 26 + (x1 - x0 - 170) * Math.max(0, Math.min(1, f)) * 0.9;
+      var y = y0 + 18 + k * 40; if (y > y1 - 14) y = y1 - 14;
+      var rad = 7 + Math.min(r.hours, 45) / 45 * 7;
+      out += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rad.toFixed(1) + '" fill="#111014"/>';
+      if (r.usesAI) out += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rad + 5).toFixed(1) + '" fill="none" stroke="#6B1F3D" stroke-width="3"/>';
+      out += '<text x="' + (x + rad + (r.usesAI ? 14 : 9)).toFixed(0) + '" y="' + (y + 6).toFixed(0) + '" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#111014">' + esc(r.area.short) + '</text>';
+    });
+    return out + '</svg>';
+  }
+
+  function andJoin(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; }
+  function mismatch() {
+    var usedLow = m.matrix.rows.filter(function (r) { return r.usesAI && !r.moneyHigh; }).map(function (r) { return r.area.short; });
+    var moneyNoAI = m.matrix.rows.filter(function (r) { return r.moneyHigh && !r.usesAI; }).map(function (r) { return r.area.short; });
+    if (usedLow.length && moneyNoAI.length) return 'Right now your AI lives in ' + andJoin(usedLow) + '. Your money lives in ' + andJoin(moneyNoAI) + '. That gap is the whole opportunity.';
+    if (!s.usedAreas && moneyNoAI.length) return "You're not using AI anywhere yet. Start where your money lives: " + andJoin(moneyNoAI) + '.';
+    if (moneyNoAI.length) return 'AI is not yet touching ' + andJoin(moneyNoAI) + ', where your money is. Start there.';
+    return 'Your AI is already pointed at the areas that drive your money. Now it is about depth.';
+  }
+
+  function sysCard(r, i) {
+    var sy = A.SYSTEMS[r.id], q = A.QUADS[r.quad], docs = A.opt(A.qById('docs'), d.docs);
+    var ready = !docs || docs.id === 'head' ? 'Your steps live in your head today, so the first job is writing them down. That is part of the plan.' : (docs.id === 'partly' ? 'Some of it is written down. We fill the gaps first, then build.' : 'Your steps are written down, so this can be built quickly.');
+    var up = r.upHigh > 0 ? '<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>illustrative revenue upside a year</span></div>' : '<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>';
+    var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>A system we built at Mindvalley. Figures blurred.</figcaption></figure>' : '';
+    return '<div class="sys"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + q.name + '</span>' +
+      '<p>' + esc(sy.does) + '</p><div class="nums"><div><b>' + r.hoursBack + ' hrs</b><span>back a week</span></div>' + up + '</div>' +
+      '<p class="ready">' + ready + '</p><div class="mv"><b>Built at Mindvalley</b>' + esc(sy.mv) + '</div>' + img + '</div>';
+  }
+
+  function ctaHtml() {
+    var call = A.calendlyUrl(s.band.name, who.first_name, who.email);
+    if (seg === 'priority' || seg === 'call') {
+      var pri = seg === 'priority';
+      return '<div class="cta"><p class="kick2">' + (pri ? 'Priority call' : 'Your next step') + '</p><h2>' + (pri ? 'You\'re a fit. Let\'s scope your first system this week.' : 'Let\'s scope your first AI system.') + '</h2>' +
+        '<p class="sub">On a 15-minute AI Leverage Call, we look at your matrix together and pick the system that would give you the most back. If it makes sense, my team builds it around how you already work.</p>' +
+        '<ul><li>We look at your top 3 systems and your numbers</li><li>You leave knowing what to build first, whether we work together or not</li><li>If we go ahead, we build it for you or with you</li></ul>' +
+        '<a class="btn cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Book your AI Leverage Call</a>' +
+        (d.urgency === 'explore' ? '<p class="fine" style="margin-top:10px">Just exploring? That\'s fine. Book when you\'re ready, the link stays here.</p>' : '') + '</div>';
+    }
+    if (seg === 'learn') {
+      return '<div class="cta"><p class="kick2">Your next step</p><h2>Build your first system yourself.</h2><p class="sub">You told me you\'d rather learn to build it. Start with my Claude skills and the free playbook, then pick the top system on your matrix.</p>' +
+        '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Get my Claude skills ($19)</a>' +
+        '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Read the Claude playbook</a>' +
+        '<a class="btn2 cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Or book a call to have it built</a></div>';
+    }
+    return '<div class="cta"><p class="kick2">Your next step</p><h2>Start with one system you can set up this week.</h2><p class="sub">At your stage, the fastest win is doing it yourself with the right tools. My Claude skills and the playbook will get you there.</p>' +
+      '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=small">Get my Claude skills ($19)</a>' +
+      '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=small">Read the Claude playbook</a>' +
+      '<a class="btn2 cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=small#newsletter">Get my weekly newsletter</a></div>';
+  }
+
+  function videoHtml() {
+    if (VIDEO_READY && VIDEO_SRC) return /\.mp4(\?|$)/.test(VIDEO_SRC) ? '<video class="video" style="display:block;padding:0" controls playsinline src="' + esc(VIDEO_SRC) + '"></video>' : '<div class="video" style="padding:0"><iframe src="' + esc(VIDEO_SRC) + '" title="How we use AI to scale Mindvalley" style="width:100%;height:100%;border:0;border-radius:14px" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+    return '<div class="video"><div><b>Coming soon</b><p>A walkthrough of the AI systems we built at Mindvalley, and how to pick yours.</p></div></div>';
+  }
+
+  var top = m.top, leave = m.leave;
+  var name = first ? esc(first) + ', y' : 'Y';
+  var obstacle = A.OBJECTIONS[d.obstacle] || '';
+  var html =
+    '<p class="kick2">Your AI Profit Score report</p>' +
+    '<h1 style="font-size:clamp(32px,7.4vw,46px)">' + name + 'ou\'re in the <mark>' + esc(s.band.name) + '</mark> band.</h1>' +
+    '<p class="payoff">' + esc(A.headline(d, s)) + '</p>' +
+    (d.note ? '<p class="sub" style="font-size:16px">You said the one thing you\'d hand to AI tomorrow is: "' + esc(d.note) + '"</p>' : '') +
+    '<div class="dial">' + dial(s.total) + '<div class="dtxt"><b>' + s.total + ' / 100 · ' + esc(s.band.name) + '</b><span>' + esc(s.band.line) + '</span></div></div>' + ladder(s.band.name) +
+    '<div class="subs">' + s.parts.map(function (p) { return '<div class="sub4"><b>' + p.name + '</b><div class="m"><i style="width:' + Math.max(p.v / 25 * 100, 3) + '%"></i></div><span>' + p.v + '/25</span></div>'; }).join('') + '</div>' +
+    '<p class="payoff">Your lowest score is <b>' + s.lowest.name + '</b>. That\'s your biggest lever.</p>' +
+
+    '<section class="sec"><p class="kick2">Your AI Leverage Matrix</p><h2>Where your AI is, and where your money is.</h2>' +
+    '<div class="mx">' + matrixSvg() + '</div><div class="mx-legend"><span><i class="dot"></i>An area of your business (bigger = more hours)</span><span><i class="dot ai"></i>Where you use AI today</span></div>' +
+    '<p class="sub">' + esc(mismatch()) + '</p></section>' +
+
+    '<section class="sec"><p class="kick2">What it\'s worth</p><h2>Your team spends about ' + m.hoursBack + ' hours a week on work AI could carry.</h2>' +
+    '<div class="stat"><b>' + M(m.timeCons) + ' to ' + M(m.timeLikely) + ' a year</b><span>of team time, from your own hours and hourly cost.</span></div>' +
+    (m.upHigh > 0 ? '<div class="stat"><b>' + M(m.upLow) + ' to ' + M(m.upHigh) + ' a year</b><span>illustrative revenue upside in the areas that drive your money. Not a forecast, and kept separate from the time figure.</span></div>' : '') +
+    '<details><summary>Show the maths</summary><p>Time: for each area, hours a week × the share AI can realistically carry × hourly cost × 48 weeks. The low figure is 60% of that.</p>' +
+    '<p>Hourly cost used: $' + m.rate + (d.cost === 'cns' ? ' (a default for your size, since you weren\'t sure)' : '') + '. For the area that eats most of your own time, I use your founder rate of $' + m.founderRate + ' an hour (your revenue band ÷ 50 hours × 48 weeks, between $150 and $1,500), and add 30% to its hours.</p>' +
+    '<p>Share AI can carry: ops and admin 55%, support 45%, content 40%, sales follow-up 35%, finance and HR 35%, delivery 20%, product 15%.</p>' +
+    '<p>Revenue upside: only for areas that drive your money, using a conservative midpoint of your revenue band × a small lift (sales follow-up 2% to 5%, content and retention 1% to 3%), capped at 10% of revenue in total.</p>' +
+    '<p>This is capacity, not job cuts: the point is the same team doing more of the work that makes money.</p></details></section>' +
+
+    '<section class="sec"><p class="kick2">What I\'d build first if you were my client</p><h2>Your top 3 AI systems</h2>' + top.map(sysCard).join('') + '</section>' +
+
+    (leave.length ? '<section class="sec"><p class="kick2">Leave these alone</p><h2>Not worth AI money yet</h2><div class="leave">' + leave.map(function (r) { return '<div><b>' + esc(r.area.name) + '</b>' + A.QUADS.leave.why + '</div>'; }).join('') + '</div></section>' : '') +
+
+    (obstacle ? '<section class="sec"><p class="kick2">Your biggest obstacle</p><h2>' + esc((A.opt(A.qById('obstacle'), d.obstacle) || {}).label || '') + '</h2><p class="sub">' + esc(obstacle) + '</p></section>' : '') +
+
+    '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' +
+
+    '<section class="sec">' + ctaHtml() + '</section>' +
+
+    '<section class="sec"><p class="kick2">Questions</p><h2>FAQ</h2>' +
+    '<details><summary>How is the score worked out?</summary><p>Four parts, 25 points each. Usage: how deeply you use AI. Impact: whether it has moved a number. Focus: how much of your AI use sits in the areas that drive your money. Readiness: how much of your work is written down well enough to hand to a system.</p></details>' +
+    '<details><summary>Is my data safe if you build something?</summary><p>' + esc(A.OBJECTIONS.data) + '</p></details>' +
+    '<details><summary>Who looks after it once it\'s built?</summary><p>Either your team, with a written handover and a walkthrough, or my team on an ongoing monthly plan that keeps it working as the models change.</p></details>' +
+    '<details><summary>Will it replace my people?</summary><p>It gives them back time. The goal is the same team doing more of the work that makes money.</p></details>' +
+    '<details><summary>Can I build it myself?</summary><p>Yes, and plenty of people should. If your time is worth more than the build, it is usually faster to have it built.</p></details></section>';
+  app.innerHTML = html;
+  document.querySelectorAll('.cta a').forEach(function (a) { a.addEventListener('click', function () { ev('ai_report_cta', { segment: seg, cls: a.className }); }); });
+
+  function renderConsumer() {
+    var cs = A.consumerScore(d);
+    ev('ai_report_view', { score: cs.total, band: cs.band.name, segment: 'consumer' });
+    var tips = {
+      job: ['Pick the one task you repeat every week and write down the steps.', 'Turn those steps into a saved Claude project with examples of good work.', 'Use it every time, and improve the instructions when it gets something wrong.'],
+      side: ['Write down who you help and what you sell in one paragraph.', 'Use Claude to draft your first offer page and 10 posts from that paragraph.', 'Spend your saved time talking to real customers.'],
+      life: ['List the admin you hate most: bills, bookings, emails.', 'Set up one saved prompt for each, with your own examples.', 'Review it once a week and keep what works.'],
+      learn: ['Pick one skill to learn this month.', 'Ask Claude to build you a 4-week plan with weekly projects.', 'Share what you make. Feedback is the fastest teacher.']
+    }[d.goal] || ['Pick one task you repeat every week.', 'Write down the steps and turn them into a saved prompt.', 'Use it every time and improve it as you go.'];
+    app.innerHTML = '<p class="kick2">Your AI Profit Score</p><h1 style="font-size:clamp(32px,7.4vw,46px)">' + (first ? esc(first) + ', y' : 'Y') + 'ou\'re in the <mark>' + esc(cs.band.name) + '</mark> band.</h1>' +
+      '<div class="dial">' + dial(cs.total) + '<div class="dtxt"><b>' + cs.total + ' / 100 · ' + esc(cs.band.name) + '</b><span>' + esc(cs.band.line) + '</span></div></div>' + ladder(cs.band.name) +
+      '<section class="sec"><p class="kick2">Your personal AI plan</p><h2>3 things I\'d set up first in your shoes</h2><div class="leave">' + tips.map(function (t, i) { return '<div><b>Step ' + (i + 1) + '</b>' + esc(t) + '</div>'; }).join('') + '</div></section>' +
+      '<section class="sec"><div class="cta"><p class="kick2">Your next step</p><h2>Get the tools I use.</h2><p class="sub">My Claude skills pack is the fastest way to start, and the playbook walks you through it.</p>' +
+      '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer">Get my Claude skills ($19)</a>' +
+      '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer">Read the Claude playbook</a>' +
+      '<a class="btn2 cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer#newsletter">Get my weekly newsletter</a></div></section>';
+  }
+})();
+</script>
+</body>
+</html>
