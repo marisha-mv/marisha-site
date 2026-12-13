@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ai-score/ai.css?v=3">
+<link rel="stylesheet" href="/ai-score/ai.css?v=5">
 <style>
 .sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,5.6vw,32px)}
@@ -48,13 +48,22 @@ details ul{padding-left:18px;margin:6px 0 0}
 .cta li{margin-top:6px}
 .btn2{display:block;width:100%;margin-top:12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:16px 20px;font:700 17px/1.2 var(--body);text-align:center;text-decoration:none}
 .empty{margin-top:30px}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tcard .who{display:flex;align-items:center;gap:10px;min-width:0}
+.tcard img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.tcard .who b{display:block;font-size:14px;line-height:1.2}
+.tcard .who small{display:block;font-size:12.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+.tcard .res{font-family:var(--head);font-weight:900;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+.tlabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-top:34px}
+@media (max-width:420px){.tcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
-<script src="/ai-score/ai-data.js?v=1"></script>
+<script src="/ai-score/ai-data.js?v=5"></script>
 <script>
 /* Switch to true and set VIDEO_SRC when the AI education video is ready. */
 var VIDEO_READY = false, VIDEO_SRC = "";
@@ -145,7 +154,7 @@ var VIDEO_READY = false, VIDEO_SRC = "";
         (d.urgency === 'explore' ? '<p class="fine" style="margin-top:10px">Just exploring? That\'s fine. Book when you\'re ready, the link stays here.</p>' : '') + '</div>';
     }
     if (seg === 'learn') {
-      return '<div class="cta"><p class="kick2">Your next step</p><h2>Build your first system yourself.</h2><p class="sub">You told me you\'d rather learn to build it. Start with my Claude skills and the free playbook, then pick the top system on your matrix.</p>' +
+      return '<div class="cta"><p class="kick2">Your next step</p><h2>Build your first system yourself.</h2><p class="sub">You told me you\'d rather learn to build it. Start with my Claude skills and the playbook, then pick the top system on your matrix.</p>' +
         '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Get my Claude skills ($19)</a>' +
         '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Read the Claude playbook</a>' +
         '<a class="btn2 cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Or book a call to have it built</a></div>';
@@ -194,6 +203,7 @@ var VIDEO_READY = false, VIDEO_SRC = "";
 
     '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' +
 
+    '<section class="sec clients"><p class="tlabel">My clients</p><div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48" loading="lazy"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48" loading="lazy"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48" loading="lazy"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48" loading="lazy"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div></section>' +
     '<section class="sec">' + ctaHtml() + '</section>' +
 
     '<section class="sec"><p class="kick2">Questions</p><h2>FAQ</h2>' +

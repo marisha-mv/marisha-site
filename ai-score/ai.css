@@ -203,3 +203,14 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .ladder span{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:7px 2px;border-radius:8px;background:var(--card);color:var(--muted)}
 .ladder span.on{background:var(--hl);color:var(--ink)}
 @media (max-width:420px){.bandrow{grid-template-columns:118px 1fr}.bandrow b{font-size:16px}.sub4{grid-template-columns:84px 1fr 44px}}
+
+/* v2: quiz-selling landing (promise, value, client proof) */
+.kick0{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.gets{margin-top:22px;border:1.5px solid var(--ink);border-radius:12px;padding:18px 18px 16px}
+.gets-h{font-family:var(--head);font-weight:900;font-size:20px;line-height:1.15;margin:0 0 10px}
+.gets ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.gets li{position:relative;padding-left:26px;font-size:16px;line-height:1.45}
+.gets li::before{content:'';position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:3px;background:var(--hl)}
+.gets-ex{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.gets-ex span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-right:6px}
+.gets-ex em{font-style:normal;color:var(--muted);font-size:13.5px;white-space:nowrap}

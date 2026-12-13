@@ -22,6 +22,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     }
     A.Q.forEach(function (q, i) {
       STEPS.push({ t: 'q', q: q });
+      if (q.id === 'target') STEPS.push({ t: 'clients' });
       if (q.id === 'who') STEPS.push({ t: 'stat' });
       if (q.id === 'founder') STEPS.push({ t: 'matrix' });
       if (q.id === 'leaks') STEPS.push({ t: 'proof' });
@@ -38,6 +39,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     var s = STEPS[pos];
     if (!s) return result();
     if (s.t === 'q') return question(s.q);
+    if (s.t === 'clients') return clientsScreen();
     if (s.t === 'stat') return statScreen();
     if (s.t === 'matrix') return matrixScreen();
     if (s.t === 'proof') return proofScreen();
@@ -157,6 +159,23 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   function cont(label) {
     var c = document.getElementById('cont'); c.focus({ preventScroll: true }); c.addEventListener('click', next);
   }
+  function clientItem(c) {
+    return '<div class="pitem face"><img src="' + c.img + '" alt="' + esc(c.name) + '" width="64" height="64"><div><b>' + esc(c.big) + '</b>' + (c.line ? '<span>' + esc(c.line) + '</span>' : '') + '<em><span class="tagl">MY CLIENT</span> \u00b7 ' + esc(c.name) + ', ' + esc(c.co) + '</em></div></div>';
+  }
+  var CLIENTS = {
+    croft: { img: '/img/clients/ben_croft.jpg', name: 'Ben Croft', co: 'WBECS Group', big: '+$2.4M in 90 days', line: '\u201cFound 3 leaks we didn\u2019t know existed.\u201d' },
+    pascal: { img: '/img/clients/alex_pascal.jpg', name: 'Alex Pascal', co: 'Coaching.com', big: '1.2% \u2192 2.8%', line: 'conversion' },
+    talreja: { img: '/img/clients/rajiv_talreja.jpg', name: 'Rajiv Talreja', co: 'Quantum Leap', big: '+$1.8M in year one', line: '' },
+    gotzler: { img: '/img/clients/max_gotzler.jpg', name: 'Max Gotzler', co: 'Flowgrade', big: '60% lower', line: 'cost per customer' }
+  };
+  function clientsScreen() {
+    var big = st.band === 'r4' || st.band === 'r5';
+    show(progress() + '<div class="proofscr"><p class="kick">My clients</p><h2 style="margin-top:10px">' + (big ? 'Founders at your stage who stopped guessing.' : 'Founders who pointed their time at what makes money.') + '</h2>' +
+      clientItem(big ? CLIENTS.croft : CLIENTS.gotzler) + clientItem(CLIENTS.pascal) +
+      '<p class="sub">Same idea as this score: find where the money is, then put the effort there. Next: how you use AI today.</p>' +
+      '<button type="button" class="btn" id="cont">Keep going</button></div>');
+    cont();
+  }
   function statScreen() {
     show(progress() + '<div class="proofscr"><p class="kick">You are not behind</p><h2 style="margin-top:10px">Almost every business uses AI. Very few make money with it.</h2>' +
       '<div class="stat"><b>More than 3 in 4</b><span>small businesses use AI in some way, but only 14% have built it into how the business actually runs.</span><em>Source: Goldman Sachs 10,000 Small Businesses survey.</em></div>' +
@@ -182,6 +201,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   function proofScreen() {
     show(progress() + '<div class="proofscr"><p class="kick">Systems we built at Mindvalley</p><h2 style="margin-top:10px">This is what AI pointed at the money looks like.</h2>' +
       '<figure class="sysimg"><img src="/img/ai-proof/social-intel-local.jpg" alt="Mindvalley Social Intelligence dashboard" width="960" height="600"><figcaption>Social Intelligence reads Mindvalley\'s Instagram performance and inboxes, and turns them into a weekly "what to produce next" brief for the content team. Figures blurred.</figcaption></figure>' +
+      clientItem(CLIENTS.talreja) +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }
