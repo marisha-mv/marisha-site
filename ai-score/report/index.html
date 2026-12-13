@@ -59,6 +59,7 @@ details ul{padding-left:18px;margin:6px 0 0}
 @media (max-width:420px){.tcards{grid-template-columns:1fr}}
 .recap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.recap div{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}.recap b{font-family:var(--head);font-weight:900;font-size:17px;line-height:1.2}.recap span{font-size:14.5px;line-height:1.45;color:var(--soft)}@media (max-width:420px){.recap{grid-template-columns:1fr}}
 
+[id^="leak-"],[id^="sys-"]{scroll-margin-top:20px}.hl{outline:2px solid #FFE66B;outline-offset:6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -154,7 +155,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     else if (r.timeLikely > 0) cells.push('<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>');
     if (!cells.length) cells.push('<div><b>Drives revenue</b><span>you said this area drives your money</span></div>');
     var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>A system we built at Mindvalley. Figures blurred.</figcaption></figure>' : '';
-    return '<div class="sys"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + q.name + '</span>' +
+    return '<div class="sys" id="sys-' + r.id + '"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + q.name + '</span>' +
       '<p>' + esc(sy.does) + '</p><div class="nums"' + (cells.length < 2 ? ' style="grid-template-columns:1fr"' : '') + '>' + cells.join('') + '</div>' +
       '<p class="ready">' + ready + '</p><div class="mv"><b>Built at Mindvalley</b>' + esc(sy.mv) + '</div>' + img + '</div>';
   }
@@ -236,6 +237,8 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     '<details><summary>Will it replace my people?</summary><p>It gives them back time. The goal is the same team doing more of the work that makes money.</p></details>' +
     '<details><summary>Can I build it myself?</summary><p>Yes, and plenty of people should. If your time is worth more than the build, it is usually faster to have it built.</p></details></section>';
   app.innerHTML = html;
+  /* Deep links from the report email (#leak-<id> / #sys-<key>): content is rendered by JS, so jump after render. */
+  (function(){var h=(location.hash||'').slice(1);if(!/^(leak|sys)-[a-z0-9_]{1,40}$/.test(h))return;var el=document.getElementById(h);if(!el)return;var dd=el.closest&&el.closest('details');if(dd)dd.open=true;el.classList.add('hl');setTimeout(function(){try{el.scrollIntoView({block:'start'});}catch(e){}},60);})();
   document.querySelectorAll('.cta a').forEach(function (a) { a.addEventListener('click', function () { ev('ai_report_cta', { segment: seg, cls: a.className }); }); });
   if (document.querySelector('.cal-embed')) {
     var cs = document.createElement('script'); cs.src = 'https://assets.calendly.com/assets/external/widget.js'; cs.async = true; document.body.appendChild(cs);

@@ -105,6 +105,7 @@ details ul{margin-top:12px}
 .trap span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .under{margin-top:14px;color:var(--soft)}
 .btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+[id^="leak-"],[id^="sys-"]{scroll-margin-top:20px}.hl{outline:2px solid #FFE66B;outline-offset:6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -168,7 +169,7 @@ details ul{margin-top:12px}
   var ranked=L.rankedLeaks(a,s), top=ranked.slice(0,3), rest=ranked.slice(3);
   function item(i,withLayer){
     var op=L.option(i,a);
-    return '<li>'+(withLayer?'<span class="lay">'+L.LAYERS[L.Q[i].layer]+'</span>':'')+'<b>'+esc(L.Q[i].title)+'</b><em>You answered: '+esc(op.label)+(op.score==='partial'?' (partly there)':'')+'</em><span><strong>Why it matters:</strong> '+esc(L.Q[i].cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(L.Q[i].fix)+'</span></li>';
+    return '<li id="leak-'+L.Q[i].id+'">'+(withLayer?'<span class="lay">'+L.LAYERS[L.Q[i].layer]+'</span>':'')+'<b>'+esc(L.Q[i].title)+'</b><em>You answered: '+esc(op.label)+(op.score==='partial'?' (partly there)':'')+'</em><span><strong>Why it matters:</strong> '+esc(L.Q[i].cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(L.Q[i].fix)+'</span></li>';
   }
   var leaks='';
   if(top.length){
@@ -211,6 +212,8 @@ details ul{margin-top:12px}
   var cta=tcards+L.auditCardsHtml()+'<div class="close">'+ctaHtml+'</div>';
 
   app.innerHTML=head+money+bars+leaks+trap+under+cta;
+  /* Deep links from the report email (#leak-<id> / #sys-<key>): content is rendered by JS, so jump after render. */
+  (function(){var h=(location.hash||'').slice(1);if(!/^(leak|sys)-[a-z0-9_]{1,40}$/.test(h))return;var el=document.getElementById(h);if(!el)return;var d=el.closest&&el.closest('details');if(d)d.open=true;el.classList.add('hl');setTimeout(function(){try{el.scrollIntoView({block:'start'});}catch(e){}},60);})();
   var bk=document.getElementById('book');
   if(bk) bk.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);
     sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',weak_id:w>=0?L.LAYER_IDS[w]:'none',score:n,leaks:s.leaks,top:top.map(function(i){return L.Q[i].title;})}));}catch(e){}});

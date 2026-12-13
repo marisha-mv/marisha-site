@@ -267,6 +267,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     if (x.weak >= 0) payload.weakest_layer = L.LAYERS[x.weak];
     payload.leaks_found = x.s.leaks;
     if (ranked.length) payload.top_fix = String(L.Q[ranked[0]].fix || '').slice(0, 160);
+    payload.top_leaks = ranked.slice(0, 3).map(function (i) { return { id: L.Q[i].id, title: String(L.Q[i].title || '').slice(0, 120), fix: String(L.Q[i].fix || '').slice(0, 160) }; });
     var done = false;
     function nav() { if (done) return; done = true; location.href = '/leaks/report/?' + qs; }
     ev('leaks_email', { score: x.n, weakest: weak, band: st.band, qualified: x.q });

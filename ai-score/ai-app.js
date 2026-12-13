@@ -385,6 +385,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     payload.score = x.n;
     payload.band = x.bandName;
     if (x.m && x.m.top && x.m.top.length && A.SYSTEMS[x.m.top[0].id]) payload.top_system = String(A.SYSTEMS[x.m.top[0].id].name).slice(0, 90);
+    if (x.m && x.m.top) payload.top_systems = x.m.top.slice(0, 3).filter(function (r) { return A.SYSTEMS[r.id]; }).map(function (r) { return { key: r.id, name: String(A.SYSTEMS[r.id].name).slice(0, 90), line: String(A.SYSTEMS[r.id].does || '').slice(0, 160) }; });
     var done = false;
     function nav() { if (done) return; done = true; location.href = '/ai-score/report/?' + qs; }
     ev('ai_email', { score: x.n, band: x.bandName, segment: x.seg });
