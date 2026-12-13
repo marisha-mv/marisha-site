@@ -88,18 +88,51 @@ footer{max-width:640px;margin:0 auto;padding:0 20px 40px;font-size:13px;color:va
 footer a{color:var(--muted)}
 @media (max-width:420px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.screen{animation:none}.prog i{transition:none}}
+
+@font-face{font-family:"Cormorant";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/cormorant-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant";font-style:italic;font-weight:300;font-display:swap;src:url("/fonts/cormorant-latin-300-italic.woff2") format("woff2")}
+.top{display:flex;justify-content:center;align-items:center}
+.top .mono{font-family:"Cormorant",Georgia,serif;font-size:30px;font-weight:400;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.top .mono i{font-style:italic;font-weight:300;color:var(--ink)}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tcard .who{display:flex;align-items:center;gap:10px;min-width:0}
+.tcard img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.tcard .who b{display:block;font-size:14px;line-height:1.2}
+.tcard .who small{display:block;font-size:12.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+.tcard .res{font-family:var(--head);font-weight:900;font-size:20px;line-height:1.1;letter-spacing:-.01em}
+.tlabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-top:34px}
+@media (max-width:420px){.tcards{grid-template-columns:1fr}}
+
+.me{display:flex;gap:14px;align-items:center;margin-top:24px;padding:14px;background:var(--card);border-radius:14px}
+.me img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
+.me p{font-size:15.5px;line-height:1.45;color:var(--soft);margin:0}
+.me b{color:var(--ink)}
+.seen{margin-top:30px;background:#111014;border-radius:14px;padding:18px 16px}
+.seen p{color:#B9B5BF;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.seen ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;align-items:center;gap:18px 14px}
+.seen li{font-size:0;line-height:0}
+.seen img{height:24px;width:auto;max-width:96px;object-fit:contain;display:block;opacity:.75;filter:grayscale(1) brightness(1.6);mix-blend-mode:screen}
+.seen li.lg-sm img{height:40px;max-width:110px}
+@media (max-width:520px){.seen ul{gap:16px 8px}.seen img{height:17px;max-width:58px}.seen li.lg-sm img{height:30px;max-width:62px}}
+.pitem.face{display:flex;gap:14px;align-items:flex-start}
+.pitem.face img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;margin-top:4px}
 </style>
 </head>
 <body>
-<header class="top"><span>Marisha <i>Lakhiani</i></span></header>
+<header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite">
   <section class="screen" id="landing">
     <p class="promise">Give me 2 minutes. I'll show you where your business is leaking money.</p>
     <h1>Where is your business <mark>leaking profit?</mark></h1>
     <p class="sub">Answer 15 quick questions about your business. See which of the 5 layers is leaking the most, and what fixing it could be worth.</p>
     <p class="meta"><b>2 minutes</b> · 15 questions · no email needed to see your score</p>
+    <div class="me"><img src="/img/close-480.jpg" srcset="/img/close-480.jpg 480w, /img/close.jpg 865w" sizes="76px" alt="Marisha Lakhiani" width="76" height="76"><p><b>Hi, I'm Marisha.</b> For eight years I've built the growth engine at Mindvalley, and helped take it past $100M a year.</p></div>
     <button class="btn" id="start" type="button">Find my leaks</button>
     <p class="proof">Built on the leaks I check first in every Revenue Recovery Audit™.</p>
+    <p class="tlabel">Founders I've worked with</p>
+    <div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48" loading="lazy"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48" loading="lazy"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48" loading="lazy"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48" loading="lazy"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div>
+    <div class="seen"><p>As seen in</p><ul><li><img src="/assets/logos/mindvalley_white.png" alt="Mindvalley" height="22" loading="lazy"></li><li class="lg-sm"><img src="/assets/logos/google_white.png" alt="Google" height="22" loading="lazy"></li><li><img src="/assets/logos/meta_white.png" alt="Meta" height="22" loading="lazy"></li><li><img src="/assets/logos/clipart4506520.png" alt="CBS" height="22" loading="lazy"></li><li><img src="/assets/logos/nbc_white.png" alt="NBC" height="22" loading="lazy"></li><li><img src="/assets/logos/fox_white.png" alt="FOX" height="22" loading="lazy"></li><li><img src="/assets/logos/tatler_white.png" alt="Tatler" height="22" loading="lazy"></li><li><img src="/assets/logos/aw_white.png" alt="Affiliate World" height="22" loading="lazy"></li><li class="lg-sm"><img src="/assets/logos/adworld_white.png" alt="Ad World" height="22" loading="lazy"></li><li class="lg-sm"><img src="/assets/logos/global_marketing_day_white.png" alt="Global Marketing Day" height="22" loading="lazy"></li></ul></div>
     <p class="layers-label">The 5 layers it checks</p>
     <div class="layers"><span>Acquisition</span><span>Conversion</span><span>Order value</span><span>Lifetime value</span><span>Measurement</span></div>
   </section>
@@ -170,7 +203,8 @@ var LEAKS_WEBHOOK_URL = "";
   }
   function proof(p){
     var items=p.items.map(function(it){
-      return '<div class="pitem"><b>'+esc(it.big)+'</b>'+(it.line?'<span>'+esc(it.line)+'</span>':'')+(it.who?'<em>'+esc(it.who)+'</em>':'')+'</div>';
+      var body='<b>'+esc(it.big)+'</b>'+(it.line?'<span>'+esc(it.line)+'</span>':'')+(it.who?'<em>'+esc(it.who)+'</em>':'');
+      return it.img ? '<div class="pitem face"><img src="'+it.img+'" alt="'+esc(it.who||'')+'" width="64" height="64"><div>'+body+'</div></div>' : '<div class="pitem">'+body+'</div>';
     }).join('');
     var pct=Math.round(idx/L.Q.length*100);
     show('<div class="proofscr"><div class="prog"><i style="width:'+pct+'%"></i></div>'+

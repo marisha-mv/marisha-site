@@ -89,3 +89,6 @@ Question and option ids are stable. If copy changes, keep the ids; if a question
 ## Email capture
 
 The report form posts to the existing `marisha-email-api /api/subscribe` with `magnet: "newsletter"`, `utm_source: "leak_scorecard"`, `utm_campaign: "weak-<layer>"`. That subscribes them and sends the newsletter welcome. It does NOT email them the report yet (needs a new magnet in the backend).
+
+## Social proof count (checked 13 Dec 2026)
+No "X founders have taken this" number is shown. Omnisend tag `social_funnel_checklist` (the only scorecard-linked tag) holds only test contacts, and /checklist itself collects no email, so there is no verified count. Add the number once the Airtable research table has real responses.

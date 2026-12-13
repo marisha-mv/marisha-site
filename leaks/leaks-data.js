@@ -92,18 +92,18 @@
      Only real results already published on the site. */
   var PROOF = [
     { after: 1, layer: 0, items: [
-      { big: '60% lower', line: 'cost per customer', who: 'Max Gotzler, Founder, Flowgrade' } ] },
+      { big: '60% lower', line: 'cost per customer', who: 'Max Gotzler, Founder, Flowgrade', img: '/img/clients/max_gotzler.jpg' } ] },
     { after: 5, layer: 1, items: [
       { big: '26% → 47%', line: 'webinar show-up, from one 90-second video on the confirmation page' },
       { big: '$127K a month', line: 'recovered by a 48-hour replay sequence' } ] },
     { after: 8, layer: 1, items: [
-      { big: '1.7% → 12.5%', line: 'my own Black Friday Lifetime page, after a real 1,500-spot cap and a live claim tracker', who: 'Marisha Lakhiani' },
-      { big: '1.2% → 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com' } ] },
+      { big: '1.7% → 12.5%', line: 'my own Black Friday Lifetime page, after a real 1,500-spot cap and a live claim tracker', who: 'Marisha Lakhiani', img: '/img/close-480.jpg' },
+      { big: '1.2% → 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com', img: '/img/clients/alex_pascal.jpg' } ] },
     { after: 11, layer: 2, items: [
-      { big: '+$2.4M in 90 days', line: '“Found 3 leaks we didn’t know existed.”', who: 'Ben Croft, Founder, WBECS Group' } ] },
+      { big: '+$2.4M in 90 days', line: '“Found 3 leaks we didn’t know existed.”', who: 'Ben Croft, Founder, WBECS Group', img: '/img/clients/ben_croft.jpg' } ] },
     { after: 13, layer: 3, items: [
       { big: '$147K, 31 sales', line: 'from one breakup email to 40,000 cold sign-ups' },
-      { big: '+$1.8M in year one', line: '', who: 'Rajiv Talreja, Founder, Quantum Leap' } ] }
+      { big: '+$1.8M in year one', line: '', who: 'Rajiv Talreja, Founder, Quantum Leap', img: '/img/clients/rajiv_talreja.jpg' } ] }
   ];
 
   var POINTS = { fixed: 1, partial: 0.5, leak: 0, na: 1 };
