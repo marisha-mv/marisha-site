@@ -79,7 +79,13 @@ footer a{color:var(--muted)}
 .acard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .acard b{font-size:15px}
 .acard p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
-.atag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--wine);background:#F6EEF1;border-radius:4px;padding:3px 7px}
+.atag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--hl);border-radius:4px;padding:3px 8px}
+.acard{border:2px dashed var(--ink)}
+.tnote{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.tcards.one{grid-template-columns:1fr}
+.tcard .qt{margin:0;font-size:15px;color:var(--soft);line-height:1.45}
+.money .btn{margin-top:18px}
+details .bars{margin-top:14px}
 
 
 .score100{display:flex;align-items:baseline;gap:8px;margin-top:14px}
@@ -113,112 +119,141 @@ details ul{margin-top:12px}
 <main id="app"></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
 
-<script src="/leaks/leaks-data.js?v=cro1"></script>
+<script src="/leaks/leaks-data.js?v=panel1"></script>
 <script>
 (function(){
   var L=window.LEAKS, app=document.getElementById('app');
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
   var q={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v;});}catch(e){}
-  var a=q.a||'', saved={};
+  var a=L.normalize(q.a||''), saved={};
   try{saved=JSON.parse(sessionStorage.getItem('leak_report')||'{}')||{};}catch(e){saved={};}
   function pick(list,i){i=parseInt(i,10);return (i>=0&&i<list.length)?list[i]:null;}
+  var modO=pick(L.MODELS,q.m); L.setModel(modO?modO.id:'webinar');
   var bandO=pick(L.BANDS,q.b), tgtO=bandO?pick(L.targetsFor(bandO.id),q.t):null, belO=pick(L.BELIEFS,q.k), fixO=pick(L.QUALS[1].opts,q.f), urgO=pick(L.QUALS[2].opts,q.u), comO=pick(L.COMMIT,q.c);
+  var exact=parseInt(q.r,10); if(!(exact>=10000&&exact<=5e9)) exact=0;
 
   if(!L.valid(a)){
-    app.innerHTML='<div class="empty"><p class="kick">Your leak report</p><h1 style="margin-top:10px">We couldn\'t find your answers.</h1><p class="sub">Take the 5-minute scorecard and your report will appear here.</p><a class="btn" href="/leaks/">Take the scorecard</a></div>';
+    app.innerHTML='<div class="empty"><p class="kick">Your leak report</p><h1 style="margin-top:10px">We couldn\'t find your answers.</h1><p class="sub">Take the 6-minute scorecard and your report will appear here.</p><a class="btn" href="/leaks/">Take the scorecard</a></div>';
     return;
   }
   var s=L.score(a), n=L.score100(s), band=L.scoreBand(n), name=saved.first_name?esc(saved.first_name):'';
-  var w=s.weakest, weakName=w>=0?L.LAYERS[w]:'';
+  var w=s.weakest, weakName=w>=0?L.LAYERS[w]:'', zero=s.leaks===0;
+  var big=!!(bandO&&bandO.id!=='under_1m');
   var qualified=!!(bandO&&L.qualified(bandO.id,fixO&&fixO.id,urgO&&urgO.id,comO&&comO.id));
+  var wantsHelp=!!(fixO&&(fixO.id==='guided'||fixO.id==='done_with_me'));
+  var ready=!!((urgO&&(urgO.id==='this_month'||urgO.id==='this_quarter'))||(comO&&comO.id==='yes'));
+  var t=(w>=0&&w!==4&&bandO)?L.estimate(bandO.id,s,exact):null;
+  var weakId=w>=0?L.LAYER_IDS[w]:'none';
+  var GUARANTEE='The audit is $10,000. If I don\'t find at least $100,000 a year, you don\'t pay.';
+
+  /* Route by what they asked for. */
+  var route;
+  if(big&&qualified) route=(urgO&&(urgO.id==='this_month'||urgO.id==='this_quarter'))?'qualified_priority':'qualified';
+  else if(big&&fixO&&fixO.id==='diy_checklist') route='diy_1m';
+  else if(big) route='apply_1m';
+  else if(wantsHelp&&ready) route='under_1m_intent';
+  else route='under_1m';
+  var bookHref='/apply/thank-you/?book=1&utm_source=leak_scorecard&utm_campaign=weak-'+weakId;
+  var applyHref='/apply/?utm_source=leak_scorecard&utm_campaign=weak-'+weakId+'#apply';
+  function btn(kind,label,alt){
+    if(kind==='book') return '<a class="btn cta bookbtn'+(alt?' alt':'')+'" data-route="'+route+'" href="'+bookHref+'">'+label+'</a>';
+    if(kind==='apply') return '<a class="btn cta applybtn'+(alt?' alt':'')+'" data-route="'+route+'" href="'+applyHref+'">'+label+'</a>';
+    return '<a class="btn cta'+(alt?' alt':'')+'" data-route="'+route+'" href="/skill-stack/">'+label+'</a>';
+  }
+  function primaryBtn(){
+    if(route==='qualified'||route==='qualified_priority') return btn('book',zero?'Book 15 minutes for a second look':'Book 15 minutes with me');
+    if(route==='apply_1m') return btn('apply','See if the audit is a fit for you');
+    return btn('skills','Get my Claude skills ($19)');
+  }
 
   var payoff;
-  if(w<0) payoff='<p class="payoff">No open leaks on these checks. Any money left on the table is in the details of your numbers, and that\'s what an audit finds.</p>';
+  if(zero) payoff='';
   else if(belO&&belO.layer===w) payoff='<p class="payoff">You said your biggest challenge is '+esc(belO.say)+', and your answers agree: <b>'+weakName+'</b> is your weakest layer.</p>';
   else if(!belO||belO.layer<0) payoff='<p class="payoff">You weren\'t sure what your biggest challenge is. Your answers point to: <b>'+weakName+'</b>.</p>';
   else payoff='<p class="payoff">You said your biggest challenge is '+esc(belO.say)+'. Your answers point to: <b>'+weakName+'</b>.</p>';
   var tline=bandO&&tgtO?L.targetLine(bandO.id,tgtO):'';
-  var target=tline?'<p class="sub target">'+esc(tline)+'</p>':'';
 
   var head='<p class="kick">Your leak report</p><h1 style="margin-top:10px">'+(name?name+', here\'s':'Here\'s')+' what we found</h1>'+
-    '<div class="score100"><b>'+s.leaks+'</b><span>'+(s.leaks===1?'leak':'leaks')+' found</span></div><p class="scoreline">Leak Score '+n+' / 100 · <span class="sband">'+esc(band)+'</span></p>'+payoff+target+
-    (w>=0?(s.leaks===1?'<p class="sub">Your one open leak is in <b>'+weakName+'</b>, so that is your weakest layer.</p>':'<p class="sub">Your '+s.leaks+' open leaks are spread across the 5 layers. Your weakest layer is <b>'+weakName+'</b>.</p>'):'');
+    '<div class="score100"><b>'+s.leaks+'</b><span>'+(s.leaks===1?'leak':'leaks')+' found</span></div><p class="scoreline">Leak Score '+n+' / 100 · <span class="sband">'+esc(band)+'</span></p>'+payoff;
 
-  var bars='<h2 class="sec">Your 5 layers</h2><div class="bars" aria-label="Share of each layer that is fixed">'+L.LAYERS.map(function(nm,k){
-    var p=s.per[k], pct=Math.round(p.share*100);
-    return '<div class="bar'+(k===w?' weak':'')+'"><b>'+nm+'</b><div class="m"><i style="width:'+Math.max(pct,3)+'%"></i></div><span>'+pct+'%</span></div>';
-  }).join('')+'</div><p class="legend">Each bar shows how much of that layer you already have covered. Partly there counts as half.</p>';
-
-  var money='';
-  if(w===4){
-    money='<div class="money"><p class="kick">What it could be worth</p><p style="color:var(--ink);font-weight:600;font-size:19px">Your weakest layer is Measurement, so there\'s no honest dollar figure to show you yet.</p><p>You can\'t fix what you can\'t see. Until you know which campaigns bring your best customers, every other number is a guess.</p></div>';
-  } else if(w>=0&&bandO){
-    var t=L.estimate(bandO.id,s);
-    if(t){
-      var when='';
-      if(urgO&&urgO.id==='this_month') when='<p>You said you want this fixed this month. Every month it stays open is roughly '+L.money(t.monthly)+' you don\'t get back.</p>';
-      else if(urgO&&urgO.id==='this_quarter') when='<p>You said you want this fixed this quarter. Every month it stays open is roughly '+L.money(t.monthly)+' you don\'t get back.</p>';
-      else when='<p>That\'s roughly '+L.money(t.monthly)+' for every month it stays open.</p>';
-      money='<div class="money"><p class="kick">What it could be worth (estimate)</p><div class="big"><small>about</small>'+L.money(t.value)+'<small>a year</small></div>'+
-        '<p>An estimate of what closing the open gaps in your weakest layer, '+weakName+', could add to a business your size.</p>'+when+
-        '<p class="fine">The maths: about '+L.money(t.mid)+' a year for your revenue band ('+esc(bandO.label)+(t.floor?', the bottom of that band':'')+') × 10% × the '+t.openPct+'% of your '+weakName+' layer that is still open, rounded. A deliberately conservative estimate, not a promise.</p></div>';
-    }
+  /* 1. Weakest layer, what it could be worth, and the next step, first. */
+  var first='';
+  if(zero){
+    first='<div class="money"><p class="kick">You\'re in the top tier</p><p style="color:var(--ink);font-weight:600;font-size:19px">No open leaks on any of these checks.</p>'+
+      '<p>Here\'s what an audit finds that a scorecard can\'t: the leaks inside your real numbers. Which step loses the most people, what each lost step costs in dollars, and which offer, email or page pays back first. A scorecard only sees whether a system exists, not how well it performs.</p>'+
+      (big?'<p>If you\'d like a second pair of eyes on the numbers, I\'m happy to take a look. '+GUARANTEE+'</p>'+(route==='qualified'||route==='qualified_priority'?btn('book','Book 15 minutes for a second look',true):btn('apply','See if the audit is a fit for you',true))
+        :'<p>To keep sharpening on your own, my Claude skills walk you through positioning, ads, your funnel and your copy.</p>'+btn('skills','Get my Claude skills ($19)',true))+'</div>';
+  } else if(w===4){
+    first='<div class="money"><p class="kick">Your weakest layer: Measurement</p><p style="color:var(--ink);font-weight:600;font-size:19px">There\'s no honest dollar figure to show you yet.</p><p>You can\'t fix what you can\'t see. Until you know which campaigns bring your best customers, every other number is a guess.</p>'+primaryBtn()+'</div>';
+  } else if(t){
+    var why=t.exact?'your revenue last year ('+L.money(t.mid)+(t.mid!==exact?', rounded':'')+')':'about '+L.money(t.mid)+' a year, '+(t.floor?'the bottom of your revenue range ('+esc(bandO.label)+')':'the middle of your revenue range ('+esc(bandO.label)+')');
+    first='<div class="money"><p class="kick">Your weakest layer: '+weakName+'</p><p class="kick" style="margin-top:14px;color:var(--soft)">What fixing it could be worth (estimate)</p><div class="big"><small>about</small>'+L.money(t.value)+'<small>a year, roughly '+L.money(t.monthly)+' a month</small></div>'+
+      '<p>An estimate of what closing the open gaps in '+weakName+' could add to a business your size.</p>'+
+      '<p class="fine">The maths: '+why+' × 10% × the '+t.openPct+'% of your '+weakName+' layer that is still open, rounded. Why 10%: it\'s a deliberately conservative starting point I use before I\'ve seen your real numbers, not a promise.</p>'+
+      primaryBtn()+'</div>';
+  } else if(w>=0){
+    first='<div class="money"><p class="kick">Your weakest layer: '+weakName+'</p>'+primaryBtn()+'</div>';
   }
 
-  var ranked=L.rankedLeaks(a,s), top=ranked.slice(0,3), rest=ranked.slice(3);
-  function item(i,withLayer){
-    var op=L.option(i,a);
-    return '<li id="leak-'+L.Q[i].id+'">'+(withLayer?'<span class="lay">'+L.LAYERS[L.Q[i].layer]+'</span>':'')+'<b>'+esc(L.Q[i].title)+'</b><em>You answered: '+esc(op.label)+(op.score==='partial'?' (partly there)':'')+'</em><span><strong>Why it matters:</strong> '+esc(L.Q[i].cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(L.Q[i].fix)+'</span></li>';
-  }
-  var leaks='';
-  if(top.length){
-    leaks='<h2 class="sec">Fix these first</h2><p class="sub" style="margin-top:8px">Your top '+top.length+' leak'+(top.length===1?'':'s')+', starting with your weakest layer.</p><ul class="top3">'+top.map(function(i){return item(i,true);}).join('')+'</ul>';
-    if(rest.length) leaks+='<details><summary>All your other open leaks ('+rest.length+')</summary><ul>'+rest.map(function(i){return item(i,true);}).join('')+'</ul></details>';
-  }
-
+  /* 2. The 80% trap. */
   var trapVals=[100,80,64,51,41,33];
   var trap='<h2 class="sec">Why buying more traffic doesn\'t fix this</h2><p class="sub" style="margin-top:8px">The 80% trap: five steps that each keep 80% of people look fine on their own. Together they keep 33 of every 100 people you paid for.</p><div class="trap" aria-label="100 people through five steps that each keep 80%">'+
     trapVals.map(function(v,k){return '<div><span>'+(k===0?'Start':'Step '+k)+'</span><div class="m"><i style="width:'+v+'%"></i></div><span>'+v+'</span></div>';}).join('')+
     '</div><p class="legend">100 × 0.8 × 0.8 × 0.8 × 0.8 × 0.8 = 32.8. More traffic pours more people into the same leaks.</p>';
 
-  var under='<h2 class="sec">The layer underneath</h2><p class="under">This scorecard shows you where to look. It can\'t see your actual numbers. In a Revenue Recovery Audit I go through your real data across all 5 layers, put a dollar figure on every leak, and rank what to fix first, so your team works on the one change that pays the most.</p>';
+  /* 3. Top 3 fixes, then everything else collapsed. */
+  var ranked=L.rankedLeaks(a,s), top=ranked.slice(0,3), rest=ranked.slice(3);
+  function item(i,withLayer){
+    var op=L.option(i,a), v=L.qv(i), part=op.score==='partial';
+    return '<li id="leak-'+L.Q[i].id+'">'+(withLayer?'<span class="lay">'+L.LAYERS[v.layer]+(part?' · partly there':'')+'</span>':'')+'<b>'+esc(L.titleFor(i,a))+'</b><em>You answered: '+esc(op.label)+'</em><span><strong>Why it matters:</strong> '+esc(v.cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(v.fix)+'</span></li>';
+  }
+  var leaks='';
+  if(top.length){
+    leaks='<h2 class="sec">Your top '+(top.length===1?'fix':top.length+' fixes')+'</h2><p class="sub" style="margin-top:8px">These are small fixes you can do yourself this week. The bigger money is usually in what an audit finds in your real numbers.</p><ul class="top3">'+top.map(function(i){return item(i,true);}).join('')+'</ul>';
+  }
+  var bars='<div class="bars" aria-label="Share of each layer that is fixed">'+L.LAYERS.map(function(nm,k){
+    var p=s.per[k], pct=Math.round(p.share*100);
+    return '<div class="bar'+(k===w?' weak':'')+'"><b>'+nm+'</b><div class="m"><i style="width:'+Math.max(pct,3)+'%"></i></div><span>'+pct+'%</span></div>';
+  }).join('')+'</div><p class="legend">How much of each layer you already have covered. Partly there counts as half. Questions that don\'t fit how you sell are left out.</p>';
+  var more='<details'+(zero?' open':'')+'><summary>Your 5 layer scores</summary>'+bars+(tline?'<p class="sub target" style="margin-top:14px">'+esc(tline)+'</p>':'')+'</details>';
+  if(rest.length) more+='<details><summary>All your other open leaks ('+rest.length+')</summary><ul>'+rest.map(function(i){return item(i,true);}).join('')+'</ul></details>';
+  more+='<details><summary>What a scorecard can\'t see</summary><p class="under">This scorecard shows you where to look. It can\'t see your actual numbers. In a Revenue Recovery Audit I go through your real data across all 5 layers, put a dollar figure on every leak, and rank what to fix first, so your team works on the one change that pays the most.</p></details>';
 
-  var tcards='<p class="tlabel">My clients who fixed their leaks</p><div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div>';
+  /* 4. Proof matched to their weakest layer (the landing page shows the full wall; this is different). */
+  var pl=w>=0?w:0, cl=L.LAYER_PROOF[pl], au=L.auditFor(pl);
+  var nameCo=cl.who.split(', '), person=nameCo[0], role=nameCo.slice(1).join(', ');
+  var proof='<p class="tlabel">'+(w>=0?'My client who fixed a leak like yours':'My client')+'</p><div class="tcards one"><div class="tcard"><div class="who"><img src="'+cl.img+'" alt="'+esc(person)+'" width="48" height="48"><span><b>'+esc(person)+'</b><small>'+esc(role)+'</small></span></div><p class="res">'+esc(cl.big)+'</p><p class="qt">'+esc(cl.line)+'</p></div></div>'+
+    (au?'<p class="tlabel">Found in my audit</p><p class="tnote">Money found in the audit, not a result achieved yet.</p><div class="acards"><div class="acard"><span class="atag">Found in my audit</span><b>'+esc(au.company)+'</b><p>'+esc(au.line)+'</p></div></div>':'');
 
-  // Switch to true when /watch/ (the video page) is live: everyone then also gets the video button.
+  /* 5. The close, by what they asked for. */
   var VIDEO_READY=false;
   var watchBtn=VIDEO_READY?'<a class="btn alt cta" data-route="watch" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a>':'';
-  var route, ctaHtml;
-  // Qualified $1M+ founders book straight away (Marisha, 13 Dec 2026). Qualified = $1M+, wants help (guided / done with me), and ready (this month or quarter, or yes to the 90-day question).
-  // Other $1M+ founders (DIY, just exploring, or not ready) are invited to apply instead, so "You're a fit" stays true.
-  var priority=!!(urgO&&(urgO.id==='this_month'||urgO.id==='this_quarter'));
-  var bookHref='/apply/thank-you/?book=1&utm_source=leak_scorecard&utm_campaign=weak-'+(w>=0?L.LAYER_IDS[w]:'none');
-  if(bandO&&bandO.id!=='under_1m'&&!qualified){
-    route='apply_1m';
-    ctaHtml='<h2>See if the audit is a fit for you</h2><p class="sub">You\'re at the size where these leaks cost real money. When you\'re ready to fix them, tell me a little more about your business and I\'ll let you know if the Revenue Recovery Audit is the right next step. If I don\'t find at least $100,000 a year in the full audit, you don\'t pay.</p>'+
-      '<a class="btn cta" data-route="apply_1m" id="apply" href="/apply/?utm_source=leak_scorecard&utm_campaign=weak-'+(w>=0?L.LAYER_IDS[w]:'none')+'#apply">See if the audit is a fit for you</a>'+watchBtn;
-  } else if(bandO&&bandO.id!=='under_1m'){
-    route=priority?'qualified_priority':'qualified';
-    ctaHtml='<h2>You\'re a fit for the Revenue Recovery Audit</h2><p class="sub">'+
-      (priority?'You\'re at the size where these leaks cost real money, and you want them fixed soon. ':'You\'re at the size where these leaks cost real money. ')+
-      'Book 15 minutes with me and I\'ll walk through your report with you, starting with '+(weakName?esc(weakName):'your biggest leak')+'. If I don\'t find at least $100,000 a year in the full audit, you don\'t pay.</p>'+
-      '<a class="btn cta" data-route="'+route+'" id="book" href="'+bookHref+'">Book 15 minutes with me</a>'+watchBtn;
+  var ctaHtml, focus=weakName?esc(weakName):'your biggest leak';
+  if(route==='qualified'||route==='qualified_priority'){
+    ctaHtml=zero?'<h2>Want a second pair of eyes?</h2><p class="sub">You\'re in the top tier on these checks, so this is optional. Book 15 minutes and I\'ll look for what a scorecard can\'t see. '+GUARANTEE+'</p>'+btn('book','Book 15 minutes for a second look')
+      :'<h2>You\'re a fit for the Revenue Recovery Audit</h2><p class="sub">'+(route==='qualified_priority'?'You\'re at the size where these leaks cost real money, and you want them fixed soon. ':'You\'re at the size where these leaks cost real money. ')+
+      'Book 15 minutes with me and I\'ll walk through your report with you, starting with '+focus+'.</p><p class="sub"><b>'+GUARANTEE+'</b></p>'+btn('book','Book 15 minutes with me');
+  } else if(route==='diy_1m'){
+    ctaHtml='<h2>You said you\'d rather start on your own</h2><p class="sub">My Claude skills pack: 4 skills trained on 10 years of how I build funnels, for positioning, ads, your funnel and your copy. Tell Claude about your business and it walks you through fixing these leaks step by step. $19, one time.</p>'+
+      btn('skills','Get my Claude skills ($19)')+'<p class="sub" style="margin-top:22px">Want the bigger number found for you instead? '+GUARANTEE+'</p>'+btn('apply','See if the audit is a fit for you',true);
+  } else if(route==='apply_1m'){
+    ctaHtml='<h2>See if the audit is a fit for you</h2><p class="sub">You\'re at the size where these leaks cost real money. When you\'re ready to fix them, tell me a little more about your business and I\'ll let you know if the Revenue Recovery Audit is the right next step.</p><p class="sub"><b>'+GUARANTEE+'</b></p>'+btn('apply','See if the audit is a fit for you');
   } else {
-    route='under_1m';
     ctaHtml='<h2>At your stage, here\'s what will help most</h2><p class="sub">My Claude skills pack: 4 skills trained on 10 years of how I build funnels, for positioning, ads, your funnel and your copy. You tell Claude about your business and it walks you through fixing these leaks step by step. $19, one time.</p>'+
-      '<a class="btn cta" data-route="under_1m" href="/skill-stack/">Get my Claude skills</a><p class="legend">You\'ll also get my weekly teardown by email, where I take a real business apart and show what I\'d fix.</p>'+watchBtn;
+      btn('skills','Get my Claude skills ($19)')+
+      (route==='under_1m_intent'?'<p class="sub" style="margin-top:22px">The Revenue Recovery Audit is built for businesses past $1M a year. When you pass $1M, <a class="cta" data-route="under_1m_apply" href="'+applyHref+'">apply here</a>.</p>':'')+
+      '<p class="legend">You\'ll also get my weekly teardown by email, where I take a real business apart and show what I\'d fix.</p>';
   }
-  var cta=tcards+L.auditCardsHtml()+'<div class="close">'+ctaHtml+'</div>';
+  var close='<div class="close">'+ctaHtml+watchBtn+'</div>';
 
-  app.innerHTML=head+money+bars+leaks+trap+under+cta;
-  /* Deep links from the report email (#leak-<id> / #sys-<key>): content is rendered by JS, so jump after render. */
+  app.innerHTML=head+first+(zero?'':trap+leaks)+more+(zero?trap:'')+proof+close;
+  /* Deep links from the report email (#leak-<id>): content is rendered by JS, so jump after render. */
   (function(){var h=(location.hash||'').slice(1);if(!/^(leak|sys)-[a-z0-9_]{1,40}$/.test(h))return;var el=document.getElementById(h);if(!el)return;var d=el.closest&&el.closest('details');if(d)d.open=true;el.classList.add('hl');setTimeout(function(){try{el.scrollIntoView({block:'start'});}catch(e){}},60);})();
-  var bk=document.getElementById('book');
-  if(bk) bk.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);
-    sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',weak_id:w>=0?L.LAYER_IDS[w]:'none',score:n,leaks:s.leaks,top:top.map(function(i){return L.Q[i].title;})}));}catch(e){}});
-  var ap=document.getElementById('apply');
-  if(ap) ap.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);}catch(e){}});
+  function stashApplicant(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);}catch(e){}}
+  app.querySelectorAll('.bookbtn').forEach(function(b){b.addEventListener('click',function(){stashApplicant();try{
+    sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',weak_id:weakId,score:n,leaks:s.leaks,est:t?t.value:0,top:top.map(function(i){return L.titleFor(i,a);})}));}catch(e){}});});
+  app.querySelectorAll('.applybtn,[data-route="under_1m_apply"]').forEach(function(b){b.addEventListener('click',stashApplicant);});
   ev('report_view',{score:n,weakest:weakName||'none',route:route});
   app.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click',function(){ev('report_cta',{route:b.getAttribute('data-route'),weakest:weakName||'none'});});});
 })();

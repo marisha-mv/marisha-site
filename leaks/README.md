@@ -7,6 +7,17 @@ A new scorecard, tested against `/checklist/` (which stays live and untouched).
 - `leaks-data.js`: questions, options, mirrors, bands, beliefs, qualifiers, section proof, scoring. `leaks-app.js`: the quiz flow and the webhook. Edit copy in these two files.
 - Testimonials are always labelled as Marisha's: "My clients", "MY CLIENT · Name", and "MY RESULT" for her own Black Friday result.
 
+
+## Panel update (13 Dec 2026)
+- First step after the revenue band: "How do you mostly sell?" (webinar | evergreen | ecom | calls | other). Questions that don't fit are not asked and scored not applicable, which is left OUT of the layer total (not counted as fixed): ecom skips webinar show-up and price position; calls gets a sales-call show-up question and skips price position; evergreen and other skip webinar show-up. Some questions are reworded per model (`vary` in leaks-data.js).
+- 17 questions in Q order (`a=` has 17 digits; old 15-digit links still work, the 2 new questions read as not asked). New: `acq_channels` (Acquisition) and `meas_weekly_numbers` (Measurement), so no layer is decided by one question. `acq_reminder_channels` moved to Conversion. Display order = `DISPLAY`.
+- Partial answers use `ptitle` (quick fix, report, email top_leaks, booking page), never the leak stated as fact.
+- Report URL adds `m=<model index>` and optional `r=<revenue rounded to 2 significant figures>` (from the optional exact-revenue box on the last screen; replaces the band midpoint in the estimate).
+- Webhook adds `sales_model` and `revenue_exact`. `answers` has 17 keys.
+- Report order: weakest layer + $ estimate + CTA, then the 80% trap, then top 3 fixes, then layer scores / other leaks / what a scorecard can't see, collapsed. Proof on the report = one client + one audit matched to the weakest layer (`LAYER_PROOF`).
+- Routes: qualified $1M+ book; $1M+ DIY = skills first, audit second; other $1M+ apply; under $1M with help wanted + ready = skills + "When you pass $1M, apply here"; other under $1M = skills. Zero leaks = top-tier message, softer call option. $1M+ closes state: "The audit is $10,000. If I don't find at least $100,000 a year, you don't pay."
+- 90-day question skipped when already qualified. Lowest band label is now "Lots of room to grow".
+
 ## Scoring
 
 Each option is scored `fixed` (1 point), `partial` (0.5), `leak` (0) or `na` (not applicable, counts as 1).

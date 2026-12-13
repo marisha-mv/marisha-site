@@ -31,6 +31,34 @@ omnisend.push(["track", "$pageViewed"]);
 <link rel="stylesheet" href="../../assets/cro-home.css">
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<style>
+/* Scorecard look, only when arriving from the Leak Scorecard (body.lk). Direct /apply visitors keep the site look. */
+body.lk{background:#fff;color:#111014;font-family:Inter,system-ui,-apple-system,sans-serif}
+body.lk header.top,body.lk .phead,body.lk footer.foot{background:#fff;color:#111014}
+body.lk header.top nav{display:none}
+body.lk header.top{border-bottom:1px solid #E4E2E7}
+body.lk header.top .wrap{justify-content:center}
+body.lk header.top .mono{font-family:"Cormorant",Georgia,serif;font-size:30px;font-weight:400;letter-spacing:.04em;line-height:1;color:#111014;text-decoration:none;text-transform:none}
+body.lk header.top .mono i{font-style:italic;font-weight:300;color:#111014}
+body.lk .d1 em{font-family:Archivo,Inter,sans-serif;font-weight:900;font-style:normal}
+body.lk p,body.lk li,body.lk h3{font-family:Inter,system-ui,sans-serif}
+body.lk .form{background:#fff;border:1px solid #E4E2E7;border-radius:14px}
+body.lk .cro-inbox{background:#FFFBE0;border:2px solid #FFE45C;border-radius:12px;color:#111014}
+body.lk .three .k{font-family:Archivo,Inter,sans-serif;font-style:normal;font-weight:900;color:#6B1F3D}
+body.lk #ty-book .cap.cog{display:block;text-align:center}
+body.lk footer.foot,body.lk footer.foot a,body.lk footer.foot small{color:#76727C}
+body.lk footer.foot .mono{color:#111014}
+body.lk .d1{font-family:Archivo,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;color:#111014;font-size:clamp(36px,7vw,60px);line-height:1.05}
+body.lk .d1 em{font-style:normal;background:#FFE45C;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.lk .cap.cog{color:#6B1F3D;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.06em}
+body.lk .lead{font-family:Inter,sans-serif;color:#4A4750;font-size:18px}
+body.lk .lead b{color:#111014}
+body.lk #ty-leaks{background:#F6F5F7!important;border:0!important;border-radius:14px}
+body.lk .three h3{font-family:Archivo,Inter,sans-serif;font-weight:800}
+body.lk a{color:#111014}
+.ty-direct{max-width:640px;margin:0 auto 14px;text-align:center;font-size:16px}
+.ty-direct a{font-weight:700;text-decoration:underline}
+</style>
 </head>
 <body><header class="top"><div class="wrap">
 <a class="mono" href="../../" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
@@ -38,10 +66,10 @@ omnisend.push(["track", "$pageViewed"]);
 </div></header>
 <main><section class="phead bone" id="ty-book" hidden><div class="wrap center">
 <p class="cap cog">Pick your time</p><h1 class="d1" style="margin-top:22px">You're a fit. <em>Pick your time.</em></h1>
-<p class="lead" style="max-width:600px;margin:26px auto 0">From your answers, the audit could be a fit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
+<p class="lead" id="ty-lead" style="max-width:600px;margin:26px auto 0">From your answers, the audit could be a fit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
 </div>
 <div class="wrap" style="margin-top:40px"><div id="ty-leaks" hidden style="max-width:640px;margin:0 auto;border:1px solid var(--line,rgba(20,17,15,.14));padding:24px 26px;background:var(--paper,#FAF7F2)"><p class="cap cog">What we'll look at together</p><p id="ty-leaks-weak" style="margin-top:12px;font-size:18px"></p><ol id="ty-leaks-top" style="margin:12px 0 0;padding-left:20px;line-height:1.55"></ol><p style="margin-top:14px;color:var(--muted,#6b6560)">Your answers are saved, no need to repeat them.</p></div></div>
-<div class="wrap" style="margin-top:48px"><div class="form" style="padding:10px"><div id="ty-widget" style="min-width:280px;height:760px"></div></div>
+<div class="wrap" style="margin-top:48px"><p id="ty-direct" class="ty-direct" hidden></p><div class="form" style="padding:10px"><div id="ty-widget" style="min-width:280px;height:760px"></div></div>
 <p class="cro-inbox" style="margin-top:28px"><b>One thing to do now:</b> add <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> to your contacts, so your confirmation and anything I send before the call doesn't land in spam.</p>
 <div class="three" style="margin-top:64px"><div><span class="k">01</span><h3>Bring your numbers</h3><p>Revenue, cost per customer, and what customers buy after the first sale, if you have them. Rough is fine.</p></div><div><span class="k">02</span><h3>Have your business open</h3><p>Your website, your offer page and your main emails, so we can look at them together.</p></div><div><span class="k">03</span><h3>Ask anything</h3><p>I'll tell you honestly whether the audit is a fit, and how to secure a spot. No pressure either way.</p></div></div>
 <p style="margin-top:40px;color:var(--muted,#6b6560)">Can't find a time that works? Email <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> and I'll find one.</p>
@@ -53,7 +81,7 @@ omnisend.push(["track", "$pageViewed"]);
 <div class="three" style="margin-top:72px"><div><span class="k">01</span><h3>Within 2 business days</h3><p>I'll review your application and your funnel. If it's a fit, I'll send you a link to book a 15-minute call.</p></div><div><span class="k">02</span><h3>Your call (Tuesday or Thursday)</h3><p>We'll walk through your funnel together. You'll leave with two specific fixes, live on the call.</p></div><div><span class="k">03</span><h3>Audit and report in 7 days</h3><p>If we go ahead: a written report on every part of your funnel in 7 business days, plus a 90-minute walk-through.</p></div></div>
 </div></section>
 <section class="sec paper"><div class="wrap"><p class="cap cog">While you wait</p>
-<div class="topics" style="margin-top:28px;grid-template-columns:1fr 1fr"><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../leaks/"><span>Take the Leak Scorecard<small>About 5 minutes · see where your business is leaking</small></span></a></li></ul></div><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../audit/"><span>Website X-Ray<small>About 3 minutes · free</small></span></a></li></ul></div></div>
+<div class="topics" style="margin-top:28px;grid-template-columns:1fr 1fr"><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../leaks/"><span>Take the Leak Scorecard<small>About 6 minutes · see where your business is leaking</small></span></a></li></ul></div><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../audit/"><span>Website X-Ray<small>About 3 minutes · free</small></span></a></li></ul></div></div>
 </div></section></main><footer class="foot"><div class="wrap">
 <div class="foot-links cap"><a class="mono" href="../../" style="text-transform:none">Marisha <i>Lakhiani</i></a><ul><li><a href="../../apply/">The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Website X-Ray</a></li><li><a href="../../blog/">Guides</a></li><li><a href="/skill-stack/">My Brain</a></li><li><a href="https://www.linkedin.com/in/marishahl/" rel="me noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/marishalakhiani/" rel="me noopener">Instagram</a></li></ul></div>
 <div class="foot-base"><small>© 2026 Marisha Lakhiani · Revenue Recovery Audit™</small></div>
@@ -84,7 +112,19 @@ window.addEventListener('scroll',u,{passive:true});u();})();
   var w=document.getElementById('ty-widget'); w.className='calendly-inline-widget'; w.setAttribute('data-url',url);
   var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
   /* Arriving from the Leak Scorecard: show what we'll cover, from their saved answers (no personal data in the URL). */
+  var dl=document.getElementById('ty-direct'); if(dl){dl.innerHTML='Calendar not loading? <a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open my calendar in a new tab</a>.';dl.hidden=false;}
   if(fromLeaks){
+    document.body.classList.add('lk');
+    try{var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap';document.head.appendChild(fl);}catch(e){}
+    var mono=document.querySelector('header.top .mono'); if(mono){mono.innerHTML='M<i>L</i>';mono.setAttribute('aria-label','Marisha Lakhiani, home');}
+    var h1=book.querySelector('h1'); if(h1) h1.innerHTML='Your report is in. <em>Pick your time.</em>';
+    var ld=document.getElementById('ty-lead');
+    if(ld){
+      var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+      var parts='';
+      if(lb&&lb.weak) parts='Your weakest layer is <b>'+lb.weak.replace(/[<>&]/g,'')+'</b>'+(lb.est>0?', and closing it could be worth about <b>'+fmt(lb.est)+' a year</b>':'')+'. ';
+      ld.innerHTML=parts+'Pick a time below for a focused 15-minute call. I\'ll look at your report before we talk, and we\'ll start there.';
+    }
     var cap0=book.querySelector('.cap');if(cap0)cap0.textContent='Your leak report is in';
     try{document.title='Book your call | Marisha Lakhiani';}catch(e){}
     try{
