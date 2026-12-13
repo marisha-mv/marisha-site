@@ -128,9 +128,22 @@ footer a{color:var(--muted)}
       (items?'<ul>'+items+'</ul>':'<p class="clean">No open leaks here.</p>')+'</section>';
   }).join('');
 
-  var cta='<p class="tlabel">Founders who fixed their leaks</p><div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div><div class="close"><h2>Here\'s how to find and fix your biggest leak</h2><p class="sub">A 14-minute video where I walk you through the 5 layers, the math behind why small leaks add up, and how to fix '+(weakName?'your '+weakName+' leak':'what\'s left')+' first.</p>'+
-    '<a class="btn cta" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a></div>';
-  var topBtn='<a class="btn cta" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a>';
+  // Switch to true when /watch/ (the video page) is live.
+
+  var VIDEO_READY=false;
+
+  var fixWhat=(weakName?'your '+weakName+' leak':'what\'s left');
+
+  var CTA_HEAD=VIDEO_READY?'Here\'s how to find and fix your biggest leak':'Want me to find the rest?';
+
+  var CTA_SUB=VIDEO_READY?'A 14-minute video where I walk you through the 5 layers, the math behind why small leaks add up, and how to fix '+fixWhat+' first.':'This scorecard shows where to look. The Revenue Recovery Audit finds every leak in your business, puts a dollar figure on each one, and ranks what to fix first, starting with '+fixWhat+'. If I don\'t find at least $100,000 a year, you don\'t pay.';
+
+  var CTA_BTN=VIDEO_READY?'<a class="btn cta" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a>':'<a class="btn cta" href="/apply/">See if the audit is a fit for you</a>';
+
+
+  var cta='<p class="tlabel">Founders who fixed their leaks</p><div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div><div class="close"><h2>'+CTA_HEAD+'</h2><p class="sub">'+CTA_SUB+'</p>'+
+    CTA_BTN+'</div>';
+  var topBtn=CTA_BTN;
 
   app.innerHTML='<p class="kick">Your leak report</p>'+head+bars+money+topBtn+layers+cta;
   ev('report_view',{leaks:s.leaks,weakest:weakName||'none'});
