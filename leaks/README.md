@@ -1,17 +1,19 @@
-# Leak Scorecard (variant `leaks_v1`)
+# Leak Scorecard (variant `leaks_v2`)
 
 A new scorecard, tested against `/checklist/` (which stays live and untouched).
 
-- `/leaks/`: 15 questions, one per screen, across 5 layers. Quick fix shown on every answer that leaves a leak open. 5 proof screens between questions.
-- `/leaks/report/`: the full report, built from the URL (`?a=<15 option digits>&c=<customers a month>&v=<average order>`) plus the first name kept in sessionStorage. No personal data goes in the URL.
-- `leaks-data.js`: all questions, options, scoring, quick fixes and proof items. Edit copy here.
+- `/leaks/`: revenue-band cards on the landing page start the quiz. Then: proof matched to the band, "where do you think you're leaking?" (misdiagnosis question), 15 leak questions by layer (quick fix on every open leak, a mirror line on 5 key ones), a section screen after each of the first 4 layers (tracker + proof, authority screen after Conversion), 3 qualifiers, an optional note, then an analysis loader that asks one commitment question. Then the Leak Score teaser (score and payoff free, layer bars blurred) and a first name + email gate.
+- `/leaks/report/`: built from the URL (`?a=<15 option digits>&b=<band index>&k=<belief index>&f=<fix index>&u=<urgency index>`) plus first name and email kept in sessionStorage. No personal data goes in the URL. CTA by audience: qualified (band $1M+, wants guidance or done with me, this month or quarter) books a call at /apply/thank-you/?book=1 (name and email prefilled), other $1M+ goes to /apply/, under $1M gets the $19 Claude skills pack. `VIDEO_READY` adds the video button for everyone.
+- `leaks-data.js`: questions, options, mirrors, bands, beliefs, qualifiers, section proof, scoring. `leaks-app.js`: the quiz flow and the webhook. Edit copy in these two files.
+- Testimonials are always labelled as Marisha's: "My clients", "MY CLIENT · Name", and "MY RESULT" for her own Black Friday result.
 
 ## Scoring
 
 Each option is scored `fixed` (1 point), `partial` (0.5), `leak` (0) or `na` (not applicable, counts as 1).
 An open leak = any answer scored `partial` or `leak`. Total leaks = count of open leaks (0 to 15).
 Layer share = points / questions in that layer. Weakest layer = lowest share; ties go to the earlier layer in this order: Acquisition, Conversion, Order value, Lifetime value, Measurement. No open leaks = no weakest layer.
-The dollar figure = 10% of (customers a month × average order × 12), rounded to the nearest $100 under $10K, $1,000 under $1M, $10,000 above. Not shown when the weakest layer is Measurement.
+Leak Score = round(100 × points / 15). Bands: 0-39 Leaking heavily, 40-69 Strong foundations, real leaks, 70-89 Tight, a few leaks, 90-100 Very tight. Calibration: the middle option everywhere scores 40.
+The dollar figure = 10% of the midpoint of the chosen revenue band (Under $1M = $500K, $1M-3M = $2M, $3M-10M = $6.5M, $10M+ = $10M), rounded to $1,000. Not shown when the weakest layer is Measurement or there are no open leaks.
 
 ## Research webhook
 
@@ -58,31 +60,25 @@ Two events per person, sharing `session_id`:
   "weakest_layer": "order_value",
   "utm": { "utm_source": "instagram", "utm_campaign": "leak" },
 
+  "revenue_band": "under_1m | 1m_3m | 3m_10m | 10m_plus (both events)",
+  "belief_layer": "acquisition | conversion | order_value | lifetime_value | measurement | not_sure",
+  "goal_12m": "more_revenue_same_traffic | higher_margins | repeat_customers | less_dependence",
+  "preferred_fix": "diy_checklist | guided | done_with_me",
+  "urgency": "this_month | this_quarter | this_year | exploring",
+  "open_note": "free text, up to 500 characters, empty if skipped",
+  "commit_90d": "yes | maybe | no",
+  "score_100": 54,
+  "score_band": "Strong foundations, real leaks",
+  "qualified": true,
+
   "first_name": "only on email_submitted",
-  "email": "only on email_submitted",
-  "revenue_band": "under_1m | 1m_3m | 3m_10m | 10m_plus",
-  "customers_per_month": 120,
-  "aov": 497
+  "email": "only on email_submitted"
 }
 ```
 
-### Suggested Airtable table (one row per event)
+### Airtable (live)
 
-| Field | Type |
-|---|---|
-| event | Single select (completed, email_submitted) |
-| timestamp | Date and time |
-| session_id | Single line text |
-| variant | Single line text |
-| page | Single line text |
-| one field per question id (15, e.g. `acq_customer_cost`) | Single select (option ids listed in `leaks-data.js`) |
-| acquisition_share, conversion_share, order_value_share, lifetime_value_share, measurement_share | Number (decimal) |
-| total_leaks | Number |
-| weakest_layer | Single select |
-| utm_source, utm_medium, utm_campaign, utm_content | Single line text |
-| first_name, email | Text / Email |
-| revenue_band | Single select |
-| customers_per_month, aov | Number |
+Base `Leak Scorecard Research` (app9Ye9eBp6aTwg0r), table `Responses`. The automation `Leak Scorecard → Responses` (wfl72qiM8QoWMXJAU) receives the webhook and keeps one row per session: the `completed` event creates it, `email_submitted` updates the same row. Columns: every field above, one column per question id, Leak score, Score band, Qualified.
 
 Question and option ids are stable. If copy changes, keep the ids; if a question's meaning changes, give it a new id and bump the variant (e.g. `leaks_v2`).
 

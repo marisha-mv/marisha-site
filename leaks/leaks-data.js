@@ -1,15 +1,15 @@
-/* Leak Scorecard data (variant leaks_v1), shared by /leaks/ and /leaks/report/.
+/* Leak Scorecard data (variant leaks_v2), shared by /leaks/ and /leaks/report/.
    Every question and option has a stable id. Option score: "fixed" (1), "partial" (0.5), "leak" (0), "na" (not applicable, counts as fixed).
    An open leak = any answer scored "partial" or "leak". */
 (function () {
-  var VARIANT = 'leaks_v1';
+  var VARIANT = 'leaks_v2';
   var LAYERS = ['Acquisition', 'Conversion', 'Order value', 'Lifetime value', 'Measurement'];
   var LAYER_IDS = ['acquisition', 'conversion', 'order_value', 'lifetime_value', 'measurement'];
 
   function o(id, label, score) { return { id: id, label: label, score: score }; }
 
   var Q = [
-    { id: 'acq_customer_cost', layer: 0, title: "You don't know what one paying customer really costs you",
+    { id: 'acq_customer_cost', mirror: 'Good to know. This is one of the first numbers I look at in an audit, because every other decision depends on it.', layer: 0, title: "You don't know what one paying customer really costs you",
       ask: 'What did your last paying customer cost you to get?',
       help: 'Total marketing spend divided by new paying customers. Not cost per click, not cost per lead.',
       opts: [o('to_the_dollar', 'I know it to the dollar', 'fixed'), o('rough_idea', 'I have a rough idea', 'partial'), o('no_idea', 'No idea', 'leak')],
@@ -30,7 +30,7 @@
       opts: [o('30_plus', '30% or more', 'fixed'), o('under_30', 'Under 30%', 'leak'), o('dont_know', "I don't know the number", 'leak'), o('no_webinars', "I don't run webinars", 'na')],
       cost: 'Doubling your show-up rate doubles the revenue from the same ad spend.',
       fix: 'Put a short video on your confirmation page, and send reminders by text as well as email.' },
-    { id: 'conv_followup_emails', layer: 1, title: 'No follow-up after the webinar',
+    { id: 'conv_followup_emails', mirror: 'This is where a lot of launches quietly lose money. Many people decide after the offer, not during it.', layer: 1, title: 'No follow-up after the webinar',
       ask: "After your last webinar or offer, how many follow-up emails went to people who didn't buy?",
       opts: [o('zero', '0', 'leak'), o('one_two', '1 or 2', 'leak'), o('three_four', '3 or 4', 'partial'), o('five_plus', '5 or more', 'fixed')],
       cost: "$100K+ per webinar sitting in your “didn't buy yet” list.",
@@ -61,7 +61,7 @@
       opts: [o('fitting_addon', 'An add-on that fits what they are buying', 'fixed'), o('nothing', 'Nothing', 'leak'), o('not_sure', 'Not sure', 'leak')],
       cost: "You're leaving 60–70% of what each customer could be worth on the table.",
       fix: 'Add one small add-on at checkout that makes the main purchase work better or faster.' },
-    { id: 'ov_next_offer', layer: 2, title: 'No upsell or downsell after the first purchase',
+    { id: 'ov_next_offer', mirror: "The moment right after someone buys is when they're most ready to say yes again.", layer: 2, title: 'No upsell or downsell after the first purchase',
       ask: "After someone buys, what's the very next thing they're offered?",
       opts: [o('upsell_and_downsell', 'A higher offer, then a smaller one if they say no', 'fixed'), o('upsell_only', 'A higher offer only', 'partial'), o('nothing', 'Nothing', 'leak'), o('not_sure', 'Not sure', 'leak')],
       cost: 'The best moment to sell is right after someone says yes. Without a next offer, that moment passes.',
@@ -76,35 +76,68 @@
       opts: [o('zero', '0', 'leak'), o('one', '1', 'partial'), o('two_three', '2 or 3', 'fixed'), o('four_plus', '4 or more', 'fixed')],
       cost: 'A well-used email list adds 20–40% to total revenue.',
       fix: 'Email your list every week: mostly useful, sometimes an offer.' },
-    { id: 'ltv_repeat_buyers', layer: 3, title: 'Most customers never buy a second time',
+    { id: 'ltv_repeat_buyers', mirror: "You've already paid to win these customers. Selling to them again costs far less than finding new ones.", layer: 3, title: 'Most customers never buy a second time',
       ask: "Of last year's customers, how many have bought from you a second time?",
       opts: [o('most', 'Most of them', 'fixed'), o('some', 'Some', 'partial'), o('hardly_any', 'Hardly any', 'leak'), o('dont_know', "I don't know", 'leak')],
       cost: 'You paid to win every customer once. If they never buy again, you pay that cost on every sale.',
       fix: 'Decide what your customers should buy next, and offer it to them soon after their first purchase.' },
-    { id: 'meas_best_customers_source', layer: 4, title: "You can't see which campaign brings your best customers",
+    { id: 'meas_best_customers_source', mirror: "If you can't see where your best customers come from, every budget decision is a guess.", layer: 4, title: "You can't see which campaign brings your best customers",
       ask: 'Which campaign brought in your 5 best customers last month?',
       opts: [o('can_name_it', 'I can name it', 'fixed'), o('could_find_out', 'I could find out', 'partial'), o('no_way_to_tell', 'No way to tell', 'leak')],
       cost: 'Without it, you put more money behind what looks good instead of what actually pays.',
       fix: 'Tag every campaign link with UTM codes, then check where your last 20 customers came from.' }
   ];
 
-  /* Proof screens shown between questions. after = index of the question just answered (0-based).
-     Only real results already published on the site. */
-  var PROOF = [
-    { after: 1, layer: 0, items: [
-      { big: '60% lower', line: 'cost per customer', who: 'Max Gotzler, Founder, Flowgrade', img: '/img/clients/max_gotzler.jpg' } ] },
-    { after: 5, layer: 1, items: [
-      { big: '26% → 47%', line: 'webinar show-up, from one 90-second video on the confirmation page' },
-      { big: '$127K a month', line: 'recovered by a 48-hour replay sequence' } ] },
-    { after: 8, layer: 1, items: [
-      { big: '1.7% → 12.5%', line: 'my own Black Friday Lifetime page, after a real 1,500-spot cap and a live claim tracker', who: 'Marisha Lakhiani', img: '/img/close-480.jpg' },
-      { big: '1.2% → 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com', img: '/img/clients/alex_pascal.jpg' } ] },
+  /* Section screens shown after each layer is finished. after = index of the last question in that layer (0-based).
+     Only real results already published on the site. Each proof item is used once per run (see bandProof). */
+  var SECTIONS = [
+    { after: 1, layer: 0, proof: 'other_band_proof' },
+    { after: 8, layer: 1, authority: true, items: [
+      { big: '1.7% \u2192 12.5%', line: 'my own Black Friday Lifetime page, after a real 1,500-spot cap and a live claim tracker', who: 'Marisha Lakhiani', img: '/img/close-480.jpg' },
+      { big: '1.2% \u2192 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com', img: '/img/clients/alex_pascal.jpg' } ] },
     { after: 11, layer: 2, items: [
-      { big: '+$2.4M in 90 days', line: '“Found 3 leaks we didn’t know existed.”', who: 'Ben Croft, Founder, WBECS Group', img: '/img/clients/ben_croft.jpg' } ] },
+      { big: '26% \u2192 47%', line: 'webinar show-up, from one 90-second video on the confirmation page' },
+      { big: '$127K a month', line: 'recovered by a 48-hour replay sequence' } ] },
     { after: 13, layer: 3, items: [
       { big: '$147K, 31 sales', line: 'from one breakup email to 40,000 cold sign-ups' },
       { big: '+$1.8M in year one', line: '', who: 'Rajiv Talreja, Founder, Quantum Leap', img: '/img/clients/rajiv_talreja.jpg' } ] }
   ];
+  var CROFT = { big: '+$2.4M in 90 days', line: '\u201cFound 3 leaks we didn\u2019t know existed.\u201d', who: 'Ben Croft, Founder, WBECS Group', img: '/img/clients/ben_croft.jpg' };
+  var GOTZLER = { big: '60% lower', line: 'cost per customer', who: 'Max Gotzler, Founder, Flowgrade', img: '/img/clients/max_gotzler.jpg' };
+  /* Proof matched to the revenue band picked on the landing page; the other one is shown after Acquisition. */
+  function bandProof(band) { return band === 'under_1m' ? { first: GOTZLER, second: CROFT } : { first: CROFT, second: GOTZLER }; }
+
+  var BANDS = [
+    { id: 'under_1m', label: 'Under $1M', mid: 500000 },
+    { id: '1m_3m', label: '$1M to $3M', mid: 2000000 },
+    { id: '3m_10m', label: '$3M to $10M', mid: 6500000 },
+    { id: '10m_plus', label: '$10M+', mid: 10000000 }
+  ];
+  var BELIEFS = [
+    { id: 'acquisition', label: 'Getting customers', layer: 0 },
+    { id: 'conversion', label: 'Turning visitors into buyers', layer: 1 },
+    { id: 'order_value', label: 'What each customer spends', layer: 2 },
+    { id: 'lifetime_value', label: 'Getting them to buy again', layer: 3 },
+    { id: 'measurement', label: 'Knowing my numbers', layer: 4 },
+    { id: 'not_sure', label: 'Not sure', layer: -1 }
+  ];
+  var QUALS = [
+    { id: 'goal_12m', ask: 'What do you want most in the next 12 months?', opts: [
+      { id: 'more_revenue_same_traffic', label: 'More revenue from the same traffic' },
+      { id: 'higher_margins', label: 'Higher profit margins' },
+      { id: 'repeat_customers', label: 'Customers who buy again' },
+      { id: 'less_dependence', label: 'Less dependence on me' } ] },
+    { id: 'preferred_fix', ask: 'How would you want to fix your leaks?', opts: [
+      { id: 'diy_checklist', label: 'On my own with a checklist' },
+      { id: 'guided', label: 'With guidance while my team does it' },
+      { id: 'done_with_me', label: 'Done with me by an expert' } ] },
+    { id: 'urgency', ask: 'How soon do you want this fixed?', opts: [
+      { id: 'this_month', label: 'This month' },
+      { id: 'this_quarter', label: 'This quarter' },
+      { id: 'this_year', label: 'This year' },
+      { id: 'exploring', label: 'Just exploring' } ] }
+  ];
+  var COMMIT = [ { id: 'yes', label: 'Yes' }, { id: 'maybe', label: 'Maybe' }, { id: 'no', label: 'No' } ];
 
   var POINTS = { fixed: 1, partial: 0.5, leak: 0, na: 1 };
   function isLeakScore(sc) { return sc === 'partial' || sc === 'leak'; }
@@ -147,8 +180,41 @@
     return { annual: annual, value: Math.round(x / step) * step };
   }
 
+  /* Leak Score out of 100: fixed 1, partial 0.5, leak 0, not applicable 1. */
+  function score100(s) {
+    var p = 0, t = 0;
+    s.per.forEach(function (x) { p += x.points; t += x.total; });
+    return Math.round(100 * p / t);
+  }
+  function scoreBand(n) {
+    if (n >= 90) return 'Very tight';
+    if (n >= 70) return 'Tight, a few leaks';
+    if (n >= 40) return 'Strong foundations, real leaks';
+    return 'Leaking heavily';
+  }
+  function band(id) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i].id === id) return BANDS[i]; return null; }
+  /* 10% of the midpoint of the revenue band they picked, rounded. */
+  function bandTen(id) { var b = band(id); if (!b) return null; return { mid: b.mid, value: Math.round(b.mid * 0.1 / 1000) * 1000 }; }
+  function qualified(bandId, fix, urgency) {
+    return bandId !== 'under_1m' && !!band(bandId) && (fix === 'guided' || fix === 'done_with_me') && (urgency === 'this_month' || urgency === 'this_quarter');
+  }
+  /* Open leaks ordered for the report: weakest layer first (then the next weakest), full leaks before partial ones, then question order. */
+  function rankedLeaks(answers, s) {
+    var order = s.per.map(function (p, k) { return k; }).sort(function (a, b) { return (s.per[a].share - s.per[b].share) || (a - b); });
+    var out = [];
+    order.forEach(function (k) {
+      var ls = s.per[k].leaks.slice().sort(function (a, b) {
+        var sa = option(a, answers).score === 'leak' ? 0 : 1, sb = option(b, answers).score === 'leak' ? 0 : 1;
+        return (sa - sb) || (a - b);
+      });
+      out = out.concat(ls);
+    });
+    return out;
+  }
+
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
-  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, PROOF: PROOF, isLeakScore: isLeakScore,
-    valid: valid, option: option, score: score, tenPercent: tenPercent, money: money };
+  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, SECTIONS: SECTIONS, bandProof: bandProof, BANDS: BANDS, BELIEFS: BELIEFS, QUALS: QUALS, COMMIT: COMMIT,
+    isLeakScore: isLeakScore, valid: valid, option: option, score: score, score100: score100, scoreBand: scoreBand, band: band, bandTen: bandTen,
+    qualified: qualified, rankedLeaks: rankedLeaks, tenPercent: tenPercent, money: money };
 })();
