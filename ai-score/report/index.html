@@ -196,7 +196,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     '<p class="kick2">Your AI Profit Score report</p>' +
     '<h1 style="font-size:clamp(32px,7.4vw,46px)">' + name + 'ou\'re in the <mark>' + esc(s.band.name) + '</mark> band.</h1>' +
     '<p class="payoff">' + esc(A.headline(d, s)) + '</p>' +
-    (d.note ? '<p class="sub" style="font-size:16px">You said the one thing you\'d hand to AI tomorrow is: "' + esc(d.note) + '"</p>' : '') +
+    ((d.note || who.note) ? '<p class="sub" style="font-size:16px">You said the one thing you\'d hand to AI tomorrow is: "' + esc(d.note || who.note) + '"</p>' : '') +
     '<div class="dial">' + dial(s.total) + '<div class="dtxt"><b>' + s.total + ' / 100 · ' + esc(s.band.name) + '</b><span>' + esc(s.band.line) + '</span></div></div>' + ladder(s.band.name) +
     '<div class="subs">' + s.parts.map(function (p) { return '<div class="sub4"><b>' + p.name + '</b><div class="m"><i style="width:' + Math.max(p.v / 25 * 100, 3) + '%"></i></div><span>' + p.v + '/25</span></div>'; }).join('') + '</div>' +
     '<p class="payoff">Your lowest score is <b>' + s.lowest.name + '</b>. That\'s your biggest lever.</p>' +

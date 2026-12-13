@@ -370,12 +370,14 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) bad.push(f.email);
     if (bad.length) { bad.forEach(function (i) { i.classList.add('bad'); }); err.textContent = 'Please fill in the highlighted fields.'; bad[0].focus(); return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Building your report…';
-    try { sessionStorage.setItem('ai_report', JSON.stringify({ first_name: fn, email: em, session_id: sessionId, utm: utm })); } catch (e) {}
+    try { sessionStorage.setItem('ai_report', JSON.stringify({ first_name: fn, email: em, session_id: sessionId, utm: utm, note: (x.a && x.a.note) || '' })); } catch (e) {}
     finished = true;
     research('email_submitted', x, { first_name: fn, email: em });
     var payload = { email: em, first_name: fn, magnet: 'newsletter', utm_source: 'ai_score', utm_medium: 'report', utm_campaign: 'band-' + x.bandName.toLowerCase(),
       utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
-    var qs = 'd=' + A.encode(x.a);
+    /* The typed note stays out of the link (privacy); the report reads it from this session only. */
+    var linkA = {}; for (var lk in x.a) { if (lk !== 'note') linkA[lk] = x.a[lk]; }
+    var qs = 'd=' + A.encode(linkA);
     /* Report email (marisha-email-api): the report URL rebuilds the report from ?d= alone (no personal data). */
     var isCall = x.seg === 'priority' || x.seg === 'call';
     payload.report_kind = 'ai';
