@@ -57,7 +57,7 @@
 .tried-cards li{position:relative;background:var(--paper);border:1px solid var(--line);padding:28px 24px 26px;display:flex;flex-direction:column;gap:14px;min-height:240px}
 .tried-cards li::after{content:"";position:absolute;top:22px;right:22px;width:30px;height:30px;border:1px solid var(--cognac);border-radius:50%;background:linear-gradient(45deg,transparent 47%,var(--cognac) 47%,var(--cognac) 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,var(--cognac) 47%,var(--cognac) 53%,transparent 53%);background-size:14px 14px;background-position:center;background-repeat:no-repeat}
 .tried-cards .cap{color:var(--muted);font-size:11px}
-.tried-cards b{font:400 clamp(26px,2.2vw,32px)/1.12 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:line-through;text-decoration-color:rgba(156,91,51,.75);text-decoration-thickness:1.5px;padding-right:28px}
+.tried-cards b{font:400 clamp(26px,2.2vw,32px)/1.12 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:line-through;text-decoration-color:rgba(156,91,51,.45);text-decoration-thickness:1px;color:var(--muted);padding-right:28px}
 .tried-cards .tc-res{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink-2)}
 @media (max-width:1100px){.tried-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tried-cards{grid-template-columns:1fr}.tried-cards li{min-height:0}}
