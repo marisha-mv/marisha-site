@@ -5,10 +5,20 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
   var L = window.LEAKS, app = document.getElementById('app');
   var reduced = false; try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var st = { band: '', target: '', belief: '', answers: new Array(L.Q.length), quals: {}, note: '', commit: '' };
-  var gateShownAt = 0, reported = false;
+  var gateShownAt = 0, reported = false, started = false, exitSent = false, pendingFix = null;
   var utm = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) utm[k] = v.slice(0, 200); }); } catch (e) {}
   var sessionId = (function () { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); })();
   function ev(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
+  /* GA4: one event per answer, so drop-off is visible question by question. */
+  function answered(id, n, sc) { ev('leaks_answer', { q_id: id, q_index: n, step: pos + 1, steps: STEPS.length, score: sc || '' }); }
+  /* GA4: where people leave (sent once, when the tab is hidden or closed before the result). */
+  function exitBeacon() {
+    if (!started || reported || exitSent) return; exitSent = true;
+    var s = STEPS[pos] || {}, qid = s.t === 'q' ? L.Q[s.i].id : (s.t === 'qual' ? L.QUALS[s.k].id : s.t || '');
+    ev('leaks_exit', { step: pos + 1, steps: STEPS.length, step_type: s.t || '', q_id: qid, transport_type: 'beacon' });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') exitBeacon(); });
+  window.addEventListener('pagehide', exitBeacon);
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function show(html) { app.innerHTML = '<section class="screen">' + html + '</section>'; window.scrollTo(0, 0); }
   function code() { return st.answers.map(function (d) { return String(d); }).join(''); }
@@ -24,7 +34,12 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
   STEPS.push({ t: 'loader' });
   var pos = 0;
   function pct() { return Math.round(pos / STEPS.length * 100); }
-  function progress() { return '<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct() + '"><i style="width:' + pct() + '%"></i></div>'; }
+  function progress() {
+    var bar = '<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct() + '"><i style="width:' + pct() + '%"></i></div>';
+    if (!pendingFix) return bar;
+    var f = pendingFix; pendingFix = null;
+    return bar + '<div class="fixbox fixprev" role="note"><small>Quick fix for your last answer</small>' + (f.mirror ? '<p class="mir">' + esc(f.mirror) + '</p>' : '') + '<p><b>' + esc(f.title) + '.</b> ' + esc(f.fix) + '</p></div>';
+  }
   function go(n) { pos = n; render(); }
   function next() { go(pos + 1); }
   function prevQuestion() {
@@ -82,7 +97,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
       '<h2 class="qtext" id="qh">What are you aiming for this year?</h2>' +
       '<p class="help">In yearly revenue.</p>' +
       '<div class="opts" role="group" aria-labelledby="qh">' + optionsHtml(list, st.target) + '</div>');
-    wireOpts(function (j) { st.target = list[j].id; setTimeout(next, reduced ? 0 : 140); });
+    wireOpts(function (j) { st.target = list[j].id; answered('target', 0); setTimeout(next, reduced ? 0 : 140); });
   }
   function belief() {
     var chosen = st.belief;
@@ -91,7 +106,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
       '<p class="help">No wrong answer. I\'ll compare it with what your answers actually show.</p>' +
       '<div class="opts" role="group" aria-labelledby="qh">' + optionsHtml(L.BELIEFS, chosen) + '</div>');
     wireBack();
-    wireOpts(function (j) { st.belief = L.BELIEFS[j].id; setTimeout(next, reduced ? 0 : 140); });
+    wireOpts(function (j) { st.belief = L.BELIEFS[j].id; answered('belief', 0); setTimeout(next, reduced ? 0 : 140); });
   }
   function question(i) {
     var q = L.Q[i], layerNo = q.layer + 1;
@@ -102,16 +117,9 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     wireBack();
     wireOpts(function (j) {
       st.answers[i] = j;
-      var old = app.querySelector('.fixbox'); if (old) old.remove();
-      if (L.isLeakScore(q.opts[j].score)) {
-        var box = document.createElement('div'); box.className = 'fixbox';
-        box.innerHTML = q.mirror
-          ? '<small>Noted</small><p class="mir">' + esc(q.mirror) + '</p><p><strong>Quick fix:</strong> ' + esc(q.fix) + '</p><p class="tgt">Your report will target this.</p><button type="button" class="btn" id="nx">Next question</button>'
-          : '<small>Quick fix</small><p>' + esc(q.fix) + '</p><button type="button" class="btn" id="nx">Next question</button>';
-        app.querySelector('.opts').insertAdjacentElement('afterend', box);
-        var nx = document.getElementById('nx'); nx.addEventListener('click', next); nx.focus({ preventScroll: true });
-        try { box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
-      } else { setTimeout(next, reduced ? 0 : 140); }
+      answered(q.id, i + 1, q.opts[j].score);
+      pendingFix = L.isLeakScore(q.opts[j].score) ? { title: q.title, fix: q.fix, mirror: q.mirror || '' } : null;
+      setTimeout(next, reduced ? 0 : 160);
     });
   }
   function tracker(doneCount) {
@@ -134,7 +142,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     show(progress() + meta('Almost done · ' + (k + 1) + ' of 3 about your goals', true) +
       '<h2 class="qtext" id="qh">' + esc(q.ask) + '</h2><div class="opts" role="group" aria-labelledby="qh">' + optionsHtml(q.opts, st.quals[q.id]) + '</div>');
     wireBack();
-    wireOpts(function (j) { st.quals[q.id] = q.opts[j].id; setTimeout(next, reduced ? 0 : 140); });
+    wireOpts(function (j) { st.quals[q.id] = q.opts[j].id; answered(q.id, k + 1); setTimeout(next, reduced ? 0 : 140); });
   }
   function note() {
     show(progress() + meta('Last one, and it\'s optional', true) +
@@ -176,7 +184,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
 
   function snapshot() {
     var a = code(), s = L.score(a), n = L.score100(s);
-    return { a: a, s: s, n: n, band: L.scoreBand(n), weak: s.weakest, q: L.qualified(st.band, st.quals.preferred_fix, st.quals.urgency) };
+    return { a: a, s: s, n: n, band: L.scoreBand(n), weak: s.weakest, q: L.qualified(st.band, st.quals.preferred_fix, st.quals.urgency, st.commit) };
   }
   function research(eventName, x, contact) {
     if (!LEAKS_WEBHOOK_URL) return;
@@ -211,13 +219,14 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     var x = snapshot();
     ev('leaks_complete', { leaks: x.s.leaks, score: x.n, weakest: x.weak >= 0 ? L.LAYERS[x.weak] : 'none', band: st.band, qualified: x.q });
     if (!reported) { reported = true; research('completed', x, null); }
-    var ten = L.bandTen(st.band), b = L.band(st.band);
-    var gateLine = (x.weak >= 0 && x.weak !== 4 && ten)
-      ? 'Enter your email to see what fixing your weakest layer could be worth (about <b>' + L.money(ten.value) + ' a year</b>, based on the revenue band you chose) and exactly what to fix first.'
+    var est = L.estimate(st.band, x.s);
+    var gateLine = (x.weak >= 0 && x.weak !== 4 && est)
+      ? 'Enter your email to see what fixing your weakest layer could be worth (an estimate of about <b>' + L.money(est.value) + ' a year</b>, from your answers and revenue band) and exactly what to fix first.'
       : 'Enter your email to see your full report: every open leak, what each one costs you, and exactly what to fix first.';
     gateShownAt = Date.now();
-    show('<p class="qmeta" style="margin-top:0"><span>Your Leak Score</span><button type="button" class="back" id="back">← Change my answers</button></p>' +
-      '<div class="big100"><b>' + x.n + '</b><span>/ 100</span></div><span class="sband">' + esc(x.band) + '</span>' +
+    show('<p class="qmeta" style="margin-top:0"><span>Your results</span><button type="button" class="back" id="back">← Change my answers</button></p>' +
+      '<div class="big100"><b>' + x.s.leaks + '</b><span>' + (x.s.leaks === 1 ? 'leak' : 'leaks') + ' found</span></div>' +
+      '<p class="scoreline">Leak Score ' + x.n + ' / 100 · <span class="sband">' + esc(x.band) + '</span></p>' +
       payoffHtml(x.weak) +
       '<div class="locked" aria-label="Your layer scores, unlocked with your email">' + barsHtml(x.s) + '<div class="lock"><span><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="1" y="6" width="10" height="8" rx="2" fill="#fff"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Unlock your 5 layer scores</span></div></div>' +
       '<div class="gate"><h2>Get your full leak report</h2><p class="sub">' + gateLine + '</p>' +
@@ -248,7 +257,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
       utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + (x.q ? '|qualified' : ''), company_url: f.company_url.value, form_ts: gateShownAt };
     var idx = function (list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return 9; };
     var qs = 'a=' + x.a + '&b=' + idx(L.BANDS, st.band) + '&k=' + idx(L.BELIEFS, st.belief) + '&t=' + idx(L.targetsFor(st.band), st.target) +
-      '&f=' + idx(L.QUALS[1].opts, st.quals.preferred_fix) + '&u=' + idx(L.QUALS[2].opts, st.quals.urgency);
+      '&f=' + idx(L.QUALS[1].opts, st.quals.preferred_fix) + '&u=' + idx(L.QUALS[2].opts, st.quals.urgency) + '&c=' + idx(L.COMMIT, st.commit);
     var done = false;
     function nav() { if (done) return; done = true; location.href = '/leaks/report/?' + qs; }
     ev('leaks_email', { score: x.n, weakest: weak, band: st.band, qualified: x.q });
@@ -258,6 +267,6 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
 
   var ac = document.getElementById('audits'); if (ac) ac.innerHTML = L.auditCardsHtml();
   app.querySelectorAll('.band').forEach(function (b) {
-    b.addEventListener('click', function () { st.band = b.getAttribute('data-band'); ev('leaks_start', { band: st.band }); go(0); });
+    b.addEventListener('click', function () { st.band = b.getAttribute('data-band'); started = true; ev('leaks_start', { band: st.band }); go(0); });
   });
 })();

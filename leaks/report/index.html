@@ -85,6 +85,8 @@ footer a{color:var(--muted)}
 .score100{display:flex;align-items:baseline;gap:8px;margin-top:14px}
 .score100 b{font-family:var(--head);font-weight:900;font-size:clamp(64px,16vw,88px);line-height:1}
 .score100 span{font-size:19px;color:var(--soft);font-weight:700}
+.scoreline{margin-top:6px;font-size:16px;font-weight:600;color:var(--soft)}
+.scoreline .sband{margin-top:0;margin-left:4px}
 .sband{display:inline-block;margin-top:8px;background:var(--hl);font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px}
 .payoff{margin-top:18px;border-left:4px solid var(--wine);padding:6px 0 6px 14px;font-size:17px}
 .payoff b{font-weight:800}
@@ -97,7 +99,7 @@ details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:
 details summary{cursor:pointer;font-weight:700}
 details ul{margin-top:12px}
 .trap{margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.trap div{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.trap > div{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;font-size:14px}
 .trap .m{height:14px;background:var(--card);border-radius:9px;overflow:hidden}
 .trap .m i{display:block;height:100%;background:var(--wine);border-radius:9px}
 .trap span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -110,7 +112,7 @@ details ul{margin-top:12px}
 <main id="app"></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
 
-<script src="/leaks/leaks-data.js"></script>
+<script src="/leaks/leaks-data.js?v=cro1"></script>
 <script>
 (function(){
   var L=window.LEAKS, app=document.getElementById('app');
@@ -120,15 +122,15 @@ details ul{margin-top:12px}
   var a=q.a||'', saved={};
   try{saved=JSON.parse(sessionStorage.getItem('leak_report')||'{}')||{};}catch(e){saved={};}
   function pick(list,i){i=parseInt(i,10);return (i>=0&&i<list.length)?list[i]:null;}
-  var bandO=pick(L.BANDS,q.b), tgtO=bandO?pick(L.targetsFor(bandO.id),q.t):null, belO=pick(L.BELIEFS,q.k), fixO=pick(L.QUALS[1].opts,q.f), urgO=pick(L.QUALS[2].opts,q.u);
+  var bandO=pick(L.BANDS,q.b), tgtO=bandO?pick(L.targetsFor(bandO.id),q.t):null, belO=pick(L.BELIEFS,q.k), fixO=pick(L.QUALS[1].opts,q.f), urgO=pick(L.QUALS[2].opts,q.u), comO=pick(L.COMMIT,q.c);
 
   if(!L.valid(a)){
-    app.innerHTML='<div class="empty"><p class="kick">Your leak report</p><h1 style="margin-top:10px">We couldn\'t find your answers.</h1><p class="sub">Take the 3-minute scorecard and your report will appear here.</p><a class="btn" href="/leaks/">Take the scorecard</a></div>';
+    app.innerHTML='<div class="empty"><p class="kick">Your leak report</p><h1 style="margin-top:10px">We couldn\'t find your answers.</h1><p class="sub">Take the 5-minute scorecard and your report will appear here.</p><a class="btn" href="/leaks/">Take the scorecard</a></div>';
     return;
   }
   var s=L.score(a), n=L.score100(s), band=L.scoreBand(n), name=saved.first_name?esc(saved.first_name):'';
   var w=s.weakest, weakName=w>=0?L.LAYERS[w]:'';
-  var qualified=bandO&&L.qualified(bandO.id,fixO&&fixO.id,urgO&&urgO.id);
+  var qualified=!!(bandO&&L.qualified(bandO.id,fixO&&fixO.id,urgO&&urgO.id,comO&&comO.id));
 
   var payoff;
   if(w<0) payoff='<p class="payoff">No open leaks on these checks. Any money left on the table is in the details of your numbers, and that\'s what an audit finds.</p>';
@@ -139,8 +141,8 @@ details ul{margin-top:12px}
   var target=tline?'<p class="sub target">'+esc(tline)+'</p>':'';
 
   var head='<p class="kick">Your leak report</p><h1 style="margin-top:10px">'+(name?name+', here\'s':'Here\'s')+' what we found</h1>'+
-    '<div class="score100"><b>'+n+'</b><span>/ 100 Leak Score</span></div><span class="sband">'+esc(band)+'</span>'+payoff+target+
-    (w>=0?'<p class="sub">You have '+s.leaks+' open leak'+(s.leaks===1?'':'s')+' across the 5 layers. Your weakest layer is <b>'+weakName+'</b>.</p>':'');
+    '<div class="score100"><b>'+s.leaks+'</b><span>'+(s.leaks===1?'leak':'leaks')+' found</span></div><p class="scoreline">Leak Score '+n+' / 100 · <span class="sband">'+esc(band)+'</span></p>'+payoff+target+
+    (w>=0?(s.leaks===1?'<p class="sub">Your one open leak is in <b>'+weakName+'</b>, so that is your weakest layer.</p>':'<p class="sub">Your '+s.leaks+' open leaks are spread across the 5 layers. Your weakest layer is <b>'+weakName+'</b>.</p>'):'');
 
   var bars='<h2 class="sec">Your 5 layers</h2><div class="bars" aria-label="Share of each layer that is fixed">'+L.LAYERS.map(function(nm,k){
     var p=s.per[k], pct=Math.round(p.share*100);
@@ -151,10 +153,16 @@ details ul{margin-top:12px}
   if(w===4){
     money='<div class="money"><p class="kick">What it could be worth</p><p style="color:var(--ink);font-weight:600;font-size:19px">Your weakest layer is Measurement, so there\'s no honest dollar figure to show you yet.</p><p>You can\'t fix what you can\'t see. Until you know which campaigns bring your best customers, every other number is a guess.</p></div>';
   } else if(w>=0&&bandO){
-    var t=L.bandTen(bandO.id);
-    money='<div class="money"><p class="kick">What it could be worth</p><div class="big"><small>about</small>'+L.money(t.value)+'<small>a year</small></div>'+
-      '<p>If fixing your leaks, starting with '+weakName+', added just 10% to a business your size, that\'s about '+L.money(t.value)+' a year.</p>'+
-      '<p class="fine">Based on the revenue band you chose ('+esc(bandO.label)+'). We used about '+L.money(t.mid)+' a year for that band. 10% of that, rounded.</p></div>';
+    var t=L.estimate(bandO.id,s);
+    if(t){
+      var when='';
+      if(urgO&&urgO.id==='this_month') when='<p>You said you want this fixed this month. Every month it stays open is roughly '+L.money(t.monthly)+' you don\'t get back.</p>';
+      else if(urgO&&urgO.id==='this_quarter') when='<p>You said you want this fixed this quarter. Every month it stays open is roughly '+L.money(t.monthly)+' you don\'t get back.</p>';
+      else when='<p>That\'s roughly '+L.money(t.monthly)+' for every month it stays open.</p>';
+      money='<div class="money"><p class="kick">What it could be worth (estimate)</p><div class="big"><small>about</small>'+L.money(t.value)+'<small>a year</small></div>'+
+        '<p>An estimate of what closing the open gaps in your weakest layer, '+weakName+', could add to a business your size.</p>'+when+
+        '<p class="fine">The maths: about '+L.money(t.mid)+' a year for your revenue band ('+esc(bandO.label)+(t.floor?', the bottom of that band':'')+') × 10% × the '+t.openPct+'% of your '+weakName+' layer that is still open, rounded. A deliberately conservative estimate, not a promise.</p></div>';
+    }
   }
 
   var ranked=L.rankedLeaks(a,s), top=ranked.slice(0,3), rest=ranked.slice(3);
@@ -181,10 +189,15 @@ details ul{margin-top:12px}
   var VIDEO_READY=false;
   var watchBtn=VIDEO_READY?'<a class="btn alt cta" data-route="watch" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a>':'';
   var route, ctaHtml;
-  // $1M+ founders book straight away: we already know their size, leaks and contact details (Marisha, 13 Dec 2026).
+  // Qualified $1M+ founders book straight away (Marisha, 13 Dec 2026). Qualified = $1M+, wants help (guided / done with me), and ready (this month or quarter, or yes to the 90-day question).
+  // Other $1M+ founders (DIY, just exploring, or not ready) are invited to apply instead, so "You're a fit" stays true.
   var priority=!!(urgO&&(urgO.id==='this_month'||urgO.id==='this_quarter'));
   var bookHref='/apply/thank-you/?book=1&utm_source=leak_scorecard&utm_campaign=weak-'+(w>=0?L.LAYER_IDS[w]:'none');
-  if(bandO&&bandO.id!=='under_1m'){
+  if(bandO&&bandO.id!=='under_1m'&&!qualified){
+    route='apply_1m';
+    ctaHtml='<h2>See if the audit is a fit for you</h2><p class="sub">You\'re at the size where these leaks cost real money. When you\'re ready to fix them, tell me a little more about your business and I\'ll let you know if the Revenue Recovery Audit is the right next step. If I don\'t find at least $100,000 a year in the full audit, you don\'t pay.</p>'+
+      '<a class="btn cta" data-route="apply_1m" id="apply" href="/apply/?utm_source=leak_scorecard&utm_campaign=weak-'+(w>=0?L.LAYER_IDS[w]:'none')+'#apply">See if the audit is a fit for you</a>'+watchBtn;
+  } else if(bandO&&bandO.id!=='under_1m'){
     route=priority?'qualified_priority':'qualified';
     ctaHtml='<h2>You\'re a fit for the Revenue Recovery Audit</h2><p class="sub">'+
       (priority?'You\'re at the size where these leaks cost real money, and you want them fixed soon. ':'You\'re at the size where these leaks cost real money. ')+
@@ -200,7 +213,9 @@ details ul{margin-top:12px}
   app.innerHTML=head+money+bars+leaks+trap+under+cta;
   var bk=document.getElementById('book');
   if(bk) bk.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);
-    sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',top:top.map(function(i){return L.Q[i].title;})}));}catch(e){}});
+    sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',weak_id:w>=0?L.LAYER_IDS[w]:'none',score:n,leaks:s.leaks,top:top.map(function(i){return L.Q[i].title;})}));}catch(e){}});
+  var ap=document.getElementById('apply');
+  if(ap) ap.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);}catch(e){}});
   ev('report_view',{score:n,weakest:weakName||'none',route:route});
   app.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click',function(){ev('report_cta',{route:b.getAttribute('data-route'),weakest:weakName||'none'});});});
 })();
