@@ -47,7 +47,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
   }
   function wireBack() { var b = document.getElementById('back'); if (b) b.addEventListener('click', prevQuestion); }
   function proofItem(it) {
-    var tag = it.who === 'Marisha Lakhiani' ? '<span class="tagl">MY RESULT</span>' : (it.who ? '<span class="tagl">MY CLIENT</span> · ' + esc(it.who) : '');
+    var tag = it.audit ? '<span class="tagl">MY CLIENT</span> · ' + esc(it.company) + ' · found in my audit' : (it.who === 'Marisha Lakhiani' ? '<span class="tagl">MY RESULT</span>' : (it.who ? '<span class="tagl">MY CLIENT</span> · ' + esc(it.who) : ''));
     var body = '<b>' + esc(it.big) + '</b>' + (it.line ? '<span>' + esc(it.line) + '</span>' : '') + (tag ? '<em>' + tag + '</em>' : '');
     return it.img ? '<div class="pitem face"><img src="' + it.img + '" alt="' + esc(it.who || '') + '" width="64" height="64"><div>' + body + '</div></div>' : '<div class="pitem">' + body + '</div>';
   }
@@ -121,10 +121,11 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
   }
   function section(sec) {
     var done = sec.layer + 1;
-    var items = sec.proof === 'other_band_proof' ? [L.bandProof(st.band).second] : sec.items;
+    var items = (sec.proof === 'other_band_proof' ? [L.bandProof(st.band).second] : sec.items).slice();
+    if (sec.audit) { L.AUDITS.forEach(function (a) { if (a.id === sec.audit) items.push(L.auditProof(a)); }); }
     var auth = sec.authority ? '<div class="auth"><img src="/img/close-480.jpg" alt="Marisha Lakhiani" width="72" height="72"><p>I\'ve checked these same 5 layers in every Revenue Recovery Audit. Keep going: the most expensive leaks are usually in the next two layers.</p></div>' : '';
     show(progress() + '<div class="proofscr"><h2 style="margin-top:22px">' + L.LAYERS[sec.layer] + ' checked.</h2><p class="sub" style="margin-top:8px">' + done + ' of 5 layers done.</p>' + tracker(done) + auth +
-      '<p class="kick">What fixing these leaks looks like</p>' + items.map(proofItem).join('') +
+      '<p class="kick">What these leaks are worth</p>' + items.map(proofItem).join('') +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }
@@ -255,6 +256,7 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     setTimeout(nav, 2500);
   }
 
+  var ac = document.getElementById('audits'); if (ac) ac.innerHTML = L.auditCardsHtml();
   app.querySelectorAll('.band').forEach(function (b) {
     b.addEventListener('click', function () { st.band = b.getAttribute('data-band'); ev('leaks_start', { band: st.band }); go(0); });
   });

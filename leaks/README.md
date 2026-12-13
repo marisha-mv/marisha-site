@@ -89,3 +89,7 @@ The report form posts to the existing `marisha-email-api /api/subscribe` with `m
 
 ## Social proof count (checked 13 Dec 2026)
 No "X founders have taken this" number is shown. Omnisend tag `social_funnel_checklist` (the only scorecard-linked tag) holds only test contacts, and /checklist itself collects no email, so there is no verified count. Add the number once the Airtable research table has real responses.
+
+## Audit findings proof (v2.1, approved 13 Dec 2026)
+
+`AUDITS` in `leaks-data.js`: Augment Business School (Lifetime value), Prep Expert, Dr. Shaan Patel (Conversion), Well-Oiled Operations (Acquisition). These are results FOUND in her audits, not achieved results: always labelled "found in my audit". Shown as text cards under "What my audits found" on the landing page and the report, and as proof on the matching layer's section screen. Wording is exact and approved; do not edit without her OK.

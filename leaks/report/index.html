@@ -75,6 +75,12 @@ footer a{color:var(--muted)}
 .tcard .res{font-family:var(--head);font-weight:900;font-size:20px;line-height:1.1;letter-spacing:-.01em}
 .tlabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-top:34px}
 @media (max-width:420px){.tcards{grid-template-columns:1fr}}
+.acards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.acard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.acard b{font-size:15px}
+.acard p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.atag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--wine);background:#F6EEF1;border-radius:4px;padding:3px 7px}
+
 
 .score100{display:flex;align-items:baseline;gap:8px;margin-top:14px}
 .score100 b{font-family:var(--head);font-weight:900;font-size:clamp(64px,16vw,88px);line-height:1}
@@ -188,7 +194,7 @@ details ul{margin-top:12px}
     ctaHtml='<h2>At your stage, here\'s what will help most</h2><p class="sub">My Claude skills pack: 4 skills trained on 10 years of how I build funnels, for positioning, ads, your funnel and your copy. You tell Claude about your business and it walks you through fixing these leaks step by step. $19, one time.</p>'+
       '<a class="btn cta" data-route="under_1m" href="/skill-stack/">Get my Claude skills</a><p class="legend">You\'ll also get my weekly teardown by email, where I take a real business apart and show what I\'d fix.</p>'+watchBtn;
   }
-  var cta=tcards+'<div class="close">'+ctaHtml+'</div>';
+  var cta=tcards+L.auditCardsHtml()+'<div class="close">'+ctaHtml+'</div>';
 
   app.innerHTML=head+money+bars+leaks+trap+under+cta;
   var bk=document.getElementById('book');

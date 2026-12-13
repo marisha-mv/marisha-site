@@ -90,17 +90,32 @@
 
   /* Section screens shown after each layer is finished. after = index of the last question in that layer (0-based).
      Only real results already published on the site. Each proof item is used once per run (see bandProof). */
+  /* Results FOUND in Marisha's audits (not results achieved). Approved by Marisha to name publicly, 13 Dec 2026.
+     Always shown with "found in my audit". line = exact approved wording. */
+  var AUDITS = [
+    { id: 'augment', company: 'Augment Business School', layer: 3, big: '$1.1M to $2.2M', line: '10,000 buyers, one product. My audit found $1.1M to $2.2M in Year 1 revenue from a second purchase they weren\u2019t offering.' },
+    { id: 'prep_expert', company: 'Prep Expert, Dr. Shaan Patel', layer: 1, big: '$2.35M a year', line: 'Ad spend per webinar went up 4x, same-day ROAS fell from 4.49x to 1.36x. My audit found $2.35M a year in net revenue on the same ad spend.' },
+    { id: 'woo', company: 'Well-Oiled Operations', layer: 0, big: '$8.26M a year', line: 'Webinar show-up fell from 24.8% to 15.6%. My audit found an $8.26M annual opportunity in show-up and cost per lead.' }
+  ];
+  function auditFor(layer) { for (var i = 0; i < AUDITS.length; i++) if (AUDITS[i].layer === layer) return AUDITS[i]; return null; }
+  function auditProof(a) { return { big: a.big, line: a.line, audit: true, company: a.company }; }
+  /* Small text cards used on the landing page and the report. */
+  function auditCardsHtml() {
+    var e = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    return '<p class="tlabel">What my audits found</p><div class="acards">' + AUDITS.map(function (a) {
+      return '<div class="acard" data-audit="' + a.id + '"><b>' + e(a.company) + '</b><p>' + e(a.line) + '</p><span class="atag">Revenue Recovery Audit</span></div>';
+    }).join('') + '</div>';
+  }
   var SECTIONS = [
-    { after: 1, layer: 0, proof: 'other_band_proof' },
+    { after: 1, layer: 0, proof: 'other_band_proof', audit: 'woo' },
     { after: 8, layer: 1, authority: true, items: [
       { big: '1.7% \u2192 12.5%', line: 'my own Black Friday Lifetime page, after a real 1,500-spot cap and a live claim tracker', who: 'Marisha Lakhiani', img: '/img/close-480.jpg' },
-      { big: '1.2% \u2192 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com', img: '/img/clients/alex_pascal.jpg' } ] },
+      { big: '1.2% \u2192 2.8%', line: 'conversion', who: 'Alex Pascal, CEO, Coaching.com', img: '/img/clients/alex_pascal.jpg' } ], audit: 'prep_expert' },
     { after: 11, layer: 2, items: [
       { big: '26% \u2192 47%', line: 'webinar show-up, from one 90-second video on the confirmation page' },
       { big: '$127K a month', line: 'recovered by a 48-hour replay sequence' } ] },
     { after: 13, layer: 3, items: [
-      { big: '$147K, 31 sales', line: 'from one breakup email to 40,000 cold sign-ups' },
-      { big: '+$1.8M in year one', line: '', who: 'Rajiv Talreja, Founder, Quantum Leap', img: '/img/clients/rajiv_talreja.jpg' } ] }
+      { big: '+$1.8M in year one', line: '', who: 'Rajiv Talreja, Founder, Quantum Leap', img: '/img/clients/rajiv_talreja.jpg' } ], audit: 'augment' }
   ];
   var CROFT = { big: '+$2.4M in 90 days', line: '\u201cFound 3 leaks we didn\u2019t know existed.\u201d', who: 'Ben Croft, Founder, WBECS Group', img: '/img/clients/ben_croft.jpg' };
   var GOTZLER = { big: '60% lower', line: 'cost per customer', who: 'Max Gotzler, Founder, Flowgrade', img: '/img/clients/max_gotzler.jpg' };
@@ -230,7 +245,7 @@
 
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
-  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, SECTIONS: SECTIONS, bandProof: bandProof, BANDS: BANDS, BELIEFS: BELIEFS, TARGETS: TARGETS, targetsFor: targetsFor, targetLine: targetLine, QUALS: QUALS, COMMIT: COMMIT,
+  window.LEAKS = { VARIANT: VARIANT, LAYERS: LAYERS, LAYER_IDS: LAYER_IDS, Q: Q, SECTIONS: SECTIONS, bandProof: bandProof, BANDS: BANDS, BELIEFS: BELIEFS, TARGETS: TARGETS, AUDITS: AUDITS, auditFor: auditFor, auditProof: auditProof, auditCardsHtml: auditCardsHtml, targetsFor: targetsFor, targetLine: targetLine, QUALS: QUALS, COMMIT: COMMIT,
     isLeakScore: isLeakScore, valid: valid, option: option, score: score, score100: score100, scoreBand: scoreBand, band: band, bandTen: bandTen,
     qualified: qualified, rankedLeaks: rankedLeaks, tenPercent: tenPercent, money: money };
 })();
