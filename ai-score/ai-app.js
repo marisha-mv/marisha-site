@@ -22,10 +22,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     }
     A.Q.forEach(function (q, i) {
       STEPS.push({ t: 'q', q: q });
-      if (q.id === 'target') STEPS.push({ t: 'clients' });
       if (q.id === 'who') STEPS.push({ t: 'stat' });
-      if (q.id === 'founder') STEPS.push({ t: 'matrix' });
-      if (q.id === 'leaks') STEPS.push({ t: 'proof' });
+      if (q.id === 'founder') { STEPS.push({ t: 'sys', k: 'content' }); STEPS.push({ t: 'matrix' }); }
+      if (q.id === 'drivers') STEPS.push({ t: 'sys', k: 'crm' });
+      if (q.id === 'leaks') STEPS.push({ t: 'sys', k: 'aira' });
+      if (q.id === 'docs') STEPS.push({ t: 'sys', k: 'hq' });
       if (q.id === 'cost') STEPS.push({ t: 'auth' });
     });
     STEPS.push({ t: 'loader' });
@@ -39,10 +40,9 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     var s = STEPS[pos];
     if (!s) return result();
     if (s.t === 'q') return question(s.q);
-    if (s.t === 'clients') return clientsScreen();
+    if (s.t === 'sys') return sysScreen(s.k);
     if (s.t === 'stat') return statScreen();
     if (s.t === 'matrix') return matrixScreen();
-    if (s.t === 'proof') return proofScreen();
     if (s.t === 'auth') return authScreen();
     if (s.t === 'loader') return loader();
   }
@@ -159,20 +159,38 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   function cont(label) {
     var c = document.getElementById('cont'); c.focus({ preventScroll: true }); c.addEventListener('click', next);
   }
-  function clientItem(c) {
-    return '<div class="pitem face"><img src="' + c.img + '" alt="' + esc(c.name) + '" width="64" height="64"><div><b>' + esc(c.big) + '</b>' + (c.line ? '<span>' + esc(c.line) + '</span>' : '') + '<em><span class="tagl">MY CLIENT</span> \u00b7 ' + esc(c.name) + ', ' + esc(c.co) + '</em></div></div>';
-  }
-  var CLIENTS = {
-    croft: { img: '/img/clients/ben_croft.jpg', name: 'Ben Croft', co: 'WBECS Group', big: '+$2.4M in 90 days', line: '\u201cFound 3 leaks we didn\u2019t know existed.\u201d' },
-    pascal: { img: '/img/clients/alex_pascal.jpg', name: 'Alex Pascal', co: 'Coaching.com', big: '1.2% \u2192 2.8%', line: 'conversion' },
-    talreja: { img: '/img/clients/rajiv_talreja.jpg', name: 'Rajiv Talreja', co: 'Quantum Leap', big: '+$1.8M in year one', line: '' },
-    gotzler: { img: '/img/clients/max_gotzler.jpg', name: 'Max Gotzler', co: 'Flowgrade', big: '60% lower', line: 'cost per customer' }
+  /* Systems we built at Mindvalley, shown right after the section they match. Impact lines are qualitative, no invented numbers. */
+  var SYS = {
+    content: { name: 'Content Studio + Banner Factory', img: '/img/ai-proof/banner-factory.jpg', alt: 'Mindvalley Content Studio, Banner Factory screen, figures blurred', cap: 'Real screen. Figures blurred.',
+      h: 'You just told me where your hours go. Here is where ours went.',
+      does: 'Content Studio runs the whole content team in one place: intake, priorities, production, approval and performance. Its Banner Factory makes ads in batches and keeps only the ones that pass real click and sign-up tests.',
+      impact: 'More content out the door, and only proven ads go live.', next: 'Next: my framework for where AI belongs.' },
+    crm: { name: 'The Mindvalley CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'The Mindvalley CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',
+      h: 'Where your revenue comes from is where AI should work hardest.',
+      does: 'It manages the entire Mindvalley customer base. Every customer gets messages based on their behaviour, their interests and their goals, with segmented lists and offers made for them.',
+      impact: 'The emails convert better, because every one is personal.', next: 'Next: where revenue is leaking.' },
+    aira: { name: 'Aira and Analyst OS, the AI profit analyst', chat: true,
+      h: 'Leaks you can see get fixed. This is how we see ours.',
+      does: 'It looks at the whole funnel, finds the gaps and tells you exactly what to fix. Then it asks you:',
+      impact: 'You stop guessing. The data tells you the next move, and the system makes it.', next: 'Next: how ready you are to build.' },
+    hq: { name: 'Agent HQ', img: '/img/ai-proof/agent-hq-home.jpg', alt: 'Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
+      h: 'Written-down work is work an agent can take over.',
+      does: 'One AI agent for every project I run. I give direction, each agent recommends the next move and builds it after I approve.',
+      impact: 'When I give feedback once, every agent learns it, across every project.', next: 'Next: one last question about your team.' }
   };
-  function clientsScreen() {
-    var big = st.band === 'r4' || st.band === 'r5';
-    show(progress() + '<div class="proofscr"><p class="kick">My clients</p><h2 style="margin-top:10px">' + (big ? 'Founders at your stage who stopped guessing.' : 'Founders who pointed their time at what makes money.') + '</h2>' +
-      clientItem(big ? CLIENTS.croft : CLIENTS.gotzler) + clientItem(CLIENTS.pascal) +
-      '<p class="sub">Same idea as this score: find where the money is, then put the effort there. Next: how you use AI today.</p>' +
+  function sysScreen(k) {
+    var x = SYS[k];
+    var visual = x.chat
+      ? '<div class="chatdemo" aria-label="How it works: an example conversation"><p class="chat-l">How it works</p>' +
+        '<div class="bub ai">You need a creative refresh. Should I publish the new ads?</div>' +
+        '<div class="bub ai">We should test a new price. Should I run the test?</div>' +
+        '<div class="bub me">Yes.</div>' +
+        '<p class="chat-after">It runs the test and tells you when the result is in.</p></div>'
+      : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
+    show(progress() + '<div class="proofscr sys"><p class="kick">Built at Mindvalley</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
+      '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
+      '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
+      '<p class="sub">' + esc(x.next) + '</p>' +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }
@@ -195,13 +213,6 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     show(progress() + '<div class="proofscr"><p class="kick">My framework</p><h2 style="margin-top:10px">The AI Leverage Matrix</h2>' +
       '<p class="sub">I only point AI at two things: what your team spends the most time on, and what drives the most money. Every area of your business lands in one of four boxes.</p>' +
       '<div class="mx">' + mini + '</div><p class="sub">Next: where your money comes from, so I can place your areas on it.</p>' +
-      '<button type="button" class="btn" id="cont">Keep going</button></div>');
-    cont();
-  }
-  function proofScreen() {
-    show(progress() + '<div class="proofscr"><p class="kick">Systems we built at Mindvalley</p><h2 style="margin-top:10px">This is what AI pointed at the money looks like.</h2>' +
-      '<figure class="sysimg"><img src="/img/ai-proof/social-intel-local.jpg" alt="Mindvalley Social Intelligence dashboard" width="960" height="600"><figcaption>Social Intelligence reads Mindvalley\'s Instagram performance and inboxes, and turns them into a weekly "what to produce next" brief for the content team. Figures blurred.</figcaption></figure>' +
-      clientItem(CLIENTS.talreja) +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }

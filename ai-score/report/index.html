@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ai-score/ai.css?v=5">
+<link rel="stylesheet" href="/ai-score/ai.css?v=6">
 <style>
 .sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,5.6vw,32px)}
@@ -57,13 +57,15 @@ details ul{padding-left:18px;margin:6px 0 0}
 .tcard .res{font-family:var(--head);font-weight:900;font-size:20px;line-height:1.1;letter-spacing:-.01em}
 .tlabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-top:34px}
 @media (max-width:420px){.tcards{grid-template-columns:1fr}}
+.recap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.recap div{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}.recap b{font-family:var(--head);font-weight:900;font-size:17px;line-height:1.2}.recap span{font-size:14.5px;line-height:1.45;color:var(--soft)}@media (max-width:420px){.recap{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
-<script src="/ai-score/ai-data.js?v=5"></script>
+<script src="/ai-score/ai-data.js?v=6"></script>
 <script>
 /* Switch to true and set VIDEO_SRC when the AI education video is ready. */
 var VIDEO_READY = false, VIDEO_SRC = "";
@@ -203,7 +205,12 @@ var VIDEO_READY = false, VIDEO_SRC = "";
 
     '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' +
 
-    '<section class="sec clients"><p class="tlabel">My clients</p><div class="tcards"><div class="tcard"><div class="who"><img src="/img/clients/ben_croft.jpg" alt="Ben Croft" width="48" height="48" loading="lazy"><span><b>Ben Croft</b><small>Founder, WBECS Group</small></span></div><p class="res">+$2.4M in 90 days</p></div><div class="tcard"><div class="who"><img src="/img/clients/alex_pascal.jpg" alt="Alex Pascal" width="48" height="48" loading="lazy"><span><b>Alex Pascal</b><small>CEO, Coaching.com</small></span></div><p class="res">1.2% → 2.8% conversion</p></div><div class="tcard"><div class="who"><img src="/img/clients/rajiv_talreja.jpg" alt="Rajiv Talreja" width="48" height="48" loading="lazy"><span><b>Rajiv Talreja</b><small>Founder, Quantum Leap</small></span></div><p class="res">+$1.8M in year one</p></div><div class="tcard"><div class="who"><img src="/img/clients/max_gotzler.jpg" alt="Max Gotzler" width="48" height="48" loading="lazy"><span><b>Max Gotzler</b><small>Founder, Flowgrade</small></span></div><p class="res">-60% cost per customer</p></div></div></section>' +
+    '<section class="sec sysrecap"><p class="kick2">Built at Mindvalley</p><h2>The systems you just saw</h2><div class="recap">' +
+      '<div><b>Content Studio + Banner Factory</b><span>Runs the content team in one place. Only proven ads go live.</span></div>' +
+      '<div><b>The Mindvalley CRM</b><span>Every customer gets messages based on their behaviour, interests and goals. The emails convert better.</span></div>' +
+      '<div><b>Aira and Analyst OS</b><span>Finds the gaps in the funnel, says what to fix, and runs the test when you say yes.</span></div>' +
+      '<div><b>Agent HQ</b><span>One agent per project. Feedback given once, learned everywhere.</span></div>' +
+      '</div><p class="sub">I can build systems like these around how your business works.</p></section>' +
     '<section class="sec">' + ctaHtml() + '</section>' +
 
     '<section class="sec"><p class="kick2">Questions</p><h2>FAQ</h2>' +

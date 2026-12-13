@@ -214,3 +214,17 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .gets-ex{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
 .gets-ex span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-right:6px}
 .gets-ex em{font-style:normal;color:var(--muted);font-size:13.5px;white-space:nowrap}
+
+/* Mindvalley system screens inside the flow (v6) */
+.sysline{margin:14px 0 0;font-size:15px;color:var(--soft);border-left:4px solid var(--hl);padding:2px 0 2px 12px}
+.proofscr.sys .sysname{margin:16px 0 0;font-family:var(--head);font-weight:900;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.proofscr.sys .sysdoes{margin:8px 0 0;font-size:17px;line-height:1.55;color:var(--ink)}
+.impact{margin-top:16px;background:#FFF6C2;border-radius:12px;padding:14px 16px}
+.impact span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.impact p{margin:4px 0 0;font-family:var(--head);font-weight:800;font-size:19px;line-height:1.3}
+.chatdemo{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FAFAFB}
+.chatdemo .chat-l{margin:0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.4}
+.bub.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:#111014;color:#fff;border-bottom-right-radius:4px;font-weight:700}
+.chatdemo .chat-after{margin:2px 0 0;font-size:14px;color:var(--soft)}
