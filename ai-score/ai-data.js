@@ -1,8 +1,8 @@
-/* The AI Profit Score: questions, scoring and the AI Leverage Matrix (variant ai_v1).
+/* The AI Profit Score: questions, scoring and the AI Leverage Matrix (variant ai_v3).
    Pure data + functions so the quiz page, the report page and the QA harness share one source of truth.
    Method notes (what each number means) are shown on the report under "How we worked this out". */
 window.AIS = (function () {
-  var VARIANT = 'ai_v2';
+  var VARIANT = 'ai_v3';
 
   /* Revenue bands. mid = conservative midpoint used only for the illustrative revenue-upside figure. */
   var BANDS = [
@@ -36,6 +36,12 @@ window.AIS = (function () {
     { id: 'rp1', label: 'Under 10', mid: 5 }, { id: 'rp2', label: '10 to 25', mid: 17 }, { id: 'rp3', label: '25 to 50', mid: 37 },
     { id: 'rp4', label: '50+', mid: 60 }, { id: 'rpns', label: 'Not sure', mid: 15 }
   ];
+  /* What an hour of team time costs (asked, never silently assumed). 'typical' = the default for their revenue band. */
+  var COST = [
+    { id: 'c1', label: '$25 to $50', mid: 35 }, { id: 'c2', label: '$50 to $100', mid: 75 },
+    { id: 'c3', label: '$100 to $200', mid: 150 }, { id: 'c4', label: '$200+', mid: 250 },
+    { id: 'cns', label: 'Not sure, use a typical figure for my size', mid: 0 }
+  ];
   /* How the repetitive hours are split across the areas they picked, in the order they picked them. */
   var SPLIT = { 1: [1], 2: [0.6, 0.4], 3: [0.5, 0.3, 0.2] };
   /* Share of repetitive work AI can realistically carry. Kept at half, on purpose conservative. */
@@ -66,11 +72,16 @@ window.AIS = (function () {
       { id: 'time', label: 'It measurably saved time', pts: 15 }, { id: 'money', label: 'It moved revenue, conversion or cost', pts: 25 }] },
     { id: 'areas', sec: 2, type: 'many', max: 3, ask: "Which areas eat most of your team's week?", help: 'Pick up to 3. Your whole team, including you.' },
     { id: 'rep', sec: 2, type: 'one', ask: 'Roughly how many hours a week does your team spend on repetitive work?', help: 'The same tasks, done the same way, every week. A rough guess is fine.', repOpts: true },
+    { id: 'hourly', sec: 2, type: 'one', ask: 'Roughly what does an hour of your team\'s time cost?', help: 'Salary or contractor cost per hour, averaged. I use it to put a dollar figure on the hours.', costOpts: true },
     { id: 'drivers', sec: 3, type: 'many', max: 2, exact: 2, ask: 'Which 2 areas drive most of your revenue?', help: 'Pick 2.' },
     { id: 'leaks', sec: 3, type: 'many', max: 2, ask: 'Where is revenue leaking right now?', help: 'Pick up to 2.', leakOpts: true },
+    { id: 'aimoney', sec: 3, type: 'one', ask: 'Where do you think AI would make you the most money?', help: 'Your gut feeling. I will compare it with what your answers show.', areaOpts: true },
     { id: 'docs', sec: 4, type: 'one', ask: 'For the work that eats your week, could a smart new hire do it from what is written down today?', opts: [
       { id: 'head', label: "No, it's all in my head", pts: 5, mult: 0.6 }, { id: 'partly', label: 'Partly', pts: 12, mult: 0.8 },
       { id: 'sops', label: 'Yes, we have written steps', pts: 19, mult: 0.95 }, { id: 'sopsdata', label: 'Yes, steps plus examples and data in one place', pts: 25, mult: 1 }] },
+    { id: 'obstacle', sec: 4, type: 'one', ask: 'What is the biggest thing stopping you right now?', opts: [
+      { id: 'what', label: "I don't know what to build" }, { id: 'notime', label: 'No time to set it up' }, { id: 'tried', label: "We tried AI and it didn't stick" },
+      { id: 'adopt', label: "My team won't use it" }, { id: 'data', label: 'Worried about data and security' }, { id: 'cost', label: "Not sure it's worth the cost" }] },
     { id: 'pref', sec: 4, type: 'one', ask: 'How would you like to solve it?', opts: [
       { id: 'teach', label: 'Teach me to build it myself' }, { id: 'with', label: 'Build it with me' }, { id: 'for', label: 'Build it for me' }] },
     { id: 'urgency', sec: 4, type: 'one', ask: 'When do you want your first AI system live?', opts: [
@@ -158,9 +169,13 @@ window.AIS = (function () {
   }
 
   function hourly(a) {
+    for (var i = 0; i < COST.length; i++) if (COST[i].id === a.hourly && COST[i].mid) return COST[i].mid;
     var b = band(a.band);
     return b ? b.cost : 50;
   }
+  function hourlyAsked(a) { for (var i = 0; i < COST.length; i++) if (COST[i].id === a.hourly && COST[i].mid) return true; return false; }
+  /* The cost option closest to the typical figure for their band, shown as 'Typical for your size'. */
+  function typicalCost(bandId) { var b = band(bandId), c = b ? b.cost : 50; return c < 50 ? 'c1' : (c < 100 ? 'c2' : (c < 200 ? 'c3' : 'c4')); }
   function founderRate(a) {
     var b = band(a.band); if (!b) return 150;
     return Math.round(clamp(b.mid / (50 * 48), 150, 1500));
@@ -222,14 +237,15 @@ window.AIS = (function () {
   }
 
   /* Who sees which next step. */
+  /* Who sees which next step. Every $1M+ founder gets the call as the main button, whatever they picked. */
   function segment(a) {
     if (a.band === CONSUMER) return 'consumer';
     if (a.role === 'employee') return 'consumer';
     var b = a.band;
     if (b === 'r1') return 'small';
-    if (b === 'r2' || a.pref === 'teach') return 'learn';
-    if ((b === 'r4' || b === 'r5') && (a.urgency === 'd30' || a.urgency === 'quarter')) return 'priority';
-    return 'call';
+    if (b === 'r4' || b === 'r5') return (a.urgency === 'd30' || a.urgency === 'quarter') ? 'priority' : 'call';
+    if (b === 'r3' && a.pref !== 'teach') return 'call';
+    return 'learn';
   }
 
   var CALENDLY = 'https://calendly.com/weconquermedia/15-min-ai-leverage-call-with-marisha-lakhiani';
@@ -262,7 +278,7 @@ window.AIS = (function () {
     return '$' + n;
   }
 
-  return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, REP: REP, SPLIT: SPLIT, AI_SHARE: AI_SHARE, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
+  return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, REP: REP, COST: COST, hourlyAsked: hourlyAsked, typicalCost: typicalCost, SPLIT: SPLIT, AI_SHARE: AI_SHARE, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
     SYSTEMS: SYSTEMS, QUADS: QUADS, SCORE_BANDS: SCORE_BANDS, OBJECTIONS: OBJECTIONS, CALENDLY: CALENDLY,
     band: band, qById: qById, opt: opt, matrix: matrix, money: money, score: score, consumerScore: consumerScore, headline: headline,
     segment: segment, calendlyUrl: calendlyUrl, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };

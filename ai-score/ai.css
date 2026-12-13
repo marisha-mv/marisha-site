@@ -232,3 +232,18 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .foryou{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
 .foryou span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
 .foryou p{margin:6px 0 0;font-weight:600;font-size:16px;line-height:1.4}
+
+/* v3 landing: tighter top so the revenue buttons sit in the first phone screen */
+#landing h1{margin-top:6px}
+#landing .bandq{margin-top:18px}
+#landing .meta{margin-top:16px}
+.myres{margin-top:12px;border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px}
+.myres span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-bottom:4px}
+.myres p{margin:0;font-size:16px;line-height:1.45}
+.systiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.systile{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:start;min-width:0}
+.systile img{grid-row:span 2;width:96px;height:60px;object-fit:cover;object-position:top left;border-radius:6px;border:1px solid var(--line)}
+.systile b{font-size:15px;line-height:1.25}
+.systile span{font-size:14px;line-height:1.4;color:var(--soft)}
+@media (min-width:700px){.systiles{grid-template-columns:1fr 1fr 1fr}.systile{grid-template-columns:1fr}.systile img{grid-row:auto;width:100%;height:auto;aspect-ratio:16/10}}
+.opt .typ{display:block;font-size:12px;font-weight:700;color:var(--wine);margin-top:3px}

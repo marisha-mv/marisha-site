@@ -1,11 +1,11 @@
-/* The AI Profit Score quiz (variant ai_v1). Questions and scoring live in ai-data.js. */
+/* The AI Profit Score quiz (variant ai_v3). Questions and scoring live in ai-data.js. */
 /* Research webhook (Airtable "AI Responses"). Every completed quiz is POSTed here, fire-and-forget. Empty = disabled. */
 var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/app9Ye9eBp6aTwg0r/wfliQMXewnJL6lpTC/wtrHmL6T3SIH1YKaS";
 (function () {
   var A = window.AIS, app = document.getElementById('app');
   var reduced = false; try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var st = { band: '', where: [], areas: [], drivers: [], leaks: [], note: '', commit: '' };
-  var consumer = false, reported = false, gateShownAt = 0;
+  var consumer = false, reported = false, gateShownAt = 0, finished = false, started = false;
   var utm = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) utm[k] = v.slice(0, 200); }); } catch (e) {}
   var sessionId = (function () { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); })();
   function ev(n, p) { try { gtag('event', n, p || {}); } catch (e) {} }
@@ -20,13 +20,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       STEPS.push({ t: 'loader' });
       return;
     }
+    /* 3 info screens only: one matched system after the hours, the matrix explainer, one matched system after the leaks. */
     A.Q.forEach(function (q, i) {
       STEPS.push({ t: 'q', q: q });
-      if (q.id === 'moved') STEPS.push({ t: 'stat' });
-      if (q.id === 'rep') { STEPS.push({ t: 'sys', slot: 0 }); STEPS.push({ t: 'matrix' }); }
-      if (q.id === 'drivers') STEPS.push({ t: 'sys', slot: 1 });
-      if (q.id === 'leaks') STEPS.push({ t: 'sys', slot: 2 });
-      if (q.id === 'docs') STEPS.push({ t: 'sys', slot: 3 });
+      if (q.id === 'hourly') { STEPS.push({ t: 'sys', slot: 0 }); STEPS.push({ t: 'matrix' }); }
+      if (q.id === 'leaks') STEPS.push({ t: 'sys', slot: 1 });
     });
     STEPS.push({ t: 'loader' });
   }
@@ -35,9 +33,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   function go(n) { pos = n; render(); }
   function next() { go(pos + 1); }
   function prevQuestion() { for (var n = pos - 1; n >= 0; n--) { if (STEPS[n].t === 'q') return go(n); } }
+  var maxStep = -1;
   function render() {
     var s = STEPS[pos];
     if (!s) return result();
+    if (pos > maxStep) { maxStep = pos; ev('ai_step', { step: pos + 1, of: STEPS.length, kind: s.t, q: s.q ? s.q.id : s.t }); }
     if (s.t === 'q') return question(s.q);
     if (s.t === 'sys') return sysScreen(s.slot);
     if (s.t === 'stat') return statScreen();
@@ -63,15 +63,21 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     if (q.type === 'text') return text(q);
   }
   function one(q) {
-    var list = q.areaOpts ? areaOpts() : (q.repOpts ? A.REP : q.opts);
+    var list = q.areaOpts ? areaOpts() : (q.repOpts ? A.REP : (q.costOpts ? A.COST : q.opts));
+    var opts = optionsHtml(list, st[q.id]);
+    if (q.costOpts) {
+      var typ = A.typicalCost(st.band);
+      opts = list.map(function (op, j) { return '<button type="button" class="opt' + (st[q.id] === op.id ? ' on' : '') + '" data-i="' + j + '">' + esc(op.label) + (op.id === typ ? ' <small class="typ">Typical for your size</small>' : '') + '</button>'; }).join('');
+    }
     show(progress() + meta(q) + '<h2 class="qtext" id="qh">' + esc(q.ask) + '</h2>' + (q.help ? '<p class="help">' + esc(q.help) + '</p>' : '') +
-      '<div class="opts" role="group" aria-labelledby="qh">' + optionsHtml(list, st[q.id]) + '</div>');
+      '<div class="opts" role="group" aria-labelledby="qh">' + opts + '</div>');
     wireBack();
     var first = app.querySelector('.opt'); if (first) first.focus({ preventScroll: true });
     app.querySelectorAll('.opt').forEach(function (b) {
       b.addEventListener('click', function () {
         app.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('on', o === b); });
         st[q.id] = list[+b.getAttribute('data-i')].id;
+        ev('ai_answer', { q: q.id, a: st[q.id] });
         setTimeout(next, reduced ? 0 : 140);
       });
     });
@@ -117,6 +123,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       if (!ok()) return;
       var real = cur.filter(function (x) { return x !== 'none'; });
       st[q.id] = real;
+      ev('ai_answer', { q: q.id, a: real.join('|') || 'none' });
       if (q.id === 'where') st.whereNone = cur.indexOf('none') >= 0;
       if (q.id === 'leaks') st.leaksNone = cur.indexOf('none') >= 0;
       next();
@@ -161,38 +168,35 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   /* Systems we built at Mindvalley, shown right after the section they match. Impact lines are qualitative, no invented numbers. */
   var SYS = {
     content: { name: 'Content Studio + Banner Factory', img: '/img/ai-proof/banner-factory.jpg', alt: 'Mindvalley Content Studio, Banner Factory screen, figures blurred', cap: 'Real screen. Figures blurred.',
-      h: 'You just told me where your hours go. Here is where ours went.',
-      does: 'Content Studio runs the whole content team in one place: intake, priorities, production, approval and performance. Its Banner Factory makes ads in batches and keeps only the ones that pass real click and sign-up tests.',
-      impact: 'More content out the door, and only proven ads go live.', next: 'Next: my framework for where AI belongs.' },
+      does: 'It runs the whole content team in one place. Its Banner Factory makes ads in batches and keeps only the ones that pass real click and sign-up tests.',
+      impact: 'More content out the door, and only proven ads go live.' },
     crm: { name: 'The Mindvalley CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'The Mindvalley CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',
-      h: 'Where your revenue comes from is where AI should work hardest.',
-      does: 'It manages the entire Mindvalley customer base. Every customer gets messages based on their behaviour, their interests and their goals, with segmented lists and offers made for them.',
-      impact: 'The emails convert better, because every one is personal.', next: 'Next: where revenue is leaking.' },
+      does: 'It manages the entire Mindvalley customer base. Every customer gets messages based on their behaviour, their interests and their goals.',
+      impact: 'The emails convert better, because every one is personal.' },
     aira: { name: 'Aira and Analyst OS, the AI profit analyst', chat: true,
-      h: 'Leaks you can see get fixed. This is how we see ours.',
-      does: 'It looks at the whole funnel, finds the gaps and tells you exactly what to fix. Then it asks you:',
-      impact: 'You stop guessing. The data tells you the next move, and the system makes it.', next: 'Next: how ready you are to build.' },
+      does: 'It reads the whole funnel, finds the gaps, then asks:',
+      impact: 'You stop guessing. The system makes the next move.' },
     hq: { name: 'Agent HQ', img: '/img/ai-proof/agent-hq-home.jpg', alt: 'Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
-      h: 'Written-down work is work an agent can take over.',
-      does: 'One AI agent for every project I run. I give direction, each agent recommends the next move and builds it after I approve.',
-      impact: 'When I give feedback once, every agent learns it, across every project.', next: 'Next: how you would like to fix it.' }
+      does: 'One AI agent for every project I run. Each one recommends the next move and builds it after I approve.',
+      impact: 'When I give feedback once, every agent learns it, across every project.' }
   };
   /* Which Mindvalley system to show is driven by their answers, never by position.
-     Every one of the 7 areas maps to one of the 4 systems; leaks map too. Never repeats a system. */
-  var AREA_SYS = { a1: 'content', a2: 'crm', a3: 'crm', a4: 'hq', a5: 'aira', a6: 'aira', a7: 'hq' };
-  var LEAK_SYS = { cold: 'crm', conv: 'crm', churn: 'crm', content: 'content', blind: 'aira', me: 'hq', cap: 'hq' };
+     Every one of the 7 areas maps to one of the 4 systems; leaks map too. Never repeats a system.
+     Ops and admin go to Agent HQ. Aira (the profit analyst) only answers money, funnel and data questions. */
+  var AREA_SYS = { a1: 'content', a2: 'crm', a3: 'crm', a4: 'hq', a5: 'hq', a6: 'aira', a7: 'hq' };
+  var LEAK_SYS = { cold: 'crm', conv: 'aira', churn: 'crm', content: 'content', blind: 'aira', me: 'hq', cap: 'hq' };
   var SYS_DEFAULT = ['crm', 'aira', 'content', 'hq'];
   var FOR_YOU = {
     crm: 'An AI follow-up system that reads each lead\'s behaviour and sends the next message for them, so no lead goes cold.',
     content: 'A content engine that drafts posts and emails in your voice and only ships what tests well.',
-    aira: 'An analyst that checks your numbers every morning and tells you the one thing to fix today.',
+    aira: 'An analyst that checks your numbers every morning and names the one thing to fix.',
     hq: 'An agent for each workflow that runs it, reports back and learns from your feedback.'
   };
   var FOR_YOU_REF = {
     a3: 'An AI support assistant that answers customers using everything you know about them, and hands only the hard ones to your team.',
     churn: 'An AI system that spots customers going quiet and sends them the right next offer before they leave.'
   };
-  var SLOT_NEXT = ['Next: my framework for where AI belongs.', 'Next: where revenue is leaking.', 'Next: how ready you are to build.', 'Next: how you would like to fix it.'];
+  var SLOT_NEXT = ['Next: my framework for where AI belongs.', 'Next: where AI could make you money.'];
   function areaName(id) { for (var i = 0; i < A.AREAS.length; i++) if (A.AREAS[i].id === id) return A.AREAS[i].name.toLowerCase(); return ''; }
   function leakLabel(id) { for (var i = 0; i < A.LEAKS.length; i++) if (A.LEAKS[i].id === id) return A.LEAKS[i].label; return ''; }
   function pickSystems(a) {
@@ -202,11 +206,9 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       var drv = (a.drivers || []).map(function (x) { return { k: AREA_SYS[x], why: 'driver', ref: x }; });
       var lk = (a.leaks || []).map(function (x) { return { k: LEAK_SYS[x], why: 'leak', ref: x }; });
       if (slot === 0) return areas;
-      if (slot === 1) return drv.concat(areas);
-      if (slot === 2) return lk.concat(drv, areas);
-      return areas.concat(drv, lk);
+      return lk.concat(drv, areas);
     }
-    for (var slot = 0; slot < 4; slot++) {
+    for (var slot = 0; slot < 2; slot++) {
       var c = cands(slot).filter(function (x) { return x.k && shown.indexOf(x.k) < 0; })[0];
       if (!c) { var d = SYS_DEFAULT.filter(function (k) { return shown.indexOf(k) < 0; })[0]; c = { k: d, why: 'other', ref: '' }; }
       shown.push(c.k); out.push(c);
@@ -227,14 +229,12 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       ? '<div class="chatdemo" aria-label="How it works: an example conversation"><p class="chat-l">How it works</p>' +
         '<div class="bub ai">You need a creative refresh. Should I publish the new ads?</div>' +
         '<div class="bub ai">We should test a new price. Should I run the test?</div>' +
-        '<div class="bub me">Yes.</div>' +
-        '<p class="chat-after">It runs the test and tells you when the result is in.</p></div>'
+        '<div class="bub me">Yes.</div></div>'
       : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
     show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">Built at Mindvalley</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
       '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
       '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
       '<div class="foryou"><span>What this could look like for you</span><p>' + esc(x.you) + '</p></div>' +
-      '<p class="sub">' + esc(x.next) + '</p>' +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }
@@ -256,7 +256,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       '<text x="177" y="218" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#76727C">TIME (more hours on the left)</text></svg>';
     show(progress() + '<div class="proofscr"><p class="kick">My framework</p><h2 style="margin-top:10px">The AI Leverage Matrix</h2>' +
       '<p class="sub">I only point AI at two things: what your team spends the most time on, and what drives the most money. Every area of your business lands in one of four boxes.</p>' +
-      '<div class="mx">' + mini + '</div><p class="sub">Next: where your money comes from, so I can place your areas on it.</p>' +
+      '<div class="mx">' + mini + '</div>' +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();
   }
@@ -268,7 +268,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
 
   function loader() {
-    var steps = consumer ? ['Reading your answers', 'Working out your score', 'Picking your first steps'] : ['Placing your areas on the matrix', 'Working out your hours', 'Sizing it in dollars', 'Scoring Usage, Impact, Focus and Readiness', 'Picking your top 3 systems'];
+    var steps = consumer ? ['Reading your answers', 'Working out your score', 'Picking your first steps'] : ['Placing your areas on the matrix', 'Working out your hours', 'Sizing it in dollars', 'Scoring Usage, Impact, Focus and Readiness', 'Picking your first AI systems'];
     show(progress() + '<h2 style="margin-top:22px">' + (consumer ? 'Scoring your AI' : 'Scoring your business') + '</h2><ul class="loader" id="ld">' +
       steps.map(function (t) { return '<li><i aria-hidden="true"></i><span>' + t + '</span></li>'; }).join('') + '</ul><div id="cm"></div>');
     var lis = app.querySelectorAll('#ld li'), k = 0, tick = reduced ? 100 : 1000;
@@ -339,9 +339,13 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     } else {
       head = A.headline(x.a, x.s);
       mid = subsHtml(x.s) + '<p class="payoff">Your lowest score is <b>' + x.s.lowest.name + '</b>. That\'s your biggest lever.</p>' +
-        '<div class="locked" aria-label="Your AI Leverage Matrix and dollar figures, unlocked with your email"><div class="bars"><div class="stat" style="margin-top:0"><b>' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year</b><span>of team time AI could carry, plus your top 3 systems on your matrix</span></div></div>' +
+        '<div class="locked" aria-label="Your AI Leverage Matrix and dollar figures, unlocked with your email"><div class="bars">' +
+        (x.m.upHigh > 0 ? '<div class="stat" style="margin-top:0"><b>' + A.moneyFmt(x.m.upLow) + ' to ' + A.moneyFmt(x.m.upHigh) + ' a year</b><span>revenue upside in the areas that drive your money</span></div>' : '') +
+        '<div class="stat"' + (x.m.upHigh > 0 ? '' : ' style="margin-top:0"') + '><b>' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year</b><span>of team time AI could carry, plus your top systems on your matrix</span></div></div>' +
         '<div class="lock"><span><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="1" y="6" width="10" height="8" rx="2" fill="#fff"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Unlock your matrix and numbers</span></div></div>';
-      gateLine = 'Enter your email to see your AI Leverage Matrix, what it\'s worth in hours and dollars, and the 3 AI systems I\'d build first if you were my client.';
+      gateLine = x.m.upHigh > 0
+        ? 'Your answers point to about ' + A.moneyFmt(x.m.upLow) + ' to ' + A.moneyFmt(x.m.upHigh) + ' a year of revenue upside, plus ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' of team time AI could carry. Enter your email to see where, on your own AI Leverage Matrix, and the AI systems I\'d build first.'
+        : 'Your answers point to about ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year of team time AI could carry. Enter your email to see where, on your own AI Leverage Matrix, and the AI systems I\'d build first.';
     }
     show('<p class="qmeta" style="margin-top:0"><span>Your AI Profit Score</span><button type="button" class="back" id="back">← Change my answers</button></p>' +
       '<div class="big100"><b>' + x.n + '</b><span>/ 100</span></div><span class="sband">' + esc(x.bandName) + '</span>' + ladderHtml(x.bandName) +
@@ -366,7 +370,8 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) bad.push(f.email);
     if (bad.length) { bad.forEach(function (i) { i.classList.add('bad'); }); err.textContent = 'Please fill in the highlighted fields.'; bad[0].focus(); return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Building your report…';
-    try { sessionStorage.setItem('ai_report', JSON.stringify({ first_name: fn, email: em })); } catch (e) {}
+    try { sessionStorage.setItem('ai_report', JSON.stringify({ first_name: fn, email: em, session_id: sessionId, utm: utm })); } catch (e) {}
+    finished = true;
     research('email_submitted', x, { first_name: fn, email: em });
     var payload = { email: em, first_name: fn, magnet: 'newsletter', utm_source: 'ai_score', utm_medium: 'report', utm_campaign: 'band-' + x.bandName.toLowerCase(),
       utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
@@ -379,7 +384,17 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
 
   function start(b) {
-    st.band = b; consumer = b === A.CONSUMER; build(); ev('ai_start', { band: b }); go(0);
+    st.band = b; consumer = b === A.CONSUMER; build(); started = true; ev('ai_start', { band: b }); go(0);
   }
+  /* Abandon signal: where people leave before giving their email. Sent once per visit. */
+  var abandonSent = false;
+  function abandon() {
+    if (!started || finished || abandonSent) return;
+    abandonSent = true;
+    var s = STEPS[pos];
+    try { gtag('event', 'ai_abandon', { step: pos + 1, of: STEPS.length, at: s ? (s.q ? s.q.id : s.t) : 'gate', transport_type: 'beacon' }); } catch (e) {}
+  }
+  window.addEventListener('pagehide', abandon);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') abandon(); });
   app.querySelectorAll('.band, .nobiz').forEach(function (b) { b.addEventListener('click', function () { start(b.getAttribute('data-band')); }); });
 })();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ai-score/ai.css?v=7">
+<link rel="stylesheet" href="/ai-score/ai.css?v=8">
 <style>
 .sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,5.6vw,32px)}
@@ -65,10 +65,12 @@ details ul{padding-left:18px;margin:6px 0 0}
 <header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
-<script src="/ai-score/ai-data.js?v=7"></script>
+<script src="/ai-score/ai-data.js?v=8"></script>
 <script>
 /* Switch to true and set VIDEO_SRC when the AI education video is ready. */
 var VIDEO_READY = false, VIDEO_SRC = "";
+/* Same Airtable webhook as the quiz; used to record when someone books the AI Leverage Call. */
+var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/app9Ye9eBp6aTwg0r/wfliQMXewnJL6lpTC/wtrHmL6T3SIH1YKaS";
 (function () {
   var A = window.AIS, app = document.getElementById('app');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -135,24 +137,38 @@ var VIDEO_READY = false, VIDEO_SRC = "";
     return 'Your AI is already pointed at the areas that drive your money. Now it is about depth.';
   }
 
+  function aiMoneyPayoff() {
+    var pick = null; A.AREAS.forEach(function (ar) { if (ar.id === d.aimoney) pick = ar; });
+    var best = top[0] ? top[0].area : null;
+    if (!pick || !best) return '';
+    var txt = pick.id === best.id ? 'You said AI would make you the most money in ' + pick.name.toLowerCase() + '. Your answers agree: that is where I would start.'
+      : 'You said AI would make you the most money in ' + pick.name.toLowerCase() + '. Your answers point to ' + best.name.toLowerCase() + ' first.';
+    return '<p class="payoff aimp">' + esc(txt) + '</p>';
+  }
   function sysCard(r, i) {
     var sy = A.SYSTEMS[r.id], q = A.QUADS[r.quad], docs = A.opt(A.qById('docs'), d.docs);
     var ready = !docs || docs.id === 'head' ? 'Your steps live in your head today, so the first job is writing them down. That is part of the plan.' : (docs.id === 'partly' ? 'Some of it is written down. We fill the gaps first, then build.' : 'Your steps are written down, so this can be built quickly.');
-    var up = r.upHigh > 0 ? '<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>illustrative revenue upside a year</span></div>' : '<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>';
+    var cells = [];
+    if (r.hoursBack > 0) cells.push('<div><b>' + r.hoursBack + ' hrs</b><span>back a week</span></div>');
+    if (r.upHigh > 0) cells.push('<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>illustrative revenue upside a year</span></div>');
+    else if (r.timeLikely > 0) cells.push('<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>');
+    if (!cells.length) cells.push('<div><b>Drives revenue</b><span>you said this area drives your money</span></div>');
     var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>A system we built at Mindvalley. Figures blurred.</figcaption></figure>' : '';
     return '<div class="sys"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + q.name + '</span>' +
-      '<p>' + esc(sy.does) + '</p><div class="nums"><div><b>' + r.hoursBack + ' hrs</b><span>back a week</span></div>' + up + '</div>' +
+      '<p>' + esc(sy.does) + '</p><div class="nums"' + (cells.length < 2 ? ' style="grid-template-columns:1fr"' : '') + '>' + cells.join('') + '</div>' +
       '<p class="ready">' + ready + '</p><div class="mv"><b>Built at Mindvalley</b>' + esc(sy.mv) + '</div>' + img + '</div>';
   }
 
   function ctaHtml() {
     var call = A.calendlyUrl(s.band.name, who.first_name, who.email);
     if (seg === 'priority' || seg === 'call') {
-      var pri = seg === 'priority';
-      return '<div class="cta"><p class="kick2">' + (pri ? 'Priority call' : 'Your next step') + '</p><h2>' + (pri ? 'You\'re a fit. Let\'s scope your first system this week.' : 'Let\'s scope your first AI system.') + '</h2>' +
-        '<p class="sub">On a 15-minute AI Leverage Call, we look at your matrix together and pick the system that would give you the most back. If it makes sense, my team builds it around how you already work.</p>' +
-        '<ul><li>We look at your top 3 systems and your numbers</li><li>You leave knowing what to build first, whether we work together or not</li><li>If we go ahead, we build it for you or with you</li></ul>' +
-        '<a class="btn cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Book your AI Leverage Call</a>' +
+      var pri = seg === 'priority', teach = d.pref === 'teach';
+      return '<div class="cta" id="book"><p class="kick2">' + (pri ? 'Priority call' : 'Your next step') + '</p><h2>' + (pri ? 'You\'re a fit. Let\'s scope your first system this week.' : 'Let\'s scope your first AI system.') + '</h2>' +
+        '<p class="sub">On a 15-minute AI Leverage Call, we look at your matrix together and pick the system that would give you the most back. ' + (teach ? 'You said you\'d like to build it yourself, so I\'ll show you exactly where to start.' : 'If it makes sense, my team builds it around how you already work.') + '</p>' +
+        '<ul><li>We look at your top systems and your numbers</li><li>You leave knowing what to build first, whether we work together or not</li><li>If we go ahead, we build it for you or with you</li></ul>' +
+        '<div class="calendly-inline-widget cal-embed" data-url="' + esc(call + '&hide_gdpr_banner=1') + '" style="min-width:280px;height:680px;margin-top:16px"></div>' +
+        '<a class="btn2 cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Calendar not showing? Book your AI Leverage Call here</a>' +
+        (teach ? '<a class="btn2 cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=call-teach">Or start with my Claude skills ($19)</a>' : '') +
         (d.urgency === 'explore' ? '<p class="fine" style="margin-top:10px">Just exploring? That\'s fine. Book when you\'re ready, the link stays here.</p>' : '') + '</div>';
     }
     if (seg === 'learn') {
@@ -186,25 +202,26 @@ var VIDEO_READY = false, VIDEO_SRC = "";
 
     '<section class="sec"><p class="kick2">Your AI Leverage Matrix</p><h2>Where your AI is, and where your money is.</h2>' +
     '<div class="mx">' + matrixSvg() + '</div><div class="mx-legend"><span><i class="dot"></i>An area of your business (bigger = more hours)</span><span><i class="dot ai"></i>Where you use AI today</span></div>' +
-    '<p class="sub">' + esc(mismatch()) + '</p></section>' +
+    '<p class="sub">' + esc(mismatch()) + '</p>' + aiMoneyPayoff() +
+    '<p class="fine" style="margin-top:14px">You are not behind: more than 3 in 4 small businesses use AI in some way, but only 14% have built it into how the business runs. Source: Goldman Sachs 10,000 Small Businesses survey.</p></section>' +
 
     '<section class="sec"><p class="kick2">What it\'s worth</p><h2>Your team spends about ' + m.hoursBack + ' hours a week on work AI could carry.</h2>' +
     '<div class="stat"><b>' + M(m.timeCons) + ' to ' + M(m.timeLikely) + ' a year</b><span>of team time, from your own hours and hourly cost.</span></div>' +
     (m.upHigh > 0 ? '<div class="stat"><b>' + M(m.upLow) + ' to ' + M(m.upHigh) + ' a year</b><span>illustrative revenue upside in the areas that drive your money. Not a forecast, and kept separate from the time figure.</span></div>' : '') +
     '<details><summary>Show the maths</summary><p>Time: the repetitive hours you picked (' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || {}).label || 'Not sure') + ' a week, so I use ' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || { mid: 15 }).mid) + ' hours) split across the areas you said eat your week (50%, 30%, 20% in the order you picked them) × half of it, the share AI can realistically carry × hourly cost × 48 weeks. The low figure is 60% of that.</p>' +
-    '<p>Hourly cost used: $' + m.rate + ' an hour, a typical team cost for a business your size.</p>' +
+    '<p>Hourly cost used: $' + m.rate + ' an hour, ' + (A.hourlyAsked(d) ? 'the figure you picked.' : 'a typical team cost for a business your size, because you picked "not sure".') + '</p>' +
     '<p>Revenue upside: only for areas that drive your money, using a conservative midpoint of your revenue band × a small lift (sales follow-up 2% to 5%, content and retention 1% to 3%), capped at 10% of revenue in total.</p>' +
     '<p>This is capacity, not job cuts: the point is the same team doing more of the work that makes money.</p></details></section>' +
 
-    '<section class="sec"><p class="kick2">What I\'d build first if you were my client</p><h2>Your top 3 AI systems</h2>' + top.map(sysCard).join('') + '</section>' +
+    '<section class="sec"><p class="kick2">What I\'d build first if you were my client</p><h2>' + (top.length === 1 ? 'Your top AI system' : 'Your top ' + top.length + ' AI systems') + '</h2>' + top.map(sysCard).join('') + '</section>' +
 
     (leave.length ? '<section class="sec"><p class="kick2">Leave these alone</p><h2>Not worth AI money yet</h2><div class="leave">' + leave.map(function (r) { return '<div><b>' + esc(r.area.name) + '</b>' + A.QUADS.leave.why + '</div>'; }).join('') + '</div></section>' : '') +
 
     (obstacle ? '<section class="sec"><p class="kick2">Your biggest obstacle</p><h2>' + esc((A.opt(A.qById('obstacle'), d.obstacle) || {}).label || '') + '</h2><p class="sub">' + esc(obstacle) + '</p></section>' : '') +
 
-    '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' +
+    (VIDEO_READY && VIDEO_SRC ? '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' : '') +
 
-    '<section class="sec sysrecap"><p class="kick2">Built at Mindvalley</p><h2>The systems you just saw</h2><div class="recap">' +
+    '<section class="sec sysrecap"><p class="kick2">Built at Mindvalley</p><h2>Systems we run Mindvalley on</h2><div class="recap">' +
       '<div><b>Content Studio + Banner Factory</b><span>Runs the content team in one place. Only proven ads go live.</span></div>' +
       '<div><b>The Mindvalley CRM</b><span>Every customer gets messages based on their behaviour, interests and goals. The emails convert better.</span></div>' +
       '<div><b>Aira and Analyst OS</b><span>Finds the gaps in the funnel, says what to fix, and runs the test when you say yes.</span></div>' +
@@ -220,6 +237,24 @@ var VIDEO_READY = false, VIDEO_SRC = "";
     '<details><summary>Can I build it myself?</summary><p>Yes, and plenty of people should. If your time is worth more than the build, it is usually faster to have it built.</p></details></section>';
   app.innerHTML = html;
   document.querySelectorAll('.cta a').forEach(function (a) { a.addEventListener('click', function () { ev('ai_report_cta', { segment: seg, cls: a.className }); }); });
+  if (document.querySelector('.cal-embed')) {
+    var cs = document.createElement('script'); cs.src = 'https://assets.calendly.com/assets/external/widget.js'; cs.async = true; document.body.appendChild(cs);
+  }
+  /* Record bookings: Calendly posts calendly.event_scheduled to this window when someone books inside the embed. */
+  var booked = false;
+  window.addEventListener('message', function (e) {
+    var data = e && e.data; if (!data || typeof data !== 'object' || String(e.origin || '').indexOf('calendly.com') < 0) return;
+    if (data.event === 'calendly.event_scheduled' && !booked) {
+      booked = true;
+      ev('ai_call_booked', { segment: seg, band: s.band.name, rev: d.band });
+      if (AIS_WEBHOOK_URL && who.session_id) {
+        var p = { event: 'ai_call_booked', timestamp: new Date().toISOString(), session_id: who.session_id, variant: A.VARIANT, page: location.pathname, utm: who.utm || {},
+          revenue_band: d.band, score_100: s.total, score_band: s.band.name, segment: seg, call_booked: true, first_name: who.first_name || '', email: who.email || '' };
+        var body = 'payload=' + encodeURIComponent(JSON.stringify(p));
+        try { if (!(navigator.sendBeacon && navigator.sendBeacon(AIS_WEBHOOK_URL, new Blob([body], { type: 'application/x-www-form-urlencoded' })))) fetch(AIS_WEBHOOK_URL, { method: 'POST', body: body, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).catch(function () {}); } catch (err) {}
+      }
+    }
+  });
 
   function renderConsumer() {
     var cs = A.consumerScore(d);
