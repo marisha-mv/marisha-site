@@ -188,6 +188,10 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     aira: 'An analyst that checks your numbers every morning and tells you the one thing to fix today.',
     hq: 'An agent for each workflow that runs it, reports back and learns from your feedback.'
   };
+  var FOR_YOU_REF = {
+    a3: 'An AI support assistant that answers customers using everything you know about them, and hands only the hard ones to your team.',
+    churn: 'An AI system that spots customers going quiet and sends them the right next offer before they leave.'
+  };
   var SLOT_NEXT = ['Next: my framework for where AI belongs.', 'Next: where revenue is leaking.', 'Next: how ready you are to build.', 'Next: how you would like to fix it.'];
   function areaName(id) { for (var i = 0; i < A.AREAS.length; i++) if (A.AREAS[i].id === id) return A.AREAS[i].name.toLowerCase(); return ''; }
   function leakLabel(id) { for (var i = 0; i < A.LEAKS.length; i++) if (A.LEAKS[i].id === id) return A.LEAKS[i].label; return ''; }
@@ -218,7 +222,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   window.__AIS_pickSystems = pickSystems;
   function sysScreen(slot) {
     var c = pickSystems(st)[slot], k = c.k, x = SYS[k];
-    x = { name: x.name, img: x.img, alt: x.alt, cap: x.cap, chat: x.chat, does: x.does, impact: x.impact, h: reasonLine(c), next: SLOT_NEXT[slot], you: FOR_YOU[k] };
+    x = { name: x.name, img: x.img, alt: x.alt, cap: x.cap, chat: x.chat, does: x.does, impact: x.impact, h: reasonLine(c), next: SLOT_NEXT[slot], you: FOR_YOU_REF[c.ref] || FOR_YOU[k] };
     var visual = x.chat
       ? '<div class="chatdemo" aria-label="How it works: an example conversation"><p class="chat-l">How it works</p>' +
         '<div class="bub ai">You need a creative refresh. Should I publish the new ads?</div>' +
