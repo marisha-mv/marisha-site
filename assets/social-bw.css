@@ -1,0 +1,102 @@
+/* /social-preview: black and white. Loads after home.css + social.css and only overrides.
+   References: designmd.ai MarbleCrest (serif headings, restraint, radius <= 4px) + Broadsheet (pure white/black, 1px rules, tracked labels). */
+:root{
+  --bone:#FFFFFF; --paper:#FFFFFF; --ink:#0A0A0A; --ink-2:#262626; --muted:#6B6B6B;
+  --line:#E5E5E5; --line-d:rgba(255,255,255,.18);
+  --cognac:#0A0A0A; --champagne:#FFFFFF; --stone:#A3A3A3; --night:#0A0A0A;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body.lib{background:#FFFFFF;color:#0A0A0A;font-family:var(--sans)}
+
+/* photos read as editorial black and white */
+.lib img.bw,.lh-photo img,.feat-img img,.tile-img img,.news-img img,.work-bg,.lstage-rail img{filter:grayscale(1) contrast(1.04)}
+
+/* ticker */
+.tick{background:#0A0A0A;color:#BDBDBD}
+.tick i{color:#FFFFFF}
+
+/* hero */
+.lh-photo{border-radius:0;background:#F2F2F2}
+.lh h1 em{color:#0A0A0A}
+.lh-soc a{border-color:#0A0A0A;border-radius:0}
+.lh-soc a:hover,.lh-soc a:focus-visible{background:#0A0A0A;color:#FFFFFF}
+.lh-proof{border-top:1px solid #0A0A0A}
+.lh-proof div+div{border-left:1px solid #E5E5E5}
+.lh-proof dd{color:#6B6B6B}
+
+/* logos: on white, rendered black */
+.logos{background:#FFFFFF;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5}
+.logos .cap{color:#6B6B6B}
+.logos img{filter:grayscale(1) invert(1) brightness(0);mix-blend-mode:normal;opacity:.72}
+
+/* labels: tracked uppercase, black or gray only */
+.lib-kicker,.lstage .cap{color:#0A0A0A;font-size:11.5px;letter-spacing:.18em}
+.tile .cap{color:#6B6B6B;font-size:11px;letter-spacing:.16em}
+
+/* featured card */
+.feat{background:#FFFFFF;border:1px solid #0A0A0A}
+.feat-img{background:#F2F2F2}
+.feat-tag{background:#0A0A0A;color:#FFFFFF;letter-spacing:.16em}
+.feat h2 em{color:#0A0A0A}
+.sub{color:#6B6B6B}
+.sub:hover{color:#0A0A0A}
+
+/* buttons: solid black, white text */
+.btn{background:#0A0A0A;color:#FFFFFF;border-color:#0A0A0A;border-radius:0}
+.btn:hover{background:#FFFFFF;color:#0A0A0A;border-color:#0A0A0A}
+.btn.light{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF}
+.btn.light:hover{background:#E5E5E5;border-color:#E5E5E5;color:#0A0A0A}
+.btn.line:hover{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF}
+
+/* tiles */
+.tile{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:0}
+a.tile:hover,a.tile:focus-visible{border-color:#0A0A0A}
+.tile-img{background:#F2F2F2}
+.tile-img.doc{background:#0A0A0A}
+.tile-go{background:#0A0A0A}
+.tile-btn{background:#0A0A0A;color:#FFFFFF;border-radius:0}
+.tile-btn:hover{background:#404040}
+
+/* newsletter: black block */
+.news{background:#0A0A0A;color:#FFFFFF}
+.news-img{border-radius:0}
+.news .cap{color:#BDBDBD}
+.news h2{color:#FFFFFF}
+.news h2 em{color:#FFFFFF}
+.news p{color:#C8C8C8}
+.news-row .btn{background:#FFFFFF;color:#0A0A0A;border-color:#FFFFFF}
+.news-row .btn:hover{background:#E5E5E5;border-color:#E5E5E5;color:#0A0A0A}
+.news .consent{color:#A8A8A8}
+.news .field input{border-color:#404040}
+
+/* work with me */
+.work{background:#0A0A0A;color:#FFFFFF}
+.work::after{background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.55) 38%,rgba(10,10,10,.92) 62%,#0A0A0A 100%)}
+.work .cap{color:#BDBDBD}
+.work h2 em{color:#FFFFFF}
+.work-in>p{color:#D4D4D4}
+.work-micro{color:#A8A8A8}
+
+/* rows, stage strip */
+.rows{border-top:1px solid #0A0A0A}
+.row{border-bottom:1px solid #E5E5E5}
+.lstage-rail figcaption{color:#6B6B6B}
+.lstage-names{color:#262626}
+
+/* forms */
+.field input,.field select,.field textarea{border:1px solid #D4D4D4;border-radius:0;color:#0A0A0A}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #0A0A0A;border-color:#0A0A0A}
+.consent{color:#6B6B6B}
+.consent input{accent-color:#0A0A0A}
+
+/* footer */
+.lf{background:#0A0A0A;color:#8A8A8A}
+.lf .mono{color:#FFFFFF}
+.lf a{color:#BDBDBD}
+.lf a:hover{color:#FFFFFF}
+
+/* sample-audit link inside the black block */
+.work-sample{color:#FFFFFF}
+.work-sample:hover{color:#BDBDBD}
+.lf .mono{font-size:34px;letter-spacing:.04em}
+.mb-img img{filter:grayscale(1) contrast(1.04)}
