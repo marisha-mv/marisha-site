@@ -103,3 +103,4 @@ a.tile:hover,a.tile:focus-visible{border-color:#0A0A0A}
 
 /* Titles bold (Marisha, 13 Dec 2026) */
 body.lib .lh h1,body.lib .feat h2,body.lib .tile strong,body.lib .news h2,body.lib .work h2,body.lib .row-head strong,body.lib h2.lib-sec,body.lib .lh-proof dt,body.lib .mb h2,body.lib .mb strong,body.lib .mb-body strong{font-weight:700}
+body.lib .lh h1 em,body.lib .lh h1 i,body.lib .feat h2 em,body.lib .news h2 em,body.lib .work h2 em,body.lib h2.lib-sec em,body.lib .mb h2 em{font-weight:700}
