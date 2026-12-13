@@ -176,14 +176,14 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     aira: { name: 'Aira and Analyst OS, the AI profit analyst', chat: true,
       does: 'It reads the whole funnel, finds the gaps, then asks:',
       impact: 'You stop guessing. The system makes the next move.' },
-    hq: { name: 'Agent HQ', img: '/img/ai-proof/agent-hq-home.jpg', alt: 'Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
+    hq: { name: 'My Agent HQ', mine: true, img: '/img/ai-proof/agent-hq-home.jpg', alt: 'My Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
       does: 'One AI agent for every project I run. Each one recommends the next move and builds it after I approve.',
       impact: 'When I give feedback once, every agent learns it, across every project.' }
   };
   /* Which Mindvalley system to show is driven by their answers, never by position.
      Every one of the 7 areas maps to one of the 4 systems; leaks map too. Never repeats a system.
-     Ops and admin go to Agent HQ. Aira (the profit analyst) only answers money, funnel and data questions. */
-  var AREA_SYS = { a1: 'content', a2: 'crm', a3: 'crm', a4: 'hq', a5: 'hq', a6: 'aira', a7: 'hq' };
+     Reporting, data and finance go to Aira (the profit analyst). Delivery and product go to my own Agent HQ. */
+  var AREA_SYS = { a1: 'content', a2: 'crm', a3: 'crm', a4: 'hq', a5: 'aira', a6: 'aira', a7: 'hq' };
   var LEAK_SYS = { cold: 'crm', conv: 'aira', churn: 'crm', content: 'content', blind: 'aira', me: 'hq', cap: 'hq' };
   var SYS_DEFAULT = ['crm', 'aira', 'content', 'hq'];
   var FOR_YOU = {
@@ -216,6 +216,13 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     return out;
   }
   function reasonLine(c) {
+    var mine = SYS[c.k] && SYS[c.k].mine;
+    if (mine) {
+      if (c.why === 'area') return 'You said ' + areaName(c.ref) + ' eats most of your week. Here\'s how I handle that in my business:';
+      if (c.why === 'driver') return 'You said ' + areaName(c.ref) + ' drives your revenue. Here\'s how I run that in my business:';
+      if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s how I handle that in my business:';
+      return 'Here\'s a system I run my own business on:';
+    }
     if (c.why === 'area') return 'You said ' + areaName(c.ref) + ' eats most of your week. Here\'s how we handle that at Mindvalley:';
     if (c.why === 'driver') return 'You said ' + areaName(c.ref) + ' drives your revenue. Here\'s how we make it work harder at Mindvalley:';
     if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s how we catch that at Mindvalley:';
@@ -224,14 +231,14 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   window.__AIS_pickSystems = pickSystems;
   function sysScreen(slot) {
     var c = pickSystems(st)[slot], k = c.k, x = SYS[k];
-    x = { name: x.name, img: x.img, alt: x.alt, cap: x.cap, chat: x.chat, does: x.does, impact: x.impact, h: reasonLine(c), next: SLOT_NEXT[slot], you: FOR_YOU_REF[c.ref] || FOR_YOU[k] };
+    x = { mine: x.mine, name: x.name, img: x.img, alt: x.alt, cap: x.cap, chat: x.chat, does: x.does, impact: x.impact, h: reasonLine(c), next: SLOT_NEXT[slot], you: FOR_YOU_REF[c.ref] || FOR_YOU[k] };
     var visual = x.chat
       ? '<div class="chatdemo" aria-label="How it works: an example conversation"><p class="chat-l">How it works</p>' +
         '<div class="bub ai">You need a creative refresh. Should I publish the new ads?</div>' +
         '<div class="bub ai">We should test a new price. Should I run the test?</div>' +
         '<div class="bub me">Yes.</div></div>'
       : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
-    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">Built at Mindvalley</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
+    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">' + (x.mine ? 'My system' : 'Built at Mindvalley') + '</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
       '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
       '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
       '<div class="foryou"><span>What this could look like for you</span><p>' + esc(x.you) + '</p></div>' +
@@ -334,8 +341,10 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     gateShownAt = Date.now();
     var head, mid, gateLine;
     if (consumer) {
-      head = x.s.band.line; mid = '';
-      gateLine = 'Enter your email to get your personal AI plan: the 3 things I\'d set up first in your shoes, and how to do them.';
+      head = A.bandLine(x.s, x.a, true);
+      mid = '<section class="cplan"><p class="kick2">Your personal AI plan</p><h2>3 things I\'d set up first in your shoes</h2><div class="leave">' +
+        A.consumerTips(x.a.goal).map(function (t, i) { return '<div><b>Step ' + (i + 1) + '</b>' + esc(t) + '</div>'; }).join('') + '</div></section>';
+      gateLine = 'Want this plan in your inbox, with the tools I use to do it? Leave your email. It is optional.';
     } else {
       head = A.headline(x.a, x.s);
       mid = subsHtml(x.s) + '<p class="payoff">Your lowest score is <b>' + x.s.lowest.name + '</b>. That\'s your biggest lever.</p>' +
@@ -350,13 +359,14 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     show('<p class="qmeta" style="margin-top:0"><span>Your AI Profit Score</span><button type="button" class="back" id="back">← Change my answers</button></p>' +
       '<div class="big100"><b>' + x.n + '</b><span>/ 100</span></div><span class="sband">' + esc(x.bandName) + '</span>' + ladderHtml(x.bandName) +
       '<p class="payoff">' + esc(head) + '</p>' + mid +
-      '<div class="gate"><h2>' + (consumer ? 'Get your personal AI plan' : 'Get your full report') + '</h2><p class="sub">' + gateLine + '</p>' +
+      '<div class="gate"><h2>' + (consumer ? 'Save your plan' : 'Get your full report') + '</h2><p class="sub">' + gateLine + '</p>' +
       '<form id="gate" novalidate>' +
       '<label for="fn">First name<input id="fn" name="first_name" autocomplete="given-name" required></label>' +
       '<label for="em">Email<input id="em" name="email" type="email" autocomplete="email" inputmode="email" required></label>' +
       '<div class="hp" aria-hidden="true"><label for="cw">Company website<input id="cw" name="company_url" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="err" id="err" role="alert"></p>' +
-      '<button class="btn" type="submit" id="go" style="margin-top:0">Show my full report</button>' +
+      '<button class="btn" type="submit" id="go" style="margin-top:0">' + (consumer ? 'Email me my plan' : 'Show my full report') + '</button>' +
+      (consumer ? '<a class="skip nogate" id="nogate" href="/ai-score/report/?d=' + A.encode(x.a) + '">Skip, show me my next step</a>' : '') +
       '<p class="fine">By continuing you agree to receive my marketing emails. Unsubscribe anytime.<br>Your answers are stored to improve this score. If you don\'t leave your email, they stay anonymous.</p>' +
       '</form></div>');
     document.getElementById('back').addEventListener('click', function () { prevQuestion(); });
@@ -377,6 +387,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
     /* The typed note stays out of the link (privacy); the report reads it from this session only. */
     var linkA = {}; for (var lk in x.a) { if (lk !== 'note') linkA[lk] = x.a[lk]; }
+    if (x.m && x.m.noteArea) linkA.na = x.m.noteArea;
     var qs = 'd=' + A.encode(linkA);
     /* Report email (marisha-email-api): the report URL rebuilds the report from ?d= alone (no personal data). */
     var isCall = x.seg === 'priority' || x.seg === 'call';

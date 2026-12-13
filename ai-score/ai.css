@@ -247,3 +247,14 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .systile span{font-size:14px;line-height:1.4;color:var(--soft)}
 @media (min-width:700px){.systiles{grid-template-columns:1fr 1fr 1fr}.systile{grid-template-columns:1fr}.systile img{grid-row:auto;width:100%;height:auto;aspect-ratio:16/10}}
 .opt .typ{display:block;font-size:12px;font-weight:700;color:var(--wine);margin-top:3px}
+
+/* Panel fixes: own-system tag, mid-report call buttons, plan before the email ask */
+.systile .mine{display:inline-block;margin-left:6px;font:800 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--hl);color:var(--ink);padding:4px 6px;border-radius:4px;font-style:normal;vertical-align:2px}
+.midcta{margin-top:20px}
+.cal-link a{font-weight:700;color:var(--ink)}
+.sysstrip{margin-top:24px}
+.cplan{margin:18px 0 6px}
+.cplan h2{margin-top:6px}
+.cplan .leave{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.cplan .leave div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.45}
+.cplan .leave b{display:block}

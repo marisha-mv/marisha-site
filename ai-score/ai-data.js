@@ -17,10 +17,10 @@ window.AIS = (function () {
   /* The 7 areas of a business. auto = share of the hours AI can realistically carry (conservative defaults). */
   var AREAS = [
     { id: 'a1', name: 'Content & marketing', short: 'Content', hint: 'posts, emails, ads, creative', auto: 0.40, lift: [0.01, 0.03] },
-    { id: 'a2', name: 'Sales & follow-up', short: 'Sales', hint: 'leads, DMs, calls, proposals', auto: 0.35, lift: [0.02, 0.05] },
-    { id: 'a3', name: 'Customer support & community', short: 'Support', hint: 'questions, tickets, members', auto: 0.45, lift: [0.01, 0.03] },
-    { id: 'a4', name: 'Delivery & client work', short: 'Delivery', hint: 'coaching, fulfilment, onboarding', auto: 0.20, lift: [0.01, 0.03] },
-    { id: 'a5', name: 'Ops, admin & reporting', short: 'Ops & admin', hint: 'CRM updates, data, meetings, dashboards', auto: 0.55, lift: [0, 0] },
+    { id: 'a2', name: 'Sales & follow-up', short: 'Sales', hint: 'leads, DMs, calls, proposals, quotes', auto: 0.35, lift: [0.02, 0.05] },
+    { id: 'a3', name: 'Customer support & community', short: 'Support', hint: 'questions, tickets, members, returns', auto: 0.45, lift: [0.01, 0.03] },
+    { id: 'a4', name: 'Delivery & client work', short: 'Delivery', hint: 'coaching, fulfilment, onboarding, orders, shipping', auto: 0.20, lift: [0.01, 0.03] },
+    { id: 'a5', name: 'Ops, admin & reporting', short: 'Ops & admin', hint: 'CRM updates, data, inventory, meetings, dashboards', auto: 0.55, lift: [0, 0] },
     { id: 'a6', name: 'Finance, hiring & HR', short: 'Finance & HR', hint: 'invoices, payroll, hiring', auto: 0.35, lift: [0, 0] },
     { id: 'a7', name: 'Product & building', short: 'Product', hint: 'courses, apps, offers', auto: 0.15, lift: [0, 0] }
   ];
@@ -60,6 +60,8 @@ window.AIS = (function () {
   /* Business questions, in order, grouped into 6 sections. type: one | many | hours | text */
   var SECTIONS = ['About your business', 'Your AI today', 'Where your hours go', 'Where your money comes from', 'How ready you are'];
   var Q = [
+    { id: 'role', sec: 0, type: 'one', ask: 'Is it your business?', opts: [
+      { id: 'owner', label: 'Yes, I own or run it' }, { id: 'employee', label: 'I work in a business (not the owner)' }] },
     { id: 'target', sec: 0, type: 'one', ask: 'Where do you want revenue to be in 12 months?', opts: [
       { id: 'same', label: 'The same, with less work' }, { id: 'p25', label: 'Up about 25%' }, { id: 'x2', label: 'Double' }, { id: 'x3', label: 'Three times or more' }] },
     { id: 'ladder', sec: 1, type: 'one', ask: 'How do you use AI today?', help: 'Pick the one closest to you.', opts: [
@@ -114,11 +116,11 @@ window.AIS = (function () {
     a4: { name: 'Client onboarding and delivery copilot', does: 'Onboards each client, remembers their context, and prepares your sessions so delivery takes less of you.',
       mv: 'At Mindvalley we built a companion that remembers each member and turns the content library into a personal coaching relationship.', img: '', imgAlt: '' },
     a5: { name: 'Founder dashboard and reporting agent', does: 'Pulls your numbers into one weekly brief, says what changed and why, and flags what needs you.',
-      mv: 'At Mindvalley our team uses AI analysts you can ask in plain English, which read the data and say what changed, why, and where to move the money.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'Agent HQ mission control' },
+      mv: 'At Mindvalley our team uses AI analysts you can ask in plain English, which read the data and say what changed, why, and where to move the money.', img: '', imgAlt: '' },
     a6: { name: 'Finance and hiring ops agent', does: 'Handles invoices, payouts, hiring admin and the follow-ups that eat your week.',
-      mv: 'At Mindvalley we built Affiliate OS, which runs authors as an affiliate channel with one link each and AI-written hooks in every author\'s voice.', img: '/img/ai-proof/affiliate-os.jpg', imgAlt: 'Affiliate OS' },
+      mv: 'At Mindvalley an AI profit analyst reads the money side every day: what came in, what it cost after refunds, and which fix is worth the most.', img: '', imgAlt: '' },
     a7: { name: 'Product builder', does: 'Builds internal apps, funnels and tests for you, so ideas ship in days, not months.',
-      mv: 'In my business, a fleet of AI agents builds and tests pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'Agent HQ mission control' }
+      mv: 'A fleet of AI agents builds and tests my pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'My Agent HQ', mine: true }
   };
 
   var QUADS = {
@@ -134,6 +136,43 @@ window.AIS = (function () {
     { min: 56, max: 75, name: 'Systemised', line: 'You have real workflows, but they are not yet pointed at the money.' },
     { min: 76, max: 100, name: 'Leveraged', line: 'AI runs revenue-critical work. Now it is about scaling it.' }
   ];
+
+  /* Band line that never contradicts the headline. Daily AI users are not told AI is a search box. */
+  var PERSONAL_LINES = {
+    Busy: 'AI is a search box for you right now. Here is how to make it do real work for you.',
+    Helpful: 'AI saves you minutes. Here is how to make it save you hours.',
+    Systemised: 'You have real habits with AI. Now point them at what matters most to you.',
+    Leveraged: 'AI already does real work for you. Now it is about going further.'
+  };
+  function bandLine(sc, a, personal) {
+    var name = sc.band.name;
+    if (personal) return PERSONAL_LINES[name] || sc.band.line;
+    var heavy = ['l2', 'l3', 'l4', 'l5'].indexOf((a && a.ladder) || 'l0') >= 0;
+    if (name === 'Busy' && heavy) return 'You use AI a lot. None of it is pointed at the money yet.';
+    if (name === 'Helpful' && heavy) return 'You use AI every day, but it saves minutes, not money.';
+    return sc.band.line;
+  }
+
+  /* The typed note: map their own words to an area so their #1 pain can lead the plan. */
+  var NOTE_KEYS = {
+    a1: ['content', 'post', 'posts', 'newsletter', 'ads', 'ad copy', 'creative', 'video', 'social', 'instagram', 'linkedin', 'blog', 'copywriting', 'captions'],
+    a2: ['lead', 'leads', 'sales', 'follow up', 'follow-up', 'followup', 'dm', 'dms', 'proposal', 'proposals', 'outreach', 'prospect', 'pipeline', 'quotes'],
+    a3: ['support', 'ticket', 'tickets', 'customer question', 'customer questions', 'inbox', 'community', 'members', 'reply', 'replies', 'returns', 'refunds'],
+    a4: ['onboarding', 'onboard', 'client work', 'delivery', 'fulfilment', 'fulfillment', 'coaching', 'sessions', 'orders', 'shipping'],
+    a5: ['report', 'reports', 'reporting', 'dashboard', 'dashboards', 'data', 'admin', 'meetings', 'meeting notes', 'scheduling', 'calendar', 'spreadsheet', 'spreadsheets', 'inventory'],
+    a6: ['invoice', 'invoices', 'invoicing', 'payroll', 'bookkeeping', 'accounting', 'finance', 'hiring', 'recruiting', 'hr', 'expenses'],
+    a7: ['product', 'course', 'courses', 'app', 'apps', 'website', 'funnel', 'landing page']
+  };
+  function noteArea(note) {
+    var t = ' ' + String(note || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    if (t.trim().length < 3) return '';
+    var best = '', bestN = 0;
+    AREAS.forEach(function (ar) {
+      var n = 0; (NOTE_KEYS[ar.id] || []).forEach(function (k) { if (t.indexOf(' ' + k + ' ') >= 0) n++; });
+      if (n > bestN) { best = ar.id; bestN = n; }
+    });
+    return best;
+  }
 
   function band(id) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i].id === id) return BANDS[i]; return null; }
   function qById(id) { for (var i = 0; i < Q.length; i++) if (Q[i].id === id) return Q[i]; return null; }
@@ -204,8 +243,14 @@ window.AIS = (function () {
     var ranked = m.rows.slice().sort(function (x, y) { return y.rank - x.rank; });
     var top = ranked.filter(function (r) { return r.quad !== 'leave' && (r.hours > 0 || r.moneyHigh); }).slice(0, 3);
     if (top.length < 3) ranked.forEach(function (r) { if (top.length < 3 && top.indexOf(r) < 0 && (r.hours > 0 || r.money > 0)) top.push(r); });
+    /* na: the area id only (never the typed words), carried in the report link so the emailed report ranks the same way. */
+    var na = noteArea(a.note) || (/^a[1-7]$/.test(a.na || '') ? a.na : ''), noteRow = null;
+    if (na) {
+      noteRow = m.rows.filter(function (r) { return r.id === na; })[0] || null;
+      if (noteRow) { top = top.filter(function (r) { return r !== noteRow; }); top.unshift(noteRow); top = top.slice(0, 3); noteRow.fromNote = true; }
+    }
     var leave = m.rows.filter(function (r) { return r.quad === 'leave' && top.indexOf(r) < 0; });
-    return { matrix: m, rate: rate, founderRate: frate, mult: mult, timeCons: tc, timeLikely: tl, hoursBack: Math.round(hb * 10) / 10, upLow: upLow, upHigh: upHigh, top: top, leave: leave, revMid: revMid };
+    return { noteArea: na, matrix: m, rate: rate, founderRate: frate, mult: mult, timeCons: tc, timeLikely: tl, hoursBack: Math.round(hb * 10) / 10, upLow: upLow, upHigh: upHigh, top: top, leave: leave, revMid: revMid };
   }
 
   /* The AI Profit Score: Usage, Impact, Focus, Readiness, 25 points each. */
@@ -240,7 +285,7 @@ window.AIS = (function () {
   /* Who sees which next step. Every $1M+ founder gets the call as the main button, whatever they picked. */
   function segment(a) {
     if (a.band === CONSUMER) return 'consumer';
-    if (a.role === 'employee') return 'consumer';
+    if (a.role === 'employee') return 'employee';
     var b = a.band;
     if (b === 'r1') return 'small';
     if (b === 'r4' || b === 'r5') return (a.urgency === 'd30' || a.urgency === 'quarter') ? 'priority' : 'call';
@@ -255,6 +300,14 @@ window.AIS = (function () {
     if (email) q += '&email=' + encodeURIComponent(email);
     return CALENDLY + '?' + q;
   }
+
+  var CONSUMER_TIPS = {
+    job: ['Pick the one task you repeat every week and write down the steps.', 'Turn those steps into a saved Claude project with examples of good work.', 'Use it every time, and improve the instructions when it gets something wrong.'],
+    side: ['Write down who you help and what you sell in one paragraph.', 'Use Claude to draft your first offer page and 10 posts from that paragraph.', 'Spend your saved time talking to real customers.'],
+    life: ['List the admin you hate most: bills, bookings, emails.', 'Set up one saved prompt for each, with your own examples.', 'Review it once a week and keep what works.'],
+    learn: ['Pick one skill to learn this month.', 'Ask Claude to build you a 4-week plan with weekly projects.', 'Share what you make. Feedback is the fastest teacher.']
+  };
+  function consumerTips(goal) { return CONSUMER_TIPS[goal] || ['Pick one task you repeat every week.', 'Write down the steps and turn them into a saved prompt.', 'Use it every time and improve it as you go.']; }
 
   var OBJECTIONS = {
     what: "You don't need to know what to build. That's what your matrix is for: start with the system in the top box, and leave the rest.",
@@ -281,5 +334,5 @@ window.AIS = (function () {
   return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, REP: REP, COST: COST, hourlyAsked: hourlyAsked, typicalCost: typicalCost, SPLIT: SPLIT, AI_SHARE: AI_SHARE, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
     SYSTEMS: SYSTEMS, QUADS: QUADS, SCORE_BANDS: SCORE_BANDS, OBJECTIONS: OBJECTIONS, CALENDLY: CALENDLY,
     band: band, qById: qById, opt: opt, matrix: matrix, money: money, score: score, consumerScore: consumerScore, headline: headline,
-    segment: segment, calendlyUrl: calendlyUrl, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };
+    segment: segment, calendlyUrl: calendlyUrl, bandLine: bandLine, noteArea: noteArea, consumerTips: consumerTips, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };
 })();
