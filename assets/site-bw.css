@@ -109,3 +109,6 @@ em,.i{color:inherit}
 .dark :focus-visible{outline-color:#FFFFFF}
 /* selection */
 ::selection{background:#0A0A0A;color:#FFFFFF}
+
+/* hero name is a title: bold too */
+.name,.name i,.name em{font-weight:700}
