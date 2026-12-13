@@ -104,3 +104,16 @@ a.tile:hover,a.tile:focus-visible{border-color:#0A0A0A}
 /* Titles bold (Marisha, 13 Dec 2026) */
 body.lib .lh h1,body.lib .feat h2,body.lib .tile strong,body.lib .news h2,body.lib .work h2,body.lib .row-head strong,body.lib h2.lib-sec,body.lib .lh-proof dt,body.lib .mb h2,body.lib .mb strong,body.lib .mb-body strong{font-weight:700}
 body.lib .lh h1 em,body.lib .lh h1 i,body.lib .feat h2 em,body.lib .news h2 em,body.lib .work h2 em,body.lib h2.lib-sec em,body.lib .mb h2 em{font-weight:700}
+
+/* Trimmed /social (13 Dec 2026): slim newsletter row + collapsed speaking section */
+body.lib .news.news-slim{padding:16px 16px 14px;margin-top:22px}
+body.lib .news-slim-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+body.lib .news-slim-h h2{font-size:22px;margin:0;line-height:1.1}
+body.lib .news-slim .capture{margin-top:12px}
+body.lib .news-slim .news-row .btn{min-height:50px}
+body.lib details.speak-more{margin-top:30px;border-top:1px solid #0A0A0A}
+body.lib details.speak-more>summary{list-style:none;cursor:pointer;margin:18px 0 6px}
+body.lib details.speak-more>summary::-webkit-details-marker{display:none}
+body.lib details.speak-more>summary::after{content:"+";position:absolute;right:0;bottom:6px;font:400 28px/1 Inter,system-ui,sans-serif;color:#0A0A0A}
+body.lib details.speak-more[open]>summary::after{content:"\2212"}
+body.lib details.speak-more>summary:focus-visible{outline:2px solid #0A0A0A;outline-offset:4px}
