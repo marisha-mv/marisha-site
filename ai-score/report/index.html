@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ai-score/ai.css?v=6">
+<link rel="stylesheet" href="/ai-score/ai.css?v=7">
 <style>
 .sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,5.6vw,32px)}
@@ -65,7 +65,7 @@ details ul{padding-left:18px;margin:6px 0 0}
 <header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
-<script src="/ai-score/ai-data.js?v=6"></script>
+<script src="/ai-score/ai-data.js?v=7"></script>
 <script>
 /* Switch to true and set VIDEO_SRC when the AI education video is ready. */
 var VIDEO_READY = false, VIDEO_SRC = "";
@@ -191,9 +191,8 @@ var VIDEO_READY = false, VIDEO_SRC = "";
     '<section class="sec"><p class="kick2">What it\'s worth</p><h2>Your team spends about ' + m.hoursBack + ' hours a week on work AI could carry.</h2>' +
     '<div class="stat"><b>' + M(m.timeCons) + ' to ' + M(m.timeLikely) + ' a year</b><span>of team time, from your own hours and hourly cost.</span></div>' +
     (m.upHigh > 0 ? '<div class="stat"><b>' + M(m.upLow) + ' to ' + M(m.upHigh) + ' a year</b><span>illustrative revenue upside in the areas that drive your money. Not a forecast, and kept separate from the time figure.</span></div>' : '') +
-    '<details><summary>Show the maths</summary><p>Time: for each area, hours a week × the share AI can realistically carry × hourly cost × 48 weeks. The low figure is 60% of that.</p>' +
-    '<p>Hourly cost used: $' + m.rate + (d.cost === 'cns' ? ' (a default for your size, since you weren\'t sure)' : '') + '. For the area that eats most of your own time, I use your founder rate of $' + m.founderRate + ' an hour (your revenue band ÷ 50 hours × 48 weeks, between $150 and $1,500), and add 30% to its hours.</p>' +
-    '<p>Share AI can carry: ops and admin 55%, support 45%, content 40%, sales follow-up 35%, finance and HR 35%, delivery 20%, product 15%.</p>' +
+    '<details><summary>Show the maths</summary><p>Time: the repetitive hours you picked (' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || {}).label || 'Not sure') + ' a week, so I use ' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || { mid: 15 }).mid) + ' hours) split across the areas you said eat your week (50%, 30%, 20% in the order you picked them) × half of it, the share AI can realistically carry × hourly cost × 48 weeks. The low figure is 60% of that.</p>' +
+    '<p>Hourly cost used: $' + m.rate + ' an hour, a typical team cost for a business your size.</p>' +
     '<p>Revenue upside: only for areas that drive your money, using a conservative midpoint of your revenue band × a small lift (sales follow-up 2% to 5%, content and retention 1% to 3%), capped at 10% of revenue in total.</p>' +
     '<p>This is capacity, not job cuts: the point is the same team doing more of the work that makes money.</p></details></section>' +
 

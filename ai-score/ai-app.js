@@ -4,7 +4,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
 (function () {
   var A = window.AIS, app = document.getElementById('app');
   var reduced = false; try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var st = { band: '', where: [], drivers: [], leaks: [], hours: {}, note: '', commit: '' };
+  var st = { band: '', where: [], areas: [], drivers: [], leaks: [], note: '', commit: '' };
   var consumer = false, reported = false, gateShownAt = 0;
   var utm = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k)) utm[k] = v.slice(0, 200); }); } catch (e) {}
   var sessionId = (function () { try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); })();
@@ -22,12 +22,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     }
     A.Q.forEach(function (q, i) {
       STEPS.push({ t: 'q', q: q });
-      if (q.id === 'who') STEPS.push({ t: 'stat' });
-      if (q.id === 'founder') { STEPS.push({ t: 'sys', k: 'content' }); STEPS.push({ t: 'matrix' }); }
-      if (q.id === 'drivers') STEPS.push({ t: 'sys', k: 'crm' });
-      if (q.id === 'leaks') STEPS.push({ t: 'sys', k: 'aira' });
-      if (q.id === 'docs') STEPS.push({ t: 'sys', k: 'hq' });
-      if (q.id === 'cost') STEPS.push({ t: 'auth' });
+      if (q.id === 'moved') STEPS.push({ t: 'stat' });
+      if (q.id === 'rep') { STEPS.push({ t: 'sys', slot: 0 }); STEPS.push({ t: 'matrix' }); }
+      if (q.id === 'drivers') STEPS.push({ t: 'sys', slot: 1 });
+      if (q.id === 'leaks') STEPS.push({ t: 'sys', slot: 2 });
+      if (q.id === 'docs') STEPS.push({ t: 'sys', slot: 3 });
     });
     STEPS.push({ t: 'loader' });
   }
@@ -40,7 +39,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     var s = STEPS[pos];
     if (!s) return result();
     if (s.t === 'q') return question(s.q);
-    if (s.t === 'sys') return sysScreen(s.k);
+    if (s.t === 'sys') return sysScreen(s.slot);
     if (s.t === 'stat') return statScreen();
     if (s.t === 'matrix') return matrixScreen();
     if (s.t === 'auth') return authScreen();
@@ -48,7 +47,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
   function firstQ() { for (var n = 0; n < STEPS.length; n++) if (STEPS[n].t === 'q') return n; return 0; }
   function meta(q) {
-    var label = consumer ? 'Your AI today' : 'Part ' + (q.sec + 1) + ' of 6 · <span class="layer">' + A.SECTIONS[q.sec] + '</span>';
+    var label = consumer ? 'Your AI today' : 'Part ' + (q.sec + 1) + ' of ' + A.SECTIONS.length + ' · <span class="layer">' + A.SECTIONS[q.sec] + '</span>';
     return '<div class="qmeta"><span>' + label + '</span><button type="button" class="back" id="back"' + (pos === firstQ() ? ' hidden' : '') + '>← Back</button></div>';
   }
   function wireBack() { var b = document.getElementById('back'); if (b) b.addEventListener('click', prevQuestion); }
@@ -64,7 +63,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     if (q.type === 'text') return text(q);
   }
   function one(q) {
-    var list = q.areaOpts ? areaOpts() : q.opts;
+    var list = q.areaOpts ? areaOpts() : (q.repOpts ? A.REP : q.opts);
     show(progress() + meta(q) + '<h2 class="qtext" id="qh">' + esc(q.ask) + '</h2>' + (q.help ? '<p class="help">' + esc(q.help) + '</p>' : '') +
       '<div class="opts" role="group" aria-labelledby="qh">' + optionsHtml(list, st[q.id]) + '</div>');
     wireBack();
@@ -176,10 +175,50 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     hq: { name: 'Agent HQ', img: '/img/ai-proof/agent-hq-home.jpg', alt: 'Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
       h: 'Written-down work is work an agent can take over.',
       does: 'One AI agent for every project I run. I give direction, each agent recommends the next move and builds it after I approve.',
-      impact: 'When I give feedback once, every agent learns it, across every project.', next: 'Next: one last question about your team.' }
+      impact: 'When I give feedback once, every agent learns it, across every project.', next: 'Next: how you would like to fix it.' }
   };
-  function sysScreen(k) {
-    var x = SYS[k];
+  /* Which Mindvalley system to show is driven by their answers, never by position.
+     Every one of the 7 areas maps to one of the 4 systems; leaks map too. Never repeats a system. */
+  var AREA_SYS = { a1: 'content', a2: 'crm', a3: 'crm', a4: 'hq', a5: 'aira', a6: 'aira', a7: 'hq' };
+  var LEAK_SYS = { cold: 'crm', conv: 'crm', churn: 'crm', content: 'content', blind: 'aira', me: 'hq', cap: 'hq' };
+  var SYS_DEFAULT = ['crm', 'aira', 'content', 'hq'];
+  var FOR_YOU = {
+    crm: 'An AI follow-up system that reads each lead\'s behaviour and sends the next message for them, so no lead goes cold.',
+    content: 'A content engine that drafts posts and emails in your voice and only ships what tests well.',
+    aira: 'An analyst that checks your numbers every morning and tells you the one thing to fix today.',
+    hq: 'An agent for each workflow that runs it, reports back and learns from your feedback.'
+  };
+  var SLOT_NEXT = ['Next: my framework for where AI belongs.', 'Next: where revenue is leaking.', 'Next: how ready you are to build.', 'Next: how you would like to fix it.'];
+  function areaName(id) { for (var i = 0; i < A.AREAS.length; i++) if (A.AREAS[i].id === id) return A.AREAS[i].name.toLowerCase(); return ''; }
+  function leakLabel(id) { for (var i = 0; i < A.LEAKS.length; i++) if (A.LEAKS[i].id === id) return A.LEAKS[i].label; return ''; }
+  function pickSystems(a) {
+    var shown = [], out = [];
+    function cands(slot) {
+      var areas = (a.areas || []).map(function (x) { return { k: AREA_SYS[x], why: 'area', ref: x }; });
+      var drv = (a.drivers || []).map(function (x) { return { k: AREA_SYS[x], why: 'driver', ref: x }; });
+      var lk = (a.leaks || []).map(function (x) { return { k: LEAK_SYS[x], why: 'leak', ref: x }; });
+      if (slot === 0) return areas;
+      if (slot === 1) return drv.concat(areas);
+      if (slot === 2) return lk.concat(drv, areas);
+      return areas.concat(drv, lk);
+    }
+    for (var slot = 0; slot < 4; slot++) {
+      var c = cands(slot).filter(function (x) { return x.k && shown.indexOf(x.k) < 0; })[0];
+      if (!c) { var d = SYS_DEFAULT.filter(function (k) { return shown.indexOf(k) < 0; })[0]; c = { k: d, why: 'other', ref: '' }; }
+      shown.push(c.k); out.push(c);
+    }
+    return out;
+  }
+  function reasonLine(c) {
+    if (c.why === 'area') return 'You said ' + areaName(c.ref) + ' eats most of your week. Here\'s how we handle that at Mindvalley:';
+    if (c.why === 'driver') return 'You said ' + areaName(c.ref) + ' drives your revenue. Here\'s how we make it work harder at Mindvalley:';
+    if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s how we catch that at Mindvalley:';
+    return 'Here\'s another system we run Mindvalley on:';
+  }
+  window.__AIS_pickSystems = pickSystems;
+  function sysScreen(slot) {
+    var c = pickSystems(st)[slot], k = c.k, x = SYS[k];
+    x = { name: x.name, img: x.img, alt: x.alt, cap: x.cap, chat: x.chat, does: x.does, impact: x.impact, h: reasonLine(c), next: SLOT_NEXT[slot], you: FOR_YOU[k] };
     var visual = x.chat
       ? '<div class="chatdemo" aria-label="How it works: an example conversation"><p class="chat-l">How it works</p>' +
         '<div class="bub ai">You need a creative refresh. Should I publish the new ads?</div>' +
@@ -187,9 +226,10 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
         '<div class="bub me">Yes.</div>' +
         '<p class="chat-after">It runs the test and tells you when the result is in.</p></div>'
       : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
-    show(progress() + '<div class="proofscr sys"><p class="kick">Built at Mindvalley</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
+    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">Built at Mindvalley</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
       '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
       '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
+      '<div class="foryou"><span>What this could look like for you</span><p>' + esc(x.you) + '</p></div>' +
       '<p class="sub">' + esc(x.next) + '</p>' +
       '<button type="button" class="btn" id="cont">Keep going</button></div>');
     cont();

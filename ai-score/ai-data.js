@@ -2,7 +2,7 @@
    Pure data + functions so the quiz page, the report page and the QA harness share one source of truth.
    Method notes (what each number means) are shown on the report under "How we worked this out". */
 window.AIS = (function () {
-  var VARIANT = 'ai_v1';
+  var VARIANT = 'ai_v2';
 
   /* Revenue bands. mid = conservative midpoint used only for the illustrative revenue-upside figure. */
   var BANDS = [
@@ -31,6 +31,16 @@ window.AIS = (function () {
     { id: 'h3', label: '9 to 15', mid: 12 }, { id: 'h4', label: '16 to 25', mid: 20 }, { id: 'h5', label: '26 to 40', mid: 33 }, { id: 'h6', label: '40+', mid: 45 }
   ];
 
+  /* Repetitive hours a week across the whole team (one easy tap). mid = midpoint used in the maths; Not sure = 15. */
+  var REP = [
+    { id: 'rp1', label: 'Under 10', mid: 5 }, { id: 'rp2', label: '10 to 25', mid: 17 }, { id: 'rp3', label: '25 to 50', mid: 37 },
+    { id: 'rp4', label: '50+', mid: 60 }, { id: 'rpns', label: 'Not sure', mid: 15 }
+  ];
+  /* How the repetitive hours are split across the areas they picked, in the order they picked them. */
+  var SPLIT = { 1: [1], 2: [0.6, 0.4], 3: [0.5, 0.3, 0.2] };
+  /* Share of repetitive work AI can realistically carry. Kept at half, on purpose conservative. */
+  var AI_SHARE = 0.5;
+
   var LEAKS = [
     { id: 'cold', label: 'Leads go cold, follow-up is slow', area: ['a2'] },
     { id: 'content', label: 'Not enough content to feed my channels', area: ['a1'] },
@@ -42,16 +52,8 @@ window.AIS = (function () {
   ];
 
   /* Business questions, in order, grouped into 6 sections. type: one | many | hours | text */
-  var SECTIONS = ['About your business', 'Your AI today', 'Where your hours go', 'Where your money comes from', 'How ready you are', 'What you want'];
+  var SECTIONS = ['About your business', 'Your AI today', 'Where your hours go', 'Where your money comes from', 'How ready you are'];
   var Q = [
-    { id: 'role', sec: 0, type: 'one', ask: 'Which describes you best?', opts: [
-      { id: 'founder', label: 'Founder or CEO' }, { id: 'operator', label: 'Operator or exec at a company' },
-      { id: 'solo', label: 'Solo creator or coach' }, { id: 'employee', label: 'Employee exploring AI for my own work' }] },
-    { id: 'btype', sec: 0, type: 'one', ask: 'What kind of business is it?', opts: [
-      { id: 'coaching', label: 'Coaching or education' }, { id: 'agency', label: 'Agency or services' }, { id: 'ecom', label: 'E-commerce or DTC' },
-      { id: 'saas', label: 'SaaS or app' }, { id: 'creator', label: 'Creator or personal brand' }, { id: 'pro', label: 'Professional services' }, { id: 'other', label: 'Something else' }] },
-    { id: 'team', sec: 0, type: 'one', ask: 'How big is the team?', opts: [
-      { id: 't1', label: 'Just me' }, { id: 't2', label: '2 to 5' }, { id: 't3', label: '6 to 15' }, { id: 't4', label: '16 to 50' }, { id: 't5', label: '51 to 200' }, { id: 't6', label: '200+' }] },
     { id: 'target', sec: 0, type: 'one', ask: 'Where do you want revenue to be in 12 months?', opts: [
       { id: 'same', label: 'The same, with less work' }, { id: 'p25', label: 'Up about 25%' }, { id: 'x2', label: 'Double' }, { id: 'x3', label: 'Three times or more' }] },
     { id: 'ladder', sec: 1, type: 'one', ask: 'How do you use AI today?', help: 'Pick the one closest to you.', opts: [
@@ -62,30 +64,25 @@ window.AIS = (function () {
     { id: 'moved', sec: 1, type: 'one', ask: 'In the last 90 days, has AI moved a number in your business?', help: 'Be honest. This is the question that matters most.', opts: [
       { id: 'no', label: 'No', pts: 0 }, { id: 'feel', label: "I feel faster, but I can't measure it", pts: 6 },
       { id: 'time', label: 'It measurably saved time', pts: 15 }, { id: 'money', label: 'It moved revenue, conversion or cost', pts: 25 }] },
-    { id: 'who', sec: 1, type: 'one', ask: 'Who uses AI on your team?', opts: [
-      { id: 'me', label: 'Only me', adj: -3 }, { id: 'few', label: 'A few people', adj: 0 }, { id: 'most', label: 'Most of the team', adj: 0 }, { id: 'sop', label: "It's built into how we work", adj: 3 }] },
-    { id: 'hours', sec: 2, type: 'hours', ask: 'Roughly how many hours a week go into each area?', help: 'Your whole team, including you. A rough guess is fine.' },
-    { id: 'founder', sec: 2, type: 'one', ask: 'Which ONE area eats most of your own time?', areaOpts: true },
+    { id: 'areas', sec: 2, type: 'many', max: 3, ask: "Which areas eat most of your team's week?", help: 'Pick up to 3. Your whole team, including you.' },
+    { id: 'rep', sec: 2, type: 'one', ask: 'Roughly how many hours a week does your team spend on repetitive work?', help: 'The same tasks, done the same way, every week. A rough guess is fine.', repOpts: true },
     { id: 'drivers', sec: 3, type: 'many', max: 2, exact: 2, ask: 'Which 2 areas drive most of your revenue?', help: 'Pick 2.' },
     { id: 'leaks', sec: 3, type: 'many', max: 2, ask: 'Where is revenue leaking right now?', help: 'Pick up to 2.', leakOpts: true },
-    { id: 'docs', sec: 4, type: 'one', ask: 'For your most time-consuming area, could a smart new hire do it from what is written down today?', opts: [
+    { id: 'docs', sec: 4, type: 'one', ask: 'For the work that eats your week, could a smart new hire do it from what is written down today?', opts: [
       { id: 'head', label: "No, it's all in my head", pts: 5, mult: 0.6 }, { id: 'partly', label: 'Partly', pts: 12, mult: 0.8 },
       { id: 'sops', label: 'Yes, we have written steps', pts: 19, mult: 0.95 }, { id: 'sopsdata', label: 'Yes, steps plus examples and data in one place', pts: 25, mult: 1 }] },
-    { id: 'cost', sec: 4, type: 'one', ask: "What does an hour of your team's time cost, roughly?", help: 'Salary plus overheads. Not sure is fine, I will use a sensible default for your size.', opts: [
-      { id: 'c25', label: '$25', v: 25 }, { id: 'c50', label: '$50', v: 50 }, { id: 'c75', label: '$75', v: 75 }, { id: 'c100', label: '$100', v: 100 }, { id: 'c150', label: '$150+', v: 150 }, { id: 'cns', label: 'Not sure', v: 0 }] },
-    { id: 'obstacle', sec: 5, type: 'one', ask: "What's the biggest thing stopping you?", opts: [
-      { id: 'what', label: "I don't know what to build" }, { id: 'notime', label: 'No time to build it' }, { id: 'tried', label: "We tried, it didn't stick" },
-      { id: 'adopt', label: "My team won't use it" }, { id: 'data', label: 'Worried about data and security' }, { id: 'cost', label: 'Cost' }] },
-    { id: 'pref', sec: 5, type: 'one', ask: 'How would you like to solve it?', opts: [
+    { id: 'pref', sec: 4, type: 'one', ask: 'How would you like to solve it?', opts: [
       { id: 'teach', label: 'Teach me to build it myself' }, { id: 'with', label: 'Build it with me' }, { id: 'for', label: 'Build it for me' }] },
-    { id: 'urgency', sec: 5, type: 'one', ask: 'When do you want your first AI system live?', opts: [
+    { id: 'urgency', sec: 4, type: 'one', ask: 'When do you want your first AI system live?', opts: [
       { id: 'd30', label: 'In the next 30 days' }, { id: 'quarter', label: 'This quarter' }, { id: 'year', label: 'This year' }, { id: 'explore', label: 'Just exploring' }] },
-    { id: 'note', sec: 5, type: 'text', ask: 'If AI could take one thing off your plate tomorrow, what would it be?', help: 'Optional. Your own words.' }
+    { id: 'note', sec: 4, type: 'text', ask: 'If AI could take one thing off your plate tomorrow, what would it be?', help: 'Optional. Your own words.' }
   ];
+
+  var LADDER_OPTS = Q.filter(function (q) { return q.id === 'ladder'; })[0].opts;
 
   /* Short path for people who don't run a business yet (the "gentle consumer branch"). */
   var CQ = [
-    { id: 'ladder', type: 'one', ask: 'How do you use AI today?', help: 'Pick the one closest to you.', opts: Q[4].opts },
+    { id: 'ladder', type: 'one', ask: 'How do you use AI today?', help: 'Pick the one closest to you.', opts: LADDER_OPTS },
     { id: 'moved', type: 'one', ask: 'In the last 90 days, has AI made a real difference to your work or life?', opts: [
       { id: 'no', label: 'No', pts: 0 }, { id: 'feel', label: "I feel faster, but I can't measure it", pts: 6 },
       { id: 'time', label: 'It clearly saves me time', pts: 15 }, { id: 'money', label: 'It helped me earn or save money', pts: 25 }] },
@@ -132,27 +129,27 @@ window.AIS = (function () {
   function opt(q, id) { if (!q || !q.opts) return null; for (var i = 0; i < q.opts.length; i++) if (q.opts[i].id === id) return q.opts[i]; return null; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function scoreBand(n) { for (var i = 0; i < SCORE_BANDS.length; i++) if (n >= SCORE_BANDS[i].min && n <= SCORE_BANDS[i].max) return SCORE_BANDS[i]; return SCORE_BANDS[0]; }
+  function repMid(id) { for (var i = 0; i < REP.length; i++) if (REP[i].id === id) return REP[i].mid; return 15; }
   function hourMid(id) { for (var i = 0; i < HOURS.length; i++) if (HOURS[i].id === id) return HOURS[i].mid; return 0; }
   function leakById(id) { for (var i = 0; i < LEAKS.length; i++) if (LEAKS[i].id === id) return LEAKS[i]; return null; }
 
   /* The matrix: TIME and MONEY for every area. a = answers object. */
   function matrix(a) {
-    var hours = a.hours || {}, rows = [], total = 0;
+    var picked = (a.areas || []).slice(0, 3), split = SPLIT[picked.length] || [], repH = repMid(a.rep), rows = [], total = 0;
     AREAS.forEach(function (ar) {
-      var h = hourMid(hours[ar.id]); if (a.founder === ar.id) h = Math.round(h * 1.3 * 10) / 10;
-      rows.push({ id: ar.id, area: ar, hours: h }); total += h;
+      var k = picked.indexOf(ar.id), h = k >= 0 ? Math.round(repH * split[k] * 10) / 10 : 0;
+      rows.push({ id: ar.id, area: ar, hours: h, picked: k >= 0 }); total += h;
     });
-    var revFriendly = ['coaching', 'creator', 'ecom'].indexOf(a.btype) >= 0;
+    var top1 = picked[0] || '';
     rows.forEach(function (r) {
       var m = 0;
       if ((a.drivers || []).indexOf(r.id) >= 0) m += 3;
       (a.leaks || []).forEach(function (lid) {
         var lk = leakById(lid); if (!lk) return;
-        lk.area.forEach(function (x) { if (x === r.id || (x === 'founder' && a.founder === r.id)) m += 2; });
+        lk.area.forEach(function (x) { if (x === r.id || (x === 'founder' && top1 === r.id)) m += 2; });
       });
-      if ((r.id === 'a1' || r.id === 'a2') && revFriendly) m += 1;
       r.money = m;
-      r.timeHigh = r.hours >= Math.max(6, 0.15 * total) && r.hours > 0;
+      r.timeHigh = r.picked;
       r.moneyHigh = m >= 3;
       r.quad = r.timeHigh ? (r.moneyHigh ? 'build' : 'automate') : (r.moneyHigh ? 'smarter' : 'leave');
       r.usesAI = (a.where || []).indexOf(r.id) >= 0;
@@ -161,8 +158,8 @@ window.AIS = (function () {
   }
 
   function hourly(a) {
-    var c = opt(qById('cost'), a.cost), b = band(a.band);
-    return c && c.v ? c.v : (b ? b.cost : 50);
+    var b = band(a.band);
+    return b ? b.cost : 50;
   }
   function founderRate(a) {
     var b = band(a.band); if (!b) return 150;
@@ -174,13 +171,13 @@ window.AIS = (function () {
     var m = matrix(a), rate = hourly(a), frate = founderRate(a), b = band(a.band), revMid = b ? b.mid : 0;
     var docs = opt(qById('docs'), a.docs), mult = docs ? docs.mult : 0.6;
     m.rows.forEach(function (r) {
-      var rr = a.founder === r.id ? Math.max(rate, frate) : rate;
+      var rr = rate;
       r.rate = rr;
-      r.hoursBack = Math.round(r.hours * r.area.auto * 10) / 10;
-      r.timeLikely = Math.round(r.hours * r.area.auto * rr * 48);
+      r.hoursBack = Math.round(r.hours * AI_SHARE * 10) / 10;
+      r.timeLikely = Math.round(r.hours * AI_SHARE * rr * 48);
       r.timeCons = Math.round(r.timeLikely * 0.6);
       var lift = r.area.lift.slice();
-      if ((a.leaks || []).indexOf('me') >= 0 && a.founder === r.id && lift[1] < 0.04) lift = [0.02, 0.04];
+      if ((a.leaks || []).indexOf('me') >= 0 && (a.areas || [])[0] === r.id && lift[1] < 0.04) lift = [0.02, 0.04];
       r.upLow = r.moneyHigh ? Math.round(revMid * lift[0]) : 0;
       r.upHigh = r.moneyHigh ? Math.round(revMid * lift[1]) : 0;
       r.rank = (r.timeLikely + (r.upLow + r.upHigh) / 2) * mult + (r.quad === 'build' ? 1e9 : 0) - (r.quad === 'leave' ? 2e9 : 0);
@@ -190,17 +187,17 @@ window.AIS = (function () {
     var cap = revMid * 0.10;
     if (upHigh > cap && upHigh > 0) { var k = cap / upHigh; upHigh = Math.round(cap); upLow = Math.round(upLow * k); }
     var ranked = m.rows.slice().sort(function (x, y) { return y.rank - x.rank; });
-    var top = ranked.filter(function (r) { return r.quad !== 'leave' && r.hours > 0; }).slice(0, 3);
-    if (top.length < 3) ranked.forEach(function (r) { if (top.length < 3 && top.indexOf(r) < 0 && r.hours > 0) top.push(r); });
+    var top = ranked.filter(function (r) { return r.quad !== 'leave' && (r.hours > 0 || r.moneyHigh); }).slice(0, 3);
+    if (top.length < 3) ranked.forEach(function (r) { if (top.length < 3 && top.indexOf(r) < 0 && (r.hours > 0 || r.money > 0)) top.push(r); });
     var leave = m.rows.filter(function (r) { return r.quad === 'leave' && top.indexOf(r) < 0; });
     return { matrix: m, rate: rate, founderRate: frate, mult: mult, timeCons: tc, timeLikely: tl, hoursBack: Math.round(hb * 10) / 10, upLow: upLow, upHigh: upHigh, top: top, leave: leave, revMid: revMid };
   }
 
   /* The AI Profit Score: Usage, Impact, Focus, Readiness, 25 points each. */
   function score(a) {
-    var lad = opt(qById('ladder'), a.ladder), mov = opt(qById('moved'), a.moved), who = opt(qById('who'), a.who), docs = opt(qById('docs'), a.docs);
+    var lad = opt(qById('ladder'), a.ladder), mov = opt(qById('moved'), a.moved), docs = opt(qById('docs'), a.docs);
     var usage = lad ? lad.pts : 0;
-    var impact = clamp((mov ? mov.pts : 0) + (who ? who.adj : 0), 0, 25);
+    var impact = clamp(mov ? mov.pts : 0, 0, 25);
     var m = matrix(a), used = m.rows.filter(function (r) { return r.usesAI; });
     var focus = used.length ? Math.round(25 * used.filter(function (r) { return r.moneyHigh; }).length / used.length) : 0;
     var ready = docs ? docs.pts : 0;
@@ -265,7 +262,7 @@ window.AIS = (function () {
     return '$' + n;
   }
 
-  return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
+  return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, REP: REP, SPLIT: SPLIT, AI_SHARE: AI_SHARE, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
     SYSTEMS: SYSTEMS, QUADS: QUADS, SCORE_BANDS: SCORE_BANDS, OBJECTIONS: OBJECTIONS, CALENDLY: CALENDLY,
     band: band, qById: qById, opt: opt, matrix: matrix, money: money, score: score, consumerScore: consumerScore, headline: headline,
     segment: segment, calendlyUrl: calendlyUrl, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };

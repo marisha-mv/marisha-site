@@ -228,3 +228,7 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .bub.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
 .bub.me{align-self:flex-end;background:#111014;color:#fff;border-bottom-right-radius:4px;font-weight:700}
 .chatdemo .chat-after{margin:2px 0 0;font-size:14px;color:var(--soft)}
+
+.foryou{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.foryou span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.foryou p{margin:6px 0 0;font-weight:600;font-size:16px;line-height:1.4}
