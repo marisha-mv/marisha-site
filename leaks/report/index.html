@@ -181,14 +181,15 @@ details ul{margin-top:12px}
   var VIDEO_READY=false;
   var watchBtn=VIDEO_READY?'<a class="btn alt cta" data-route="watch" href="/watch/">Watch: how to find and fix your biggest leak (14 min)</a>':'';
   var route, ctaHtml;
-  if(qualified){
-    route='qualified';
-    ctaHtml='<h2>You\'re a fit for the Revenue Recovery Audit</h2><p class="sub">You\'re at the size where these leaks cost real money, and you want them fixed soon. Book a 15-minute call with me and I\'ll walk through your report with you. If I don\'t find at least $100,000 a year in the full audit, you don\'t pay.</p>'+
-      '<a class="btn cta" data-route="qualified" id="book" href="/apply/thank-you/?book=1">Book a 15-minute call with me</a>'+watchBtn;
-  } else if(bandO&&bandO.id!=='under_1m'){
-    route='other_1m';
-    ctaHtml='<h2>Want me to find the rest?</h2><p class="sub">The Revenue Recovery Audit finds every leak in your business, puts a dollar figure on each one, and ranks what to fix first'+(weakName?', starting with '+esc(weakName):'')+'. If I don\'t find at least $100,000 a year, you don\'t pay.</p>'+
-      '<a class="btn cta" data-route="other_1m" href="/apply/">See if the audit is a fit for you</a>'+watchBtn;
+  // $1M+ founders book straight away: we already know their size, leaks and contact details (Marisha, 13 Dec 2026).
+  var priority=!!(urgO&&(urgO.id==='this_month'||urgO.id==='this_quarter'));
+  var bookHref='/apply/thank-you/?book=1&utm_source=leak_scorecard&utm_campaign=weak-'+(w>=0?L.LAYER_IDS[w]:'none');
+  if(bandO&&bandO.id!=='under_1m'){
+    route=priority?'qualified_priority':'qualified';
+    ctaHtml='<h2>You\'re a fit for the Revenue Recovery Audit</h2><p class="sub">'+
+      (priority?'You\'re at the size where these leaks cost real money, and you want them fixed soon. ':'You\'re at the size where these leaks cost real money. ')+
+      'Book 15 minutes with me and I\'ll walk through your report with you, starting with '+(weakName?esc(weakName):'your biggest leak')+'. If I don\'t find at least $100,000 a year in the full audit, you don\'t pay.</p>'+
+      '<a class="btn cta" data-route="'+route+'" id="book" href="'+bookHref+'">Book 15 minutes with me</a>'+watchBtn;
   } else {
     route='under_1m';
     ctaHtml='<h2>At your stage, here\'s what will help most</h2><p class="sub">My Claude skills pack: 4 skills trained on 10 years of how I build funnels, for positioning, ads, your funnel and your copy. You tell Claude about your business and it walks you through fixing these leaks step by step. $19, one time.</p>'+
@@ -198,7 +199,8 @@ details ul{margin-top:12px}
 
   app.innerHTML=head+money+bars+leaks+trap+under+cta;
   var bk=document.getElementById('book');
-  if(bk) bk.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);}catch(e){}});
+  if(bk) bk.addEventListener('click',function(){try{if(saved.first_name)sessionStorage.setItem('rra_applicant_name',saved.first_name);if(saved.email)sessionStorage.setItem('rra_applicant_email',saved.email);
+    sessionStorage.setItem('leak_booking',JSON.stringify({weak:weakName||'',top:top.map(function(i){return L.Q[i].title;})}));}catch(e){}});
   ev('report_view',{score:n,weakest:weakName||'none',route:route});
   app.querySelectorAll('.cta').forEach(function(b){b.addEventListener('click',function(){ev('report_cta',{route:b.getAttribute('data-route'),weakest:weakName||'none'});});});
 })();

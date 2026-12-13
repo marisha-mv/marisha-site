@@ -40,6 +40,7 @@ omnisend.push(["track", "$pageViewed"]);
 <p class="cap cog">Application received</p><h1 class="d1" style="margin-top:22px">You're a fit. <em>Pick your time.</em></h1>
 <p class="lead" style="max-width:600px;margin:26px auto 0">From your answers, the audit could be a fit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
 </div>
+<div class="wrap" style="margin-top:40px"><div id="ty-leaks" hidden style="max-width:640px;margin:0 auto;border:1px solid var(--line,rgba(20,17,15,.14));padding:24px 26px;background:var(--paper,#FAF7F2)"><p class="cap cog">What we'll look at together</p><p id="ty-leaks-weak" style="margin-top:12px;font-size:18px"></p><ol id="ty-leaks-top" style="margin:12px 0 0;padding-left:20px;line-height:1.55"></ol><p style="margin-top:14px;color:var(--muted,#6b6560)">Your answers are saved, no need to repeat them.</p></div></div>
 <div class="wrap" style="margin-top:48px"><div class="form" style="padding:10px"><div id="ty-widget" style="min-width:280px;height:760px"></div></div>
 <p class="cro-inbox" style="margin-top:28px"><b>One thing to do now:</b> add <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> to your contacts, so your confirmation and anything I send before the call doesn't land in spam.</p>
 <div class="three" style="margin-top:64px"><div><span class="k">01</span><h3>Bring your numbers</h3><p>Revenue, cost per customer, and what customers buy after the first sale, if you have them. Rough is fine.</p></div><div><span class="k">02</span><h3>Have your business open</h3><p>Your website, your offer page and your main emails, so we can look at them together.</p></div><div><span class="k">03</span><h3>Ask anything</h3><p>I'll tell you honestly whether the audit is a fit, and how to secure a spot. No pressure either way.</p></div></div>
@@ -78,6 +79,21 @@ window.addEventListener('scroll',u,{passive:true});u();})();
   var url='https://calendly.com/weconquermedia/30min?hide_gdpr_banner=1&primary_color=9c5b33'+(name?'&name='+encodeURIComponent(name):'')+(email?'&email='+encodeURIComponent(email):'');
   var w=document.getElementById('ty-widget'); w.className='calendly-inline-widget'; w.setAttribute('data-url',url);
   var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
+  /* Arriving from the Leak Scorecard: show what we'll cover, from their saved answers (no personal data in the URL). */
+  if(q.get('utm_source')==='leak_scorecard'){
+    try{
+      var lb=JSON.parse(sessionStorage.getItem('leak_booking')||'null');
+      if(lb&&(lb.weak||(lb.top&&lb.top.length))){
+        var bx=document.getElementById('ty-leaks');
+        var wk=document.getElementById('ty-leaks-weak'), ol=document.getElementById('ty-leaks-top');
+        wk.textContent=lb.weak?('Your weakest layer: '+lb.weak+'.'):'Your top leaks from the scorecard:';
+        (lb.top||[]).slice(0,3).forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li);});
+        if(lb.weak&&lb.top&&lb.top.length){wk.textContent='Your weakest layer: '+lb.weak+'. Your top leaks:';}
+        bx.hidden=false;
+        var cap=book.querySelector('.cap');if(cap)cap.textContent='Your leak report is in';
+      }
+    }catch(e){}
+  }
   try{gtag('event','rra_booking_shown')}catch(e){}
   window.addEventListener('message',function(e){
     if(!e.data||e.data.event!=='calendly.event_scheduled') return;
