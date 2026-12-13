@@ -376,6 +376,15 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     var payload = { email: em, first_name: fn, magnet: 'newsletter', utm_source: 'ai_score', utm_medium: 'report', utm_campaign: 'band-' + x.bandName.toLowerCase(),
       utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
     var qs = 'd=' + A.encode(x.a);
+    /* Report email (marisha-email-api): the report URL rebuilds the report from ?d= alone (no personal data). */
+    var isCall = x.seg === 'priority' || x.seg === 'call';
+    payload.report_kind = 'ai';
+    payload.report_url = 'https://marishalakhiani.com/ai-score/report/?' + qs;
+    payload.qualified = isCall;
+    if (isCall) payload.booking_url = 'https://calendly.com/weconquermedia/15-min-ai-leverage-call-with-marisha-lakhiani?utm_source=ai_score&utm_medium=email&utm_campaign=band-' + x.bandName.toLowerCase();
+    payload.score = x.n;
+    payload.band = x.bandName;
+    if (x.m && x.m.top && x.m.top.length && A.SYSTEMS[x.m.top[0].id]) payload.top_system = String(A.SYSTEMS[x.m.top[0].id].name).slice(0, 90);
     var done = false;
     function nav() { if (done) return; done = true; location.href = '/ai-score/report/?' + qs; }
     ev('ai_email', { score: x.n, band: x.bandName, segment: x.seg });

@@ -258,6 +258,15 @@ var LEAKS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/
     var idx = function (list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return 9; };
     var qs = 'a=' + x.a + '&b=' + idx(L.BANDS, st.band) + '&k=' + idx(L.BELIEFS, st.belief) + '&t=' + idx(L.targetsFor(st.band), st.target) +
       '&f=' + idx(L.QUALS[1].opts, st.quals.preferred_fix) + '&u=' + idx(L.QUALS[2].opts, st.quals.urgency) + '&c=' + idx(L.COMMIT, st.commit);
+    /* Report email (marisha-email-api): the report URL rebuilds the report from its query string alone (no personal data). */
+    var ranked = L.rankedLeaks(x.a, x.s);
+    payload.report_kind = 'leaks';
+    payload.report_url = 'https://marishalakhiani.com/leaks/report/?' + qs;
+    payload.qualified = !!x.q;
+    if (x.q) payload.booking_url = 'https://calendly.com/weconquermedia/30min?utm_source=leak_scorecard&utm_medium=email&utm_campaign=weak-' + weak;
+    if (x.weak >= 0) payload.weakest_layer = L.LAYERS[x.weak];
+    payload.leaks_found = x.s.leaks;
+    if (ranked.length) payload.top_fix = String(L.Q[ranked[0]].fix || '').slice(0, 160);
     var done = false;
     function nav() { if (done) return; done = true; location.href = '/leaks/report/?' + qs; }
     ev('leaks_email', { score: x.n, weakest: weak, band: st.band, qualified: x.q });
