@@ -215,7 +215,7 @@
     h += '<div class="vhead"><span class="from">' + money(nowV) + '</span><span class="arr">→</span><span class="to">' + money(nextV) + '</span><span class="x">+' + money(nextV - nowV) + ' · ' + (nextV / nowV).toFixed(1) + '×</span></div>';
     h += '<div class="vbars"><div class="vrow"><small>Today</small><div class="vtrack"><div class="vseg grey" style="width:' + (nowV / maxV * 100).toFixed(1) + '%">' + money(nowV) + '</div></div></div>';
     h += '<div class="vrow"><small>With the new funnel</small><div class="vtrack">' + m.value.next.map(function (r, i) {
-      var v = r.price * r.share / 100; return '<div class="vseg ' + cols[Math.min(i, 5)] + '" style="width:' + (v / maxV * 100).toFixed(2) + '%" title="' + esc(r.item) + ': ' + money(v) + '">' + (v / maxV > .12 ? money(v) : '') + '</div>';
+      var v = r.price * r.share / 100; return '<div class="vseg ' + cols[Math.min(i, 5)] + '" style="width:' + (v / maxV * 100).toFixed(2) + '%" title="' + esc(r.item) + ': ' + money(v) + '">' + (v / maxV > (window.innerWidth < 600 ? .22 : .12) ? money(v) : '') + '</div>';
     }).join('') + '</div></div></div>';
     h += '<div class="vkey">' + m.value.next.map(function (r, i) { return '<span><i class="vseg ' + cols[Math.min(i, 5)] + '" style="padding:0;border:0"></i>' + esc(r.item) + ' · ' + money(r.price) + ' × ' + r.share + '%</span>'; }).join('') + '</div>';
     h += '<p class="note">' + esc(m.value.note) + '</p></section>';
