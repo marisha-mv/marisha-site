@@ -100,7 +100,7 @@
       ask: "How many emails did you send last week to people who haven't bought yet?",
       opts: [o('zero', '0', 'leak'), o('one', '1', 'partial'), o('two_three', '2 or 3', 'fixed'), o('four_plus', '4 or more', 'fixed')],
       cost: 'Your list is the cheapest audience you own. If you don\'t email it, it earns nothing.',
-      fix: 'Email your list every week: mostly useful, sometimes an offer.' },
+      fix: 'Email your list 2 or 3 times a week: mostly useful, sometimes an offer.' },
     { id: 'ltv_repeat_buyers', mirror: "You've already paid to win these customers. Selling to them again costs far less than finding new ones.", layer: 3,
       title: 'Few customers buy a second time, or you don\'t know', ptitle: 'Only some customers buy a second time',
       ask: "Of last year's customers, how many have bought from you a second time?",

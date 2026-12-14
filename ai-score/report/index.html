@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your AI Profit Score Report | Marisha Lakhiani</title>
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://marishalakhiani.com/ai-score/">
+<meta name="description" content="Your AI Profit Score report: where AI can make your business money, what it is worth, and the first system to build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -87,7 +89,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   /* The typed note is not in the link (privacy); in the same visit it comes from this session and can lead the plan. */
   if (!d.note && who.note) d.note = String(who.note).slice(0, 500);
   var M = A.moneyFmt;
-  /* Where they first came from (e.g. ig|playbook_keyword), carried to the booking link. */
+  /* Where they first came from (e.g. ig|agent_keyword), carried to the booking link. */
   var SRC = ''; try { SRC = (new URLSearchParams(location.search).get('src') || (who.utm ? A.srcTag(who.utm) : '')).slice(0, 120); } catch (e) {}
 
   function dial(n) {
@@ -187,11 +189,14 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       '<p class="err" id="kerr" role="alert"></p></div>';
     return '<div class="two">' + (builtFirst ? built + kit : kit + built) + '</div>';
   }
+  function founderMail() {
+    var link = location.href.split('#')[0];
+    return 'mailto:?subject=' + encodeURIComponent('Our AI Profit Score: ' + s.band.name) + '&body=' + encodeURIComponent('I took the AI Profit Score for our business. We scored ' + s.total + '/100 (' + s.band.name + '). It shows where AI could make us money and the first systems to build. Worth 5 minutes:\n\n' + link);
+  }
   function ctaHtml() {
     var call = A.calendlyUrl(s.band.name, who.first_name, who.email, SRC);
     if (seg === 'employee') {
-      var link = location.href.split('#')[0];
-      var mail = 'mailto:?subject=' + encodeURIComponent('Our AI Profit Score: ' + s.band.name) + '&body=' + encodeURIComponent('I took the AI Profit Score for our business. We scored ' + s.total + '/100 (' + s.band.name + '). It shows where AI could make us money and the first systems to build. Worth 5 minutes:\n\n' + link);
+      var mail = founderMail();
       return '<div class="cta" id="book"><p class="kick2">Your next step</p><h2>Send this to your founder.</h2>' +
         '<p class="sub">You said it\'s not your business, so the decision isn\'t yours alone. Share the report, then book the call together.</p>' +
         '<a class="btn cta-share" href="' + esc(mail) + '">Send this report to your founder</a>' +
@@ -220,7 +225,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   var isCallSeg = seg === 'priority' || seg === 'call';
   function midCta() {
     if (isCallSeg) return '<a class="btn midcta" href="#book">Book your 15-minute AI Leverage Call</a>';
-    if (seg === 'employee') return '<a class="btn midcta" href="#book">Send this report to your founder</a>';
+    if (seg === 'employee') return '<a class="btn midcta cta-share" href="' + esc(founderMail()) + '">Send this report to your founder</a>';
     return '';
   }
   var name = first ? esc(first) + ', y' : 'Y';
@@ -314,7 +319,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       '<div class="dial">' + dial(cs.total) + '<div class="dtxt"><b>' + cs.total + ' / 100 · ' + esc(cs.band.name) + '</b><span>' + esc(A.bandLine(cs, d, true)) + '</span></div></div>' + ladder(cs.band.name) +
       '<section class="sec"><p class="kick2">Your personal AI plan</p><h2>3 things I\'d set up first in your shoes</h2><div class="leave">' + tips.map(function (t, i) { return '<div><b>Step ' + (i + 1) + '</b>' + esc(t) + '</div>'; }).join('') + '</div></section>' +
       '<section class="sec"><div class="cta"><p class="kick2">Your next step</p><h2>Learn one new AI move a week.</h2><p class="sub">Every week I share what is actually working with AI in real businesses, in plain steps you can copy.</p>' +
-      '<a class="btn cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer#newsletter">Get my weekly newsletter</a></div></section>';
+      '<a class="btn cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer' + (SRC ? '&utm_content=' + encodeURIComponent(SRC) : '') + '#newsletter">Get my weekly newsletter</a></div></section>';
   }
 })();
 </script>

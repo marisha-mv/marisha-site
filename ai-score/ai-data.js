@@ -307,7 +307,7 @@ window.AIS = (function () {
   }
 
   var CALENDLY = 'https://calendly.com/weconquermedia/15-min-ai-leverage-call-with-marisha-lakhiani';
-  /* src = where they first came from (e.g. "ig|playbook_keyword"), carried so keyword attribution survives to the booking. */
+  /* src = where they first came from (e.g. "ig|agent_keyword"), carried so keyword attribution survives to the booking. */
   function calendlyUrl(scoreBandName, name, email, src, medium) {
     var q = 'utm_source=ai_score&utm_medium=' + encodeURIComponent(medium || 'report') + '&utm_campaign=' + encodeURIComponent(String(scoreBandName || '').toLowerCase());
     if (src) q += '&utm_content=' + encodeURIComponent(String(src).slice(0, 120));
@@ -315,7 +315,7 @@ window.AIS = (function () {
     if (email) q += '&email=' + encodeURIComponent(email);
     return CALENDLY + '?' + q;
   }
-  /* "source|campaign" from the arrival utm, e.g. "ig|playbook_keyword". */
+  /* "source|campaign" from the arrival utm, e.g. "ig|agent_keyword". */
   function srcTag(utm) {
     utm = utm || {};
     var a = String(utm.utm_source || 'direct').replace(/[|]/g, '').slice(0, 40), c = String(utm.utm_campaign || '').replace(/[|]/g, '').slice(0, 60);
