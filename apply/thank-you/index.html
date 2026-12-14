@@ -62,7 +62,7 @@ body.lk a{color:#111014}
 </head>
 <body><header class="top"><div class="wrap">
 <a class="mono" href="../../" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
-<nav aria-label="Main"><ul class="cap"><li><a href="../../apply/" aria-current=page>The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Website X-Ray</a></li><li><a href="../../blog/">Guides</a></li></ul></nav>
+<nav aria-label="Main"><ul class="cap"><li><a href="../../apply/" aria-current=page>The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Funnel Map</a></li><li><a href="../../blog/">Guides</a></li></ul></nav>
 </div></header>
 <main><section class="phead bone" id="ty-book" hidden><div class="wrap center">
 <p class="cap cog">Pick your time</p><h1 class="d1" style="margin-top:22px">You're a fit. <em>Pick your time.</em></h1>
@@ -81,9 +81,9 @@ body.lk a{color:#111014}
 <div class="three" style="margin-top:72px"><div><span class="k">01</span><h3>Within 2 business days</h3><p>I'll review your application and your funnel. If it's a fit, I'll send you a link to book a 15-minute call.</p></div><div><span class="k">02</span><h3>Your call (Tuesday or Thursday)</h3><p>We'll walk through your funnel together. You'll leave with two specific fixes, live on the call.</p></div><div><span class="k">03</span><h3>Audit and report in 7 days</h3><p>If we go ahead: a written report on every part of your funnel in 7 business days, plus a 90-minute walk-through.</p></div></div>
 </div></section>
 <section class="sec paper"><div class="wrap"><p class="cap cog">While you wait</p>
-<div class="topics" style="margin-top:28px;grid-template-columns:1fr 1fr"><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../leaks/"><span>Take the Leak Scorecard<small>About 6 minutes · see where your business is leaking</small></span></a></li></ul></div><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../audit/"><span>Website X-Ray<small>About 3 minutes · free</small></span></a></li></ul></div></div>
+<div class="topics" style="margin-top:28px;grid-template-columns:1fr 1fr"><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../leaks/"><span>Take the Leak Scorecard<small>About 6 minutes · see where your business is leaking</small></span></a></li></ul></div><div class="topic"><ul style="border-top:1px solid var(--ink)"><li><a href="../../audit/"><span>Map your funnel<small>2 minutes of answers · your funnel drawn on one page</small></span></a></li></ul></div></div>
 </div></section></main><footer class="foot"><div class="wrap">
-<div class="foot-links cap"><a class="mono" href="../../" style="text-transform:none">Marisha <i>Lakhiani</i></a><ul><li><a href="../../apply/">The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Website X-Ray</a></li><li><a href="../../blog/">Guides</a></li><li><a href="/skill-stack/">My Brain</a></li><li><a href="https://www.linkedin.com/in/marishahl/" rel="me noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/marishalakhiani/" rel="me noopener">Instagram</a></li></ul></div>
+<div class="foot-links cap"><a class="mono" href="../../" style="text-transform:none">Marisha <i>Lakhiani</i></a><ul><li><a href="../../apply/">The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Funnel Map</a></li><li><a href="../../blog/">Guides</a></li><li><a href="/skill-stack/">My Brain</a></li><li><a href="https://www.linkedin.com/in/marishahl/" rel="me noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/marishalakhiani/" rel="me noopener">Instagram</a></li></ul></div>
 <div class="foot-base"><small>© 2026 Marisha Lakhiani · Revenue Recovery Audit™</small></div>
 </div></footer>
 
@@ -108,6 +108,7 @@ window.addEventListener('scroll',u,{passive:true});u();})();
   if(fromLeaks){try{lb=JSON.parse(sessionStorage.getItem('leak_booking')||'null');}catch(e){lb=null;}}
   /* The Calendly event is 15 minutes (its link slug is just called 30min). Scorecard visitors carry their score and weakest layer into Calendly as UTM tags. */
   var utmq=fromLeaks?('&utm_source=leak_scorecard&utm_campaign='+encodeURIComponent(q.get('utm_campaign')||('weak-'+((lb&&lb.weak_id)||'none')))+(lb&&lb.score!=null?'&utm_content='+encodeURIComponent('score-'+lb.score+'|leaks-'+(lb.leaks!=null?lb.leaks:'')):'')):'';
+  if(!fromLeaks&&q.get('utm_source')==='funnel_map') utmq='&utm_source=funnel_map'; /* Funnel Map callers are tagged in Calendly too. */
   var url='https://calendly.com/weconquermedia/30min?hide_gdpr_banner=1&primary_color=9c5b33'+(name?'&name='+encodeURIComponent(name):'')+(email?'&email='+encodeURIComponent(email):'')+utmq;
   var w=document.getElementById('ty-widget'); w.className='calendly-inline-widget'; w.setAttribute('data-url',url);
   var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
