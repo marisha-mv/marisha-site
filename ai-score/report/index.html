@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ai-score/ai.css?v=9p">
+<link rel="stylesheet" href="/ai-score/ai.css?v=10a">
 <style>
 .sec{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(24px,5.6vw,32px)}
@@ -66,7 +66,7 @@ details ul{padding-left:18px;margin:6px 0 0}
 <header class="top"><span class="mono" aria-label="Marisha Lakhiani">M<i>L</i></span></header>
 <main id="app" aria-live="polite"><p class="sub">Loading your report…</p></main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
-<script src="/ai-score/ai-data.js?v=9p"></script>
+<script src="/ai-score/ai-data.js?v=10a"></script>
 <script>
 /* Switch to true and set VIDEO_SRC when the AI education video is ready. */
 var VIDEO_READY = false, VIDEO_SRC = "";
@@ -87,6 +87,8 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   /* The typed note is not in the link (privacy); in the same visit it comes from this session and can lead the plan. */
   if (!d.note && who.note) d.note = String(who.note).slice(0, 500);
   var M = A.moneyFmt;
+  /* Where they first came from (e.g. ig|playbook_keyword), carried to the booking link. */
+  var SRC = ''; try { SRC = (new URLSearchParams(location.search).get('src') || (who.utm ? A.srcTag(who.utm) : '')).slice(0, 120); } catch (e) {}
 
   function dial(n) {
     var r = 54, c = 2 * Math.PI * r, off = c * (1 - n / 100);
@@ -134,10 +136,13 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   function mismatch() {
     var usedLow = m.matrix.rows.filter(function (r) { return r.usesAI && !r.moneyHigh; }).map(function (r) { return r.area.short; });
     var moneyNoAI = m.matrix.rows.filter(function (r) { return r.moneyHigh && !r.usesAI; }).map(function (r) { return r.area.short; });
-    if (usedLow.length && moneyNoAI.length) return 'Right now your AI lives in ' + andJoin(usedLow) + '. Your money lives in ' + andJoin(moneyNoAI) + '. That gap is the whole opportunity.';
-    if (!s.usedAreas && moneyNoAI.length) return "You're not using AI anywhere yet. Start where your money lives: " + andJoin(moneyNoAI) + '.';
-    if (moneyNoAI.length) return 'AI is not yet touching ' + andJoin(moneyNoAI) + ', where your money is. Start there.';
-    return 'Your AI is already pointed at the areas that drive your money. Now it is about depth.';
+    var first = top[0] ? top[0].area.short : '';
+    /* The plan's #1 leads every line here, so this section never argues with "What I'd build first". */
+    var startLine = first ? ' Your plan starts with ' + first + (top[0].fromNote ? ', the one you asked for.' : '.') : '';
+    if (usedLow.length && moneyNoAI.length) return 'Right now your AI lives in ' + andJoin(usedLow) + '. Your money lives in ' + andJoin(moneyNoAI) + '. That gap is the opportunity.' + startLine;
+    if (!s.usedAreas && moneyNoAI.length) return "You're not using AI anywhere yet, so you can start in the right place." + startLine;
+    if (moneyNoAI.length) return 'AI is not yet touching ' + andJoin(moneyNoAI) + ', and that is where your money is.' + startLine;
+    return 'Your AI is already pointed at the areas that drive your money. Now it is about depth.' + startLine;
   }
 
   function aiMoneyPayoff() {
@@ -153,28 +158,37 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     var ready = !docs || docs.id === 'head' ? 'Your steps live in your head today, so the first job is writing them down. That is part of the plan.' : (docs.id === 'partly' ? 'Some of it is written down. We fill the gaps first, then build.' : 'Your steps are written down, so this can be built quickly.');
     var cells = [];
     if (r.hoursBack > 0) cells.push('<div><b>' + r.hoursBack + ' hrs</b><span>back a week</span></div>');
-    if (r.upHigh > 0) cells.push('<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>illustrative revenue upside a year</span></div>');
+    if (r.upHigh > 0) cells.push('<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>possible extra sales a year</span></div>');
     else if (r.timeLikely > 0) cells.push('<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>');
     if (!cells.length && !(r.fromNote && !r.moneyHigh)) cells.push('<div><b>Drives revenue</b><span>you said this area drives your money</span></div>');
     var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>' + (sy.mine ? 'My Agent HQ, as it runs today.' : 'A system we built at Mindvalley. Figures blurred.') + '</figcaption></figure>' : '';
     var fromNote = r.fromNote ? '<p class="ready"><b>You said this is the one thing you\'d hand to AI tomorrow,</b> so it leads your plan.</p>' : '';
     return '<div class="sys" id="sys-' + r.id + '"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + (r.fromNote && r.quad === 'leave' ? 'Your pick' : q.name) + '</span>' +
       '<p>' + esc(sy.does) + '</p>' + (cells.length ? '<div class="nums"' + (cells.length < 2 ? ' style="grid-template-columns:1fr"' : '') + '>' + cells.join('') + '</div>' : '') +
-      fromNote + '<p class="ready">' + ready + '</p><div class="mv"><b>' + (sy.mine ? 'In my business' : 'Built at Mindvalley') + '</b>' + esc(sy.mv) + '</div>' + img + '</div>';
+      fromNote + '<p class="ready"><b>How fast:</b> ' + ready + '</p><div class="mv"><b>' + (sy.mine ? 'In my business' : 'Built at Mindvalley') + '</b>' + esc(sy.mv) + '</div>' + img + '</div>';
   }
 
+  function diyHtml() {
+    var r = top[0]; if (!r) return '';
+    var sy = A.SYSTEMS[r.id], steps = A.BUILD_STEPS[r.id] || [];
+    return '<div class="diywrap"><p class="kick2">Start today</p><h3 class="h3">Your first 4 steps for your ' + esc(sy.name.toLowerCase()) + '</h3>' +
+      '<ol class="diy">' + steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
+  }
+  /* Two ways forward, side by side, for every business size. $500K+: done for you leads. Under $500K: the build kit leads. */
+  function optionsHtml(builtFirst, call) {
+    var r = top[0], sy = r ? A.SYSTEMS[r.id].name.toLowerCase() : 'first AI system';
+    var built = '<div class="opt2' + (builtFirst ? ' pri' : '') + '" id="built"><p class="o-k">Have it built for you</p><h3>My team builds your ' + esc(sy) + '</h3>' +
+      '<p>A 15-minute AI Leverage Call. We map where AI makes your business money and scope your first system. If it makes sense, we build it around how you already work.</p>' +
+      '<a class="' + (builtFirst ? 'btn' : 'btn2') + ' cta-built cta-call" href="' + (builtFirst ? '#cal' : esc(call)) + '"' + (builtFirst ? '' : ' target="_blank" rel="noopener"') + '>Book my AI Leverage Call</a></div>';
+    var kit = '<div class="opt2' + (builtFirst ? '' : ' pri') + '" id="kit"><p class="o-k">Build it yourself</p><h3>The build kit for your ' + esc(sy) + '</h3>' +
+      '<p>The exact prompts and setup I use, step by step. It isn\'t out yet, so leave your email and I\'ll send it to you the day it\'s ready.</p>' +
+      (who.email ? '<button type="button" class="' + (builtFirst ? 'btn2' : 'btn') + ' cta-kit" id="kitgo">Get the build kit</button>'
+        : '<form id="kitf" novalidate><input id="kfn" placeholder="First name" autocomplete="given-name" aria-label="First name"><input id="kem" type="email" placeholder="Email" autocomplete="email" inputmode="email" aria-label="Email"><button class="' + (builtFirst ? 'btn2' : 'btn') + ' cta-kit" type="submit">Get the build kit</button></form>') +
+      '<p class="err" id="kerr" role="alert"></p></div>';
+    return '<div class="two">' + (builtFirst ? built + kit : kit + built) + '</div>';
+  }
   function ctaHtml() {
-    var call = A.calendlyUrl(s.band.name, who.first_name, who.email);
-    if (seg === 'priority' || seg === 'call') {
-      var pri = seg === 'priority', teach = d.pref === 'teach';
-      return '<div class="cta" id="book"><p class="kick2">' + (pri ? 'Priority call' : 'Your next step') + '</p><h2>' + (pri ? 'You\'re a fit. Let\'s scope your first system this week.' : 'Let\'s scope your first AI system.') + '</h2>' +
-        '<p class="sub"><b>15 minutes. We map where AI makes your business money and the first system to build.</b> ' + (teach ? 'You said you\'d like to build it yourself, so I\'ll show you exactly where to start.' : 'If it makes sense, my team builds it around how you already work.') + '</p>' +
-        '<ul><li>We look at your top systems and your numbers</li><li>You leave knowing what to build first, whether we work together or not</li><li>If we go ahead, we build it for you or with you</li></ul>' +
-        '<p class="fine cal-link" style="margin-top:14px">Pick a time below, or <a class="cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">book your AI Leverage Call here</a> if the calendar doesn\'t load.</p>' +
-        '<div class="calendly-inline-widget cal-embed" data-url="' + esc(call + '&hide_gdpr_banner=1') + '" style="min-width:280px;height:680px;margin-top:8px"></div>' +
-        (teach ? '<a class="btn2 cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=call-teach">Or start with My Brain: my Claude skills ($19)</a>' : '') +
-        (d.urgency === 'explore' ? '<p class="fine" style="margin-top:10px">Just exploring? That\'s fine. Book when you\'re ready, the link stays here.</p>' : '') + '</div>';
-    }
+    var call = A.calendlyUrl(s.band.name, who.first_name, who.email, SRC);
     if (seg === 'employee') {
       var link = location.href.split('#')[0];
       var mail = 'mailto:?subject=' + encodeURIComponent('Our AI Profit Score: ' + s.band.name) + '&body=' + encodeURIComponent('I took the AI Profit Score for our business. We scored ' + s.total + '/100 (' + s.band.name + '). It shows where AI could make us money and the first systems to build. Worth 5 minutes:\n\n' + link);
@@ -183,16 +197,16 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
         '<a class="btn cta-share" href="' + esc(mail) + '">Send this report to your founder</a>' +
         '<a class="btn2 cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Book a 15-minute AI Leverage Call</a></div>';
     }
-    if (seg === 'learn') {
-      return '<div class="cta"><p class="kick2">Your next step</p><h2>Build your first system yourself.</h2><p class="sub">You told me you\'d rather learn to build it. Start with my Claude skills and the playbook, then pick the top system on your matrix.</p>' +
-        '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Get My Brain: my Claude skills ($19)</a>' +
-        '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=learn">Read the Claude playbook</a>' +
-        '<a class="btn2 cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">Or book a call to have it built</a></div>';
+    if (seg === 'priority' || seg === 'call') {
+      var pri = seg === 'priority';
+      return '<div class="cta" id="book"><p class="kick2">' + (pri ? 'Priority call' : 'Your next step') + '</p><h2>' + (pri ? 'You\'re a fit. Two ways to get your first system live.' : 'Two ways to get your first system live.') + '</h2>' +
+        optionsHtml(true, call) +
+        '<div id="cal"><p class="fine cal-link" style="margin-top:18px">Pick a time below, or <a class="cta-call" href="' + esc(call) + '" target="_blank" rel="noopener">book your AI Leverage Call here</a> if the calendar doesn\'t load.</p>' +
+        '<div class="calendly-inline-widget cal-embed" data-url="' + esc(call + '&hide_gdpr_banner=1') + '" style="min-width:280px;height:680px;margin-top:8px"></div></div>' +
+        (d.urgency === 'explore' ? '<p class="fine" style="margin-top:10px">Just exploring? That\'s fine. Book when you\'re ready, the link stays here.</p>' : '') + '</div>';
     }
-    return '<div class="cta"><p class="kick2">Your next step</p><h2>Start with one system you can set up this week.</h2><p class="sub">At your stage, the fastest win is doing it yourself with the right tools. My Claude skills and the playbook will get you there.</p>' +
-      '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=small">Get My Brain: my Claude skills ($19)</a>' +
-      '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=small">Read the Claude playbook</a>' +
-      '<a class="btn2 cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=small#newsletter">Get my weekly newsletter</a></div>';
+    /* Under $500K: the build kit leads, done for you is right next to it, and a real 4-step start for today. */
+    return '<div class="cta" id="book"><p class="kick2">Your next step</p><h2>Two ways to get your first system live.</h2>' + optionsHtml(false, call) + diyHtml() + '</div>';
   }
 
   function videoHtml() {
@@ -201,6 +215,8 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
 
   var top = m.top, leave = m.leave;
+  /* Only areas they told us they already use AI in. Never verdicts on areas they didn't rate. */
+  var wasted = leave.filter(function (r) { return r.usesAI; });
   var isCallSeg = seg === 'priority' || seg === 'call';
   function midCta() {
     if (isCallSeg) return '<a class="btn midcta" href="#book">Book your 15-minute AI Leverage Call</a>';
@@ -223,24 +239,24 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     '<p class="sub">' + esc(mismatch()) + '</p>' + aiMoneyPayoff() +
     '<p class="fine" style="margin-top:14px">You are not behind. In a 2026 survey of 1,256 small business owners, 76% said they use AI, but only 14% said AI is fully embedded in their core operations. Source: Goldman Sachs 10,000 Small Businesses Voices, March 2026.</p></section>' +
 
-    '<section class="sec"><p class="kick2">What it\'s worth</p><h2>Your team spends about ' + m.hoursBack + ' hours a week on work AI could carry.</h2>' +
-    '<div class="stat"><b>' + M(m.timeCons) + ' to ' + M(m.timeLikely) + ' a year</b><span>of team time, from your own hours and hourly cost.</span></div>' +
-    (m.upHigh > 0 ? '<div class="stat"><b>' + M(m.upLow) + ' to ' + M(m.upHigh) + ' a year</b><span>illustrative revenue upside in the areas that drive your money. Not a forecast, and kept separate from the time figure.</span></div>' : '') +
-    '<details><summary>Show the maths</summary><p>Time: the repetitive hours you picked (' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || {}).label || 'Not sure') + ' a week, so I use ' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || { mid: 15 }).mid) + ' hours) split across the areas you said eat your week (50%, 30%, 20% in the order you picked them) × half of it, the share AI can realistically carry × hourly cost × 48 weeks. The low figure is 60% of that.</p>' +
+    '<section class="sec"><p class="kick2">What it\'s worth</p><h2>AI could give your team back about ' + m.hoursBack + ' hours a week.</h2>' +
+    A.worthHtml(m, d) +
+    '<details><summary>Show the maths</summary><p>Hours: the repetitive hours you picked (' + ((A.REP.filter(function (r) { return r.id === d.rep; })[0] || {}).label || 'Not sure') + ' a week, so I use ' + A.repMid(d.rep) + ' hours), split across the areas you said eat your week (50%, 30%, 20% in the order you picked them). AI carries half of it, on purpose a cautious share.</p>' +
+    '<p>Team time: those hours × hourly cost × 48 working weeks. The low end is 60% of that.</p>' +
     '<p>Hourly cost used: $' + m.rate + ' an hour, ' + (A.hourlyAsked(d) ? 'the figure you picked.' : 'a typical team cost for a business your size, because you picked "not sure".') + '</p>' +
-    '<p>Revenue upside: only for areas that drive your money, using a conservative midpoint of your revenue band × a small lift (sales follow-up 2% to 5%, content and retention 1% to 3%), capped at 10% of revenue in total.</p>' +
+    '<p>Possible extra sales: only for areas that drive your money, using a conservative midpoint of your revenue band × a small lift (sales follow-up 2% to 5%, content and retention 1% to 3%), capped at 10% of revenue in total.</p>' +
     '<p>This is capacity, not job cuts: the point is the same team doing more of the work that makes money.</p></details>' + midCta() + '</section>' +
 
     '<section class="sec"><p class="kick2">What I\'d build first if you were my client</p><h2>' + (top.length === 1 ? 'Your top AI system' : 'Your top ' + top.length + ' AI systems') + '</h2>' + top.map(sysCard).join('') + midCta() + '</section>' +
 
-    (leave.length ? '<section class="sec"><p class="kick2">Leave these alone</p><h2>Not worth AI money yet</h2><div class="leave">' + leave.map(function (r) { return '<div><b>' + esc(r.area.name) + '</b>' + A.QUADS.leave.why + '</div>'; }).join('') + '</div></section>' : '') +
+    (wasted.length ? '<section class="sec"><p class="kick2">Where to stop spending AI time</p><h2>You use AI here, but it isn\'t where your hours or your money are.</h2><div class="leave">' + wasted.map(function (r) { return '<div><b>' + esc(r.area.name) + '</b>Keep what already works here, and put new AI time into your top system instead.</div>'; }).join('') + '</div></section>' : '') +
 
     (obstacle ? '<section class="sec"><p class="kick2">Your biggest obstacle</p><h2>' + esc((A.opt(A.qById('obstacle'), d.obstacle) || {}).label || '') + '</h2><p class="sub">' + esc(obstacle) + '</p></section>' : '') +
 
     (VIDEO_READY && VIDEO_SRC ? '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' : '') +
 
     '<p class="fine sysstrip">Built at Mindvalley: Content Studio, the Mindvalley CRM, Aira and Analyst OS. In my own business: Agent HQ. I can build systems like these around how your business works.</p>' +
-    '<section class="sec">' + ctaHtml() + '</section>' +
+    (top[0] ? '<section class="sec"><p class="kick2">Your plan in one line</p><p class="plan1"><b>Build your ' + esc(A.SYSTEMS[top[0].id].name.toLowerCase()) + ' first.</b> ' + (top[0].hoursBack > 0 ? 'About ' + top[0].hoursBack + ' hours a week back' : 'It works on the area that drives your money') + (top[0].upHigh > 0 ? ', and ' + M(top[0].upLow) + ' to ' + M(top[0].upHigh) + ' a year in possible extra sales.' : '.') + (top[1] ? ' Then your ' + esc(A.SYSTEMS[top[1].id].name.toLowerCase()) + '.' : '') + '</p>' + ctaHtml() + '</section>' : '<section class="sec">' + ctaHtml() + '</section>') +
 
     '<section class="sec"><p class="kick2">Questions</p><h2>FAQ</h2>' +
     '<details><summary>How is the score worked out?</summary><p>Four parts, 25 points each. Usage: how deeply you use AI. Impact: whether it has moved a number. Focus: how much of your AI use sits in the areas that drive your money. Readiness: how much of your work is written down well enough to hand to a system.</p></details>' +
@@ -250,8 +266,27 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     '<details><summary>Can I build it myself?</summary><p>Yes, and plenty of people should. If your time is worth more than the build, it is usually faster to have it built.</p></details></section>';
   app.innerHTML = html;
   /* Deep links from the report email (#leak-<id> / #sys-<key>): content is rendered by JS, so jump after render. */
-  (function(){var h=(location.hash||'').slice(1);if(!/^(leak|sys)-[a-z0-9_]{1,40}$/.test(h))return;var el=document.getElementById(h);if(!el)return;var dd=el.closest&&el.closest('details');if(dd)dd.open=true;el.classList.add('hl');setTimeout(function(){try{el.scrollIntoView({block:'start'});}catch(e){}},60);})();
+  (function(){var h=(location.hash||'').slice(1);if(!/^((leak|sys)-[a-z0-9_]{1,40}|kit|built|book)$/.test(h))return;var el=document.getElementById(h);if(!el)return;var dd=el.closest&&el.closest('details');if(dd)dd.open=true;el.classList.add('hl');setTimeout(function(){try{el.scrollIntoView({block:'start'});}catch(e){}},60);})();
   document.querySelectorAll('.cta a').forEach(function (a) { a.addEventListener('click', function () { ev('ai_report_cta', { segment: seg, cls: a.className }); }); });
+  /* Build kit list: one subscribe call, tagged by system (Omnisend li_campaign:ai-buildkit-interest-<system>). No report email. */
+  var loadedAt = Date.now();
+  function kitJoin(fn, em) {
+    var r = top[0], sy = r ? A.SYSTEMS[r.id].name : 'system', kerr = document.getElementById('kerr'), kit = document.getElementById('kit');
+    var payload = { email: em, first_name: fn || '', magnet: 'newsletter', utm_source: 'ai_buildkit', utm_medium: 'report',
+      utm_campaign: 'ai-buildkit-interest-' + sy.toLowerCase().replace(/[^a-z0-9]+/g, '-'), utm_content: (SRC || 'direct') + '|' + (r ? r.id : ''), form_ts: loadedAt };
+    ev('ai_buildkit_join', { system: r ? r.id : '', segment: seg });
+    var fail = function () { kerr.textContent = 'That didn\'t go through. Please try again.'; var b = document.getElementById('kitgo'); if (b) b.disabled = false; };
+    var done = function () { kit.querySelectorAll('form,button').forEach(function (n) { n.remove(); }); kerr.textContent = ''; kit.insertAdjacentHTML('beforeend', '<p class="ok">Done. I\'ll send you the build kit the day it\'s ready.</p>'); };
+    try { fetch('https://marisha-email-api.vercel.app/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(function (res) { if (res.ok) done(); else fail(); }, fail); } catch (e) { fail(); }
+  }
+  var kg = document.getElementById('kitgo'); if (kg) kg.addEventListener('click', function () { kg.disabled = true; kitJoin(who.first_name, who.email); });
+  var kf = document.getElementById('kitf');
+  if (kf) kf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = document.getElementById('kem').value.trim(), fn = document.getElementById('kfn').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { document.getElementById('kerr').textContent = 'Please enter a valid email.'; return; }
+    kitJoin(fn, em);
+  });
   if (document.querySelector('.cal-embed')) {
     var cs = document.createElement('script'); cs.src = 'https://assets.calendly.com/assets/external/widget.js'; cs.async = true; document.body.appendChild(cs);
   }
@@ -278,10 +313,8 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     app.innerHTML = '<p class="kick2">Your AI Profit Score</p><h1 style="font-size:clamp(32px,7.4vw,46px)">' + (first ? esc(first) + ', y' : 'Y') + 'ou\'re in the <mark>' + esc(cs.band.name) + '</mark> band.</h1>' +
       '<div class="dial">' + dial(cs.total) + '<div class="dtxt"><b>' + cs.total + ' / 100 · ' + esc(cs.band.name) + '</b><span>' + esc(A.bandLine(cs, d, true)) + '</span></div></div>' + ladder(cs.band.name) +
       '<section class="sec"><p class="kick2">Your personal AI plan</p><h2>3 things I\'d set up first in your shoes</h2><div class="leave">' + tips.map(function (t, i) { return '<div><b>Step ' + (i + 1) + '</b>' + esc(t) + '</div>'; }).join('') + '</div></section>' +
-      '<section class="sec"><div class="cta"><p class="kick2">Your next step</p><h2>Get the tools I use.</h2><p class="sub">My Claude skills pack is the fastest way to start, and the playbook walks you through it.</p>' +
-      '<a class="btn cta-skills" href="/skill-stack/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer">Get My Brain: my Claude skills ($19)</a>' +
-      '<a class="btn2 cta-playbook" href="/playbook/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer">Read the Claude playbook</a>' +
-      '<a class="btn2 cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer#newsletter">Get my weekly newsletter</a></div></section>';
+      '<section class="sec"><div class="cta"><p class="kick2">Your next step</p><h2>Learn one new AI move a week.</h2><p class="sub">Every week I share what is actually working with AI in real businesses, in plain steps you can copy.</p>' +
+      '<a class="btn cta-news" href="/social/?utm_source=ai_score&utm_medium=report&utm_campaign=consumer#newsletter">Get my weekly newsletter</a></div></section>';
   }
 })();
 </script>

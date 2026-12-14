@@ -167,9 +167,9 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
   /* Systems we built at Mindvalley, shown right after the section they match. Impact lines are qualitative, no invented numbers. */
   var SYS = {
-    content: { name: 'Content Studio + Banner Factory', img: '/img/ai-proof/banner-factory.jpg', alt: 'Mindvalley Content Studio, Banner Factory screen, figures blurred', cap: 'Real screen. Figures blurred.',
-      does: 'It runs the whole content team in one place. Its Banner Factory makes ads in batches and keeps only the ones that pass real click and sign-up tests.',
-      impact: 'More content out the door, and only proven ads go live.' },
+    content: { name: 'Content Studio', img: '/img/ai-proof/banner-factory.jpg', alt: 'Mindvalley Content Studio, figures blurred', cap: 'Real screen. Figures blurred.',
+      does: 'It runs our campaigns end to end: every page, email and ad. It tracks what performs and gets better every time it produces something.',
+      impact: 'Whole campaigns in one place, each one better than the last.' },
     crm: { name: 'The Mindvalley CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'The Mindvalley CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',
       does: 'It manages the entire Mindvalley customer base. Every customer gets messages based on their behaviour, their interests and their goals.',
       impact: 'The emails convert better, because every one is personal.' },
@@ -188,7 +188,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   var SYS_DEFAULT = ['crm', 'aira', 'content', 'hq'];
   var FOR_YOU = {
     crm: 'An AI follow-up system that reads each lead\'s behaviour and sends the next message for them, so no lead goes cold.',
-    content: 'A content engine that drafts posts and emails in your voice and only ships what tests well.',
+    content: 'A content engine that produces your campaign pages, emails and ads in your voice, and learns what performs.',
     aira: 'An analyst that checks your numbers every morning and names the one thing to fix.',
     hq: 'An agent for each workflow that runs it, reports back and learns from your feedback.'
   };
@@ -348,13 +348,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     } else {
       head = A.headline(x.a, x.s);
       mid = subsHtml(x.s) + '<p class="payoff">Your lowest score is <b>' + x.s.lowest.name + '</b>. That\'s your biggest lever.</p>' +
-        '<div class="locked" aria-label="Your AI Leverage Matrix and dollar figures, unlocked with your email"><div class="bars">' +
-        (x.m.upHigh > 0 ? '<div class="stat" style="margin-top:0"><b>' + A.moneyFmt(x.m.upLow) + ' to ' + A.moneyFmt(x.m.upHigh) + ' a year</b><span>revenue upside in the areas that drive your money</span></div>' : '') +
-        '<div class="stat"' + (x.m.upHigh > 0 ? '' : ' style="margin-top:0"') + '><b>' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year</b><span>of team time AI could carry, plus your top systems on your matrix</span></div></div>' +
+        '<div class="locked" aria-label="Your AI Leverage Matrix and dollar figures, unlocked with your email"><div class="bars">' + A.worthHtml(x.m, x.a) + '</div>' +
         '<div class="lock"><span><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="1" y="6" width="10" height="8" rx="2" fill="#fff"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Unlock your matrix and numbers</span></div></div>';
       gateLine = x.m.upHigh > 0
-        ? 'Your answers point to about ' + A.moneyFmt(x.m.upLow) + ' to ' + A.moneyFmt(x.m.upHigh) + ' a year of revenue upside, plus ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' of team time AI could carry. Enter your email to see where, on your own AI Leverage Matrix, and the AI systems I\'d build first.'
-        : 'Your answers point to about ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year of team time AI could carry. Enter your email to see where, on your own AI Leverage Matrix, and the AI systems I\'d build first.';
+        ? 'AI could take about ' + x.m.hoursBack + ' hours a week off your team. That is ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year in team time, plus ' + A.moneyFmt(x.m.upLow) + ' to ' + A.moneyFmt(x.m.upHigh) + ' a year in possible extra sales. Enter your email to see where, and the AI systems I\'d build first.'
+        : 'AI could take about ' + x.m.hoursBack + ' hours a week off your team. That is ' + A.moneyFmt(x.m.timeCons) + ' to ' + A.moneyFmt(x.m.timeLikely) + ' a year in team time. Enter your email to see where, and the AI systems I\'d build first.';
     }
     show('<p class="qmeta" style="margin-top:0"><span>Your AI Profit Score</span><button type="button" class="back" id="back">← Change my answers</button></p>' +
       '<div class="big100"><b>' + x.n + '</b><span>/ 100</span></div><span class="sband">' + esc(x.bandName) + '</span>' + ladderHtml(x.bandName) +
@@ -366,7 +364,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       '<div class="hp" aria-hidden="true"><label for="cw">Company website<input id="cw" name="company_url" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="err" id="err" role="alert"></p>' +
       '<button class="btn" type="submit" id="go" style="margin-top:0">' + (consumer ? 'Email me my plan' : 'Show my full report') + '</button>' +
-      (consumer ? '<a class="skip nogate" id="nogate" href="/ai-score/report/?d=' + A.encode(x.a) + '">Skip, show me my next step</a>' : '') +
+      (consumer ? '<a class="skip nogate" id="nogate" href="/ai-score/report/?d=' + A.encode(x.a) + '&src=' + encodeURIComponent(A.srcTag(utm)) + '">Skip, show me my next step</a>' : '') +
       '<p class="fine">By continuing you agree to receive my marketing emails. Unsubscribe anytime.<br>Your answers are stored to improve this score. If you don\'t leave your email, they stay anonymous.</p>' +
       '</form></div>');
     document.getElementById('back').addEventListener('click', function () { prevQuestion(); });
@@ -384,17 +382,21 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     finished = true;
     research('email_submitted', x, { first_name: fn, email: em });
     var payload = { email: em, first_name: fn, magnet: 'newsletter', utm_source: 'ai_score', utm_medium: 'report', utm_campaign: 'band-' + x.bandName.toLowerCase(),
-      utm_content: (utm.utm_source || 'direct') + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
+      utm_content: A.srcTag(utm) + '|score-' + x.n + '|rev-' + st.band + '|' + x.seg, company_url: f.company_url.value, form_ts: gateShownAt };
     /* The typed note stays out of the link (privacy); the report reads it from this session only. */
     var linkA = {}; for (var lk in x.a) { if (lk !== 'note') linkA[lk] = x.a[lk]; }
     if (x.m && x.m.noteArea) linkA.na = x.m.noteArea;
-    var qs = 'd=' + A.encode(linkA);
+    var qs = 'd=' + A.encode(linkA) + '&src=' + encodeURIComponent(A.srcTag(utm));
     /* Report email (marisha-email-api): the report URL rebuilds the report from ?d= alone (no personal data). */
     var isCall = x.seg === 'priority' || x.seg === 'call';
     payload.report_kind = 'ai';
     payload.report_url = 'https://marishalakhiani.com/ai-score/report/?' + qs;
     payload.qualified = isCall;
-    if (isCall) payload.booking_url = 'https://calendly.com/weconquermedia/15-min-ai-leverage-call-with-marisha-lakhiani?utm_source=ai_score&utm_medium=email&utm_campaign=band-' + x.bandName.toLowerCase();
+    /* Every business owner sees both ways forward in the email too: done for you (the call) and the build kit. qualified sets which one leads. */
+    if (!consumer && x.seg !== 'employee') {
+      payload.booking_url = A.calendlyUrl('band-' + x.bandName, fn, em, A.srcTag(utm), 'email');
+      payload.kit_url = payload.report_url + '#kit';
+    }
     payload.score = x.n;
     payload.band = x.bandName;
     if (x.m && x.m.top && x.m.top.length && A.SYSTEMS[x.m.top[0].id]) payload.top_system = String(A.SYSTEMS[x.m.top[0].id].name).slice(0, 90);

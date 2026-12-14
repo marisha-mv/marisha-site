@@ -4,11 +4,12 @@
 window.AIS = (function () {
   var VARIANT = 'ai_v3';
 
-  /* Revenue bands. mid = conservative midpoint used only for the illustrative revenue-upside figure. */
+  /* Revenue bands. mid = conservative midpoint used only for the possible extra sales figure. */
   var BANDS = [
     { id: 'r1', label: 'Under $100K', mid: 60000, cost: 35 },
     { id: 'r2', label: '$100K to $250K', mid: 175000, cost: 45 },
-    { id: 'r3', label: '$250K to $1M', mid: 600000, cost: 60 },
+    { id: 'r3', label: '$250K to $500K', mid: 375000, cost: 55 },
+    { id: 'r35', label: '$500K to $1M', mid: 750000, cost: 65 },
     { id: 'r4', label: '$1M to $5M', mid: 2500000, cost: 75 },
     { id: 'r5', label: '$5M+', mid: 10000000, cost: 90 }
   ];
@@ -107,8 +108,8 @@ window.AIS = (function () {
 
   /* The AI system I'd build first for each area, with what we built at Mindvalley as the example. No invented numbers. */
   var SYSTEMS = {
-    a1: { name: 'Content engine', does: 'Turns one idea into posts, emails and ads in your voice, and learns which hooks actually perform.',
-      mv: 'At Mindvalley we built Content Studio for the content team, with a Banner Factory inside it that makes ads in batches and keeps only the ones that pass real click and sign-up tests.', img: '/img/ai-proof/banner-factory.jpg', imgAlt: 'Mindvalley Content Studio, Banner Factory screen' },
+    a1: { name: 'Content engine', does: 'Produces the content for every campaign in your voice: pages, emails, ads and posts. It tracks what performs and gets sharper with every campaign.',
+      mv: 'At Mindvalley we built Content Studio. It runs our campaigns: it produces all the content for each one, from pages to emails to ads, tracks how every piece performs, and gets better every time it produces something.', img: '/img/ai-proof/banner-factory.jpg', imgAlt: 'Mindvalley Content Studio, figures blurred' },
     a2: { name: 'Sales follow-up agent', does: 'Answers new leads fast, scores them, and follows up by email and DM so nobody goes cold.',
       mv: 'At Mindvalley we built a CRM where every customer sits in one record, with an AI companion that answers questions like "who are our 10 highest-paying customers?".', img: '/img/ai-proof/crm-companion.jpg', imgAlt: 'Mindvalley CRM with its AI companion' },
     a3: { name: 'Support and community concierge', does: 'Sorts every question and comment, drafts replies in your voice, and only hands the tricky ones to a person.',
@@ -121,6 +122,17 @@ window.AIS = (function () {
       mv: 'At Mindvalley an AI profit analyst reads the money side every day: what came in, what it cost after refunds, and which fix is worth the most.', img: '', imgAlt: '' },
     a7: { name: 'Product builder', does: 'Builds internal apps, funnels and tests for you, so ideas ship in days, not months.',
       mv: 'A fleet of AI agents builds and tests my pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'My Agent HQ', mine: true }
+  };
+
+  /* Build it yourself: plain first steps for each system, shown to owners who want to build it themselves. No tools they must buy, no invented numbers. */
+  var BUILD_STEPS = {
+    a1: ['Put your 10 best posts, emails and ads in one document, with how each one performed.', 'Write one page on who you sell to, your offer, your voice, and the words you never use.', 'Load both into a Claude Project and ask for one campaign at a time from one idea: the page, the emails and the ads.', 'Every week, paste back what performed and what flopped, so the next campaign starts from your winners.'],
+    a2: ['List every place leads come in, and how fast you reply to each today.', 'Write your best follow-up: the first reply, day 2, day 5 and day 10, plus the questions that tell you a lead is serious.', 'Connect your form or CRM to an automation tool so every new lead gets the first reply in minutes, and Claude drafts the rest for you to approve.', 'Track one number each week: how many leads got a reply within the hour.'],
+    a3: ['Export your last 100 customer questions and sort them into 5 to 8 types.', 'Write your best answer for each type, and the cases that must go to a person.', 'Load them into a Claude Project and have it draft every reply for your team to approve.', 'Once the drafts need almost no edits, let it handle the simple types on its own.'],
+    a4: ['Write down every step from "they paid" to "they got their first result".', 'Turn your intake answers into a one-page client profile.', 'Use a Claude Project with that profile to prepare each session: notes, next steps and the follow-up email.', 'Each week, note which steps still need you, and template those next.'],
+    a5: ['Pick the 5 numbers you actually make decisions on.', 'Put them in one sheet that updates every week.', 'Every Monday, give Claude this week and last week and ask: what changed, why, and what needs me.', 'Ask the same questions every week, so real changes stand out.'],
+    a6: ['List the admin you repeat every month: invoices, reminders, payouts, hiring emails.', 'Write a template for each one.', 'Use your accounting tool\'s automations, with Claude drafting the messages, so you only approve.', 'Once a month, check what still lands on your desk and template it.'],
+    a7: ['Write a one-page spec for the smallest version of what you want built.', 'Use an AI coding tool to build it in a test copy, never on your live site.', 'Test it yourself like a customer, and write down every problem.', 'Ship only after it passes your own checklist.']
   };
 
   var QUADS = {
@@ -289,16 +301,48 @@ window.AIS = (function () {
     var b = a.band;
     if (b === 'r1') return 'small';
     if (b === 'r4' || b === 'r5') return (a.urgency === 'd30' || a.urgency === 'quarter') ? 'priority' : 'call';
-    if (b === 'r3' && a.pref !== 'teach') return 'call';
+    /* $500K+ gets the AI Leverage Call (Marisha, 14 Dec 2026): one built tool pays back at this size. */
+    if (b === 'r35') return 'call';
     return 'learn';
   }
 
   var CALENDLY = 'https://calendly.com/weconquermedia/15-min-ai-leverage-call-with-marisha-lakhiani';
-  function calendlyUrl(scoreBandName, name, email) {
-    var q = 'utm_source=ai_score&utm_campaign=' + encodeURIComponent(String(scoreBandName || '').toLowerCase());
+  /* src = where they first came from (e.g. "ig|playbook_keyword"), carried so keyword attribution survives to the booking. */
+  function calendlyUrl(scoreBandName, name, email, src, medium) {
+    var q = 'utm_source=ai_score&utm_medium=' + encodeURIComponent(medium || 'report') + '&utm_campaign=' + encodeURIComponent(String(scoreBandName || '').toLowerCase());
+    if (src) q += '&utm_content=' + encodeURIComponent(String(src).slice(0, 120));
     if (name) q += '&name=' + encodeURIComponent(name);
     if (email) q += '&email=' + encodeURIComponent(email);
     return CALENDLY + '?' + q;
+  }
+  /* "source|campaign" from the arrival utm, e.g. "ig|playbook_keyword". */
+  function srcTag(utm) {
+    utm = utm || {};
+    var a = String(utm.utm_source || 'direct').replace(/[|]/g, '').slice(0, 40), c = String(utm.utm_campaign || '').replace(/[|]/g, '').slice(0, 60);
+    return c ? a + '|' + c : a;
+  }
+
+  /* "What it's worth", drawn: the repetitive week (how much AI could carry), then team time and possible extra sales as ranges on one scale. */
+  function worthHtml(m, a) {
+    var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var rep = repMid(a.rep), hb = m.hoursBack, keep = Math.max(Math.round((rep - hb) * 10) / 10, 0);
+    var pctAI = rep ? Math.max(Math.min(Math.round(hb / rep * 100), 100), 4) : 50;
+    var rows = [{ k: 'time', t: 'Team time back', lo: m.timeCons, hi: m.timeLikely,
+      n: 'Those hours at ' + (hourlyAsked(a) ? 'your' : 'a typical') + ' $' + m.rate + ' an hour, over 48 working weeks.' }];
+    if (m.upHigh > 0) rows.push({ k: 'rev', t: 'Possible extra sales', lo: m.upLow, hi: m.upHigh,
+      n: 'A small lift in the areas that drive your revenue. An estimate, not a promise.' });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.hi; }).concat([1]));
+    var w = function (v) { return Math.max(v / max * 100, 1.5).toFixed(1); };
+    return '<div class="worth">' +
+      '<div class="wk"><div class="wk-h"><b>Your repetitive work</b><span>about ' + rep + ' hrs a week</span></div>' +
+      '<div class="wk-bar" role="img" aria-label="AI could carry about ' + hb + ' of your ' + rep + ' repetitive hours a week" title="AI could carry about ' + hb + ' hrs a week"><i style="width:' + pctAI + '%"></i></div>' +
+      '<div class="wk-k"><span><i class="sw ai"></i>AI carries about <b>' + hb + ' hrs</b></span><span><i class="sw"></i>Stays with your team: ' + keep + ' hrs</span></div></div>' +
+      rows.map(function (r) {
+        return '<div class="wrow wrow-' + r.k + '"><div class="wrow-h"><b>' + r.t + '</b><span class="wv">' + moneyFmt(r.lo) + ' to ' + moneyFmt(r.hi) + ' <small>a year</small></span></div>' +
+          '<div class="rbar" role="img" aria-label="' + e(r.t + ': ' + moneyFmt(r.lo) + ' to ' + moneyFmt(r.hi) + ' a year') + '" title="' + e(moneyFmt(r.lo) + ' to ' + moneyFmt(r.hi) + ' a year') + '"><i class="lo" style="width:' + w(r.lo) + '%"></i><i class="hi" style="width:' + (Math.max(r.hi - r.lo, 0) / max * 100).toFixed(1) + '%"></i></div>' +
+          '<p class="wnote">' + e(r.n) + '</p></div>';
+      }).join('') +
+      '<div class="wk-k wk-key"><span><i class="sw lo"></i>Low end</span><span><i class="sw hi"></i>High end</span></div></div>';
   }
 
   var CONSUMER_TIPS = {
@@ -334,5 +378,6 @@ window.AIS = (function () {
   return { VARIANT: VARIANT, BANDS: BANDS, CONSUMER: CONSUMER, AREAS: AREAS, HOURS: HOURS, REP: REP, COST: COST, hourlyAsked: hourlyAsked, typicalCost: typicalCost, SPLIT: SPLIT, AI_SHARE: AI_SHARE, LEAKS: LEAKS, SECTIONS: SECTIONS, Q: Q, CQ: CQ,
     SYSTEMS: SYSTEMS, QUADS: QUADS, SCORE_BANDS: SCORE_BANDS, OBJECTIONS: OBJECTIONS, CALENDLY: CALENDLY,
     band: band, qById: qById, opt: opt, matrix: matrix, money: money, score: score, consumerScore: consumerScore, headline: headline,
+    BUILD_STEPS: BUILD_STEPS, srcTag: srcTag, worthHtml: worthHtml, repMid: repMid,
     segment: segment, calendlyUrl: calendlyUrl, bandLine: bandLine, noteArea: noteArea, consumerTips: consumerTips, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };
 })();

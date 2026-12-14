@@ -158,7 +158,6 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 
 /* AI Profit Score additions */
 .bands5{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.bands5 .band:last-child{grid-column:1 / -1}
 .nobiz{display:block;width:100%;margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:15px 14px;font:600 16px/1.2 var(--body);color:var(--soft);cursor:pointer;text-align:center}
 .nobiz:hover{border-color:#B9B6BE}
 .nobiz:focus-visible,.chip:focus-visible,.mopt:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
@@ -258,3 +257,53 @@ textarea{display:block;width:100%;margin-top:18px;border:2px solid var(--line);b
 .cplan .leave{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .cplan .leave div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.45}
 .cplan .leave b{display:block}
+
+/* What it's worth, drawn (shared by the quiz gate and the report) */
+.worth{margin-top:18px;border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:18px}
+.wk-h,.wrow-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wk-h b,.wrow-h b{font-weight:800;font-size:16px}
+.wk-h span{font-size:15px;color:var(--soft)}
+.wv{font-family:var(--head);font-weight:900;font-size:clamp(22px,5.6vw,28px);line-height:1.1;letter-spacing:-.01em}
+.wv small{font-family:var(--body);font-weight:600;font-size:14px;color:var(--muted);letter-spacing:0}
+.wk-bar,.rbar{position:relative;display:flex;gap:2px;height:16px;margin-top:10px;background:var(--card);border-radius:4px;overflow:hidden}
+.wk-bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.rbar i{display:block;height:100%}
+.rbar i.lo{background:var(--ink);border-radius:4px 0 0 4px}
+.rbar i.hi{background:var(--hl);border-radius:0 4px 4px 0}
+.wk-k{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--soft)}
+.wk-k b{color:var(--ink)}
+.wk-key{margin-top:-6px;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--card);border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
+.sw.ai,.sw.lo{background:var(--ink);border-color:var(--ink)}
+.sw.hi{background:var(--hl);border-color:#E8CB3A}
+.wnote{font-size:14px;color:var(--muted);margin-top:6px}
+.locked .worth{margin-top:0}
+/* Build it yourself plan + build kit list */
+.diy{margin-top:16px;display:flex;flex-direction:column;gap:10px;padding:0;list-style:none;counter-reset:d}
+.diy li{counter-increment:d;position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;font-size:16px;background:#fff}
+.diy li::before{content:counter(d);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:800 14px/26px var(--body);text-align:center}
+.kit{margin-top:18px;background:#FFFBE0;border:2px solid var(--hl);border-radius:14px;padding:18px}
+.kit h3{font-family:var(--head);font-weight:900;font-size:22px;line-height:1.15;margin:0}
+.kit p{margin-top:8px;font-size:16px;color:var(--soft)}
+.kit form{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.kit input{font:500 17px var(--body);padding:14px;border:1.5px solid var(--line);border-radius:10px;width:100%}
+.kit .btn{margin-top:12px}
+.kit .ok{font-weight:700;color:var(--ink);margin-top:12px}
+.plan1{margin-top:18px;border-left:4px solid var(--hl);padding:6px 0 6px 14px;font-size:17px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.opt2{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.opt2.pri{border:2px solid var(--ink)}
+.opt2 .o-k{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wine)}
+.opt2 h3{font-family:var(--head);font-weight:900;font-size:21px;line-height:1.15;margin:6px 0 0}
+.opt2 p{font-size:15.5px;color:var(--soft);margin-top:8px}
+.opt2 h3 + p{margin-bottom:16px}
+.opt2 .btn,.opt2 .btn2{margin-top:auto;cursor:pointer}
+.opt2 form{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.opt2 input{font:500 16px var(--body);padding:12px;border:1.5px solid var(--line);border-radius:10px;width:100%}
+.opt2 form .btn,.opt2 form .btn2{margin-top:4px}
+.opt2 .ok{font-weight:700;color:var(--ink);margin-top:auto}
+.opt2 .err:empty{display:none}
+.diywrap{margin-top:26px}
+.h3{font-family:var(--head);font-weight:900;font-size:22px;line-height:1.15;margin:0}
