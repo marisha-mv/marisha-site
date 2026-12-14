@@ -293,7 +293,7 @@
   function scoreBand(n) {
     if (n >= 90) return 'Very tight';
     if (n >= 70) return 'Tight, a few leaks';
-    if (n >= 40) return 'Strong foundations, real leaks';
+    if (n >= 40) return 'Good base, real leaks to fix';
     return 'Lots of room to grow';
   }
   function band(id) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i].id === id) return BANDS[i]; return null; }

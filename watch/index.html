@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Money Isn't Missing. It's Leaking. | Marisha Lakhiani</title>
 <meta name="description" content="Watch how founders doing $1M+ a year find the money leaking out of the business they already run, then see if the Revenue Recovery Audit is a fit.">
+<link rel="canonical" href="https://marishalakhiani.com/watch/">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Your money isn't missing. It's leaking.">
 <meta property="og:image" content="https://marishalakhiani.com/assets/og-image.jpg">
@@ -105,7 +106,7 @@ footer a{color:var(--muted)}
 <main>
   <p class="kick">For founders doing $1M+ a year</p>
   <h1>Your money isn't missing. It's <mark>leaking.</mark></h1>
-  <p class="lead">Watch this first. In about 12 minutes I'll show you where the money leaks out of a business that already works, and how to find it in your own numbers.</p>
+  <p class="lead" id="lead">Watch this first. In about 12 minutes I'll show you where the money leaks out of a business that already works, and how to find it in your own numbers.</p>
 
   <div class="video" id="video"></div>
   <div id="ctaWrap" hidden>
@@ -115,7 +116,7 @@ footer a{color:var(--muted)}
 
   <section class="block" id="apply" aria-labelledby="applyh">
     <p class="label">See if it's a fit</p>
-    <h2 id="applyh">A few questions, <mark>about 3 minutes.</mark></h2>
+    <h2 id="applyh">A few questions, <mark>about 4 minutes.</mark></h2>
     <p class="sub">I read every application myself. If it's a fit, you can book a call with me straight away.</p>
     <div class="apply" id="app" aria-live="polite"></div>
     <p class="fine">Your answers stay private.</p>
@@ -134,7 +135,7 @@ footer a{color:var(--muted)}
     <div class="guar">
       <p class="big">$100,000</p>
       <p>found, or you don't pay.</p>
-      <p class="bl">The audit is <b>$10,000</b>. If we don't find at least $100,000 a year you can recover from the business you already run, you don't owe a dollar.</p>
+      <p class="bl">The audit is <b>$10,000</b>. If I don't find at least $100,000 a year you can recover from the business you already run, you don't owe a dollar.</p>
     </div>
   </section>
 
@@ -166,7 +167,9 @@ var CTA_AT = 400;
   document.getElementById('ctaBtn').addEventListener('click',function(){ev('watch_cta_click');});
   ev('watch_view');
   if(!VIDEO_SRC){
-    box.innerHTML='<div class="ph"><div><b>Video coming soon</b><span>In the meantime, answer the questions below.</span></div></div>';
+    // No video yet: never promise one. Hide the player, reword the lead, go straight to the questions.
+    box.hidden=true;
+    var ld=document.getElementById('lead'); if(ld) ld.textContent="Answer a few quick questions. If it's a fit, you book a call with me straight away and I'll show you where the money leaks out of your business.";
     showCta();
   }else if(/\.(mp4|webm|mov)(\?|$)/i.test(VIDEO_SRC)){
     var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=VIDEO_SRC;if(VIDEO_POSTER)v.poster=VIDEO_POSTER;

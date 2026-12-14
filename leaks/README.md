@@ -23,7 +23,7 @@ A new scorecard, tested against `/checklist/` (which stays live and untouched).
 Each option is scored `fixed` (1 point), `partial` (0.5), `leak` (0) or `na` (not applicable, counts as 1).
 An open leak = any answer scored `partial` or `leak`. Total leaks = count of open leaks (0 to 15).
 Layer share = points / questions in that layer. Weakest layer = lowest share; ties go to the earlier layer in this order: Acquisition, Conversion, Order value, Lifetime value, Measurement. No open leaks = no weakest layer.
-Leak Score = round(100 × points / 15). Bands: 0-39 Leaking heavily, 40-69 Strong foundations, real leaks, 70-89 Tight, a few leaks, 90-100 Very tight. Calibration: the middle option everywhere scores 40.
+Leak Score = round(100 × points / 15). Bands: 0-39 Leaking heavily, 40-69 Good base, real leaks to fix, 70-89 Tight, a few leaks, 90-100 Very tight. Calibration: the middle option everywhere scores 40.
 The dollar figure (an estimate that moves with their answers) = band midpoint × 10% × the share of their weakest layer that is still open (1 - layer share), rounded (to $1,000 under $100K, else $10,000). Midpoints: Under $1M = $500K, $1M-3M = $2M, $3M-10M = $6.5M, $10M+ = $10M (the bottom of that band, said on the report). The report shows the maths and a monthly figure (value / 12) tied to their urgency answer. Not shown when the weakest layer is Measurement or there are no open leaks.
 
 GA4 events: leaks_start, leaks_answer (q_id, q_index, step, steps, score), leaks_exit (step, step_type, q_id; sent once with transport beacon when the tab is hidden or closed before the result), leaks_complete, leaks_email, report_view, report_cta.
@@ -82,7 +82,7 @@ Two events per person, sharing `session_id`:
   "open_note": "free text, up to 500 characters, empty if skipped",
   "commit_90d": "yes | maybe | no",
   "score_100": 54,
-  "score_band": "Strong foundations, real leaks",
+  "score_band": "Good base, real leaks to fix",
   "qualified": true,
 
   "first_name": "only on email_submitted",

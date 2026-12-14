@@ -6,6 +6,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LSN4H7Q0SC');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Leak Report | Marisha Lakhiani</title>
+<link rel="canonical" href="https://marishalakhiani.com/leaks/report/">
+<meta name="description" content="Your Leak Report: your weakest layer, your top 3 leaks and what to fix first, from Marisha Lakhiani's Leak Scorecard.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,7 +208,7 @@ details ul{margin-top:12px}
   var ranked=L.rankedLeaks(a,s), top=ranked.slice(0,3), rest=ranked.slice(3);
   function item(i,withLayer){
     var op=L.option(i,a), v=L.qv(i), part=op.score==='partial';
-    return '<li id="leak-'+L.Q[i].id+'">'+(withLayer?'<span class="lay">'+L.LAYERS[v.layer]+(part?' · partly there':'')+'</span>':'')+'<b>'+esc(L.titleFor(i,a))+'</b><em>You answered: '+esc(op.label)+'</em><span><strong>Why it matters:</strong> '+esc(v.cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(v.fix)+'</span></li>';
+    return '<li id="leak-'+L.Q[i].id+'">'+(withLayer?'<span class="lay">'+L.LAYERS[v.layer]+(part?' · partly there':'')+'</span>':'')+'<b>'+esc(L.titleFor(i,a))+'</b><em>'+(/[a-z]/i.test(op.label)?'You answered: '+esc(op.label):'You answered '+esc(op.label)+' to: '+esc(v.ask||''))+'</em><span><strong>Why it matters:</strong> '+esc(v.cost)+'</span><span class="qf"><strong>Do this week:</strong> '+esc(v.fix)+'</span></li>';
   }
   var leaks='';
   if(top.length){

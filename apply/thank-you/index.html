@@ -61,12 +61,12 @@ body.lk a{color:#111014}
 </style>
 </head>
 <body><header class="top"><div class="wrap">
-<a class="mono" href="../../" aria-label="Marisha Lakhiani, home">Marisha <i>Lakhiani</i></a>
+<a class="mono" href="../../" aria-label="Marisha Lakhiani, home">M<i>L</i></a>
 <nav aria-label="Main"><ul class="cap"><li><a href="../../apply/" aria-current=page>The Audit</a></li><li><a href="../../leaks/">Leak Scorecard</a></li><li><a href="../../audit/">Funnel Map</a></li><li><a href="../../blog/">Guides</a></li></ul></nav>
 </div></header>
 <main><section class="phead bone" id="ty-book" hidden><div class="wrap center">
 <p class="cap cog">Pick your time</p><h1 class="d1" style="margin-top:22px">You're a fit. <em>Pick your time.</em></h1>
-<p class="lead" id="ty-lead" style="max-width:600px;margin:26px auto 0">From your answers, the audit could be a fit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
+<p class="lead" id="ty-lead" style="max-width:600px;margin:26px auto 0">From your answers, you're a fit for the audit. Choose a time that works for you below. It's a focused 15-minute call, and I'll look at your business before we talk.</p>
 </div>
 <div class="wrap" style="margin-top:40px"><div id="ty-leaks" hidden style="max-width:640px;margin:0 auto;border:1px solid var(--line,rgba(20,17,15,.14));padding:24px 26px;background:var(--paper,#FAF7F2)"><p class="cap cog">What we'll look at together</p><p id="ty-leaks-weak" style="margin-top:12px;font-size:18px"></p><ol id="ty-leaks-top" style="margin:12px 0 0;padding-left:20px;line-height:1.55"></ol><p style="margin-top:14px;color:var(--muted,#6b6560)">Your answers are saved, no need to repeat them.</p></div></div>
 <div class="wrap" style="margin-top:48px"><p id="ty-direct" class="ty-direct" hidden></p><div class="form" style="padding:10px"><div id="ty-widget" style="min-width:280px;height:760px"></div></div>
@@ -114,6 +114,21 @@ window.addEventListener('scroll',u,{passive:true});u();})();
   var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
   /* Arriving from the Leak Scorecard: show what we'll cover, from their saved answers (no personal data in the URL). */
   var dl=document.getElementById('ty-direct'); if(dl){dl.innerHTML='Calendar not loading? <a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open my calendar in a new tab</a>.';dl.hidden=false;}
+  /* Arriving from the Funnel Map: same look as the quizzes, with their business and top leaks. */
+  if(!fromLeaks&&q.get('utm_source')==='funnel_map'){
+    var mb=null; try{mb=JSON.parse(sessionStorage.getItem('map_booking')||'null');}catch(e){mb=null;}
+    document.body.classList.add('lk');
+    try{var fl2=document.createElement('link');fl2.rel='stylesheet';fl2.href='https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap';document.head.appendChild(fl2);}catch(e){}
+    var mono2=document.querySelector('header.top .mono'); if(mono2){mono2.innerHTML='M<i>L</i>';mono2.setAttribute('aria-label','Marisha Lakhiani, home');}
+    var h1m=book.querySelector('h1'); if(h1m) h1m.innerHTML='Your map is in. <em>Pick your time.</em>';
+    var capm=book.querySelector('.cap'); if(capm) capm.textContent='Your funnel map is in';
+    var ldm=document.getElementById('ty-lead');
+    if(ldm){ var clean=function(t){return String(t||'').replace(/[<>&]/g,'');};
+      ldm.innerHTML=(mb&&mb.top&&mb.top[0]?'Your biggest leak'+(mb.business?' at <b>'+clean(mb.business)+'</b>':'')+': <b>'+clean(mb.top[0])+'</b>. ':'')+'Pick a time below for a focused 15-minute call. I\'ll have your map open before we talk, and we\'ll start with the leak I\'d fix first.'; }
+    try{ if(mb&&mb.top&&mb.top.length){ var bxm=document.getElementById('ty-leaks'), wkm=document.getElementById('ty-leaks-weak'), olm=document.getElementById('ty-leaks-top');
+      wkm.textContent='Fix these first, from your map:'; mb.top.slice(0,3).forEach(function(t){var li=document.createElement('li');li.textContent=t;olm.appendChild(li);}); bxm.hidden=false; } }catch(e){}
+    try{document.title='Book your call | Marisha Lakhiani';}catch(e){}
+  }
   if(fromLeaks){
     document.body.classList.add('lk');
     try{var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700&display=swap';document.head.appendChild(fl);}catch(e){}

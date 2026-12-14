@@ -97,7 +97,7 @@
   // ------------------------------------------------------------------- gate
   function renderGate() {
     state.stage = 'gate'; ev('map_gate_view');
-    app.innerHTML = '<section class="screen"><div class="prog"><i style="width:96%"></i></div><h2 class="qtext">Where should I send your map?</h2><p class="help">It takes 2 to 3 minutes to build. I’ll show it here and email you a copy to keep.</p>' +
+    app.innerHTML = '<section class="screen"><div class="prog"><i style="width:96%"></i></div><h2 class="qtext">Where should I send your map?</h2><p class="help">It takes 2 to 4 minutes to build. I’ll show it here and email you a copy to keep.</p>' +
       '<form class="gate" id="gate" novalidate><label>First name<input id="fn" autocomplete="given-name" required></label><label>Email<input id="em" type="email" autocomplete="email" required></label><input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website_hp" id="hp"><p class="err" id="gerr" role="alert"></p><button class="btn" type="submit">Build my funnel map</button><p class="fine">You’ll also get my newsletter. Unsubscribe anytime.</p></form></section>';
     window.scrollTo(0, 0);
     document.getElementById('gate').addEventListener('submit', function (e) {
@@ -124,7 +124,7 @@
     state.stage = 'build';
     var host = (state.url || '').replace(/^https?:\/\//, '').split('/')[0];
     app.className = '';
-    app.innerHTML = '<section class="screen"><h2 class="qtext">Building your funnel map</h2><p class="help">This takes 2 to 3 minutes. Keep this page open. I’m opening ' + esc(host) + ' in a real browser, walking your funnel pages and researching your market as you watch.</p><ul class="loader">' + STEPS.map(function (s) { return '<li data-k="' + s[0] + '"><i></i><span>' + esc(s[1]) + '<small></small></span></li>'; }).join('') + '</ul></section>';
+    app.innerHTML = '<section class="screen"><h2 class="qtext">Building your funnel map</h2><p class="help">This takes 2 to 4 minutes. Keep this page open. I’m opening ' + esc(host) + ' in a real browser, walking your funnel pages and researching your market as you watch.</p><ul class="loader">' + STEPS.map(function (s) { return '<li data-k="' + s[0] + '"><i></i><span>' + esc(s[1]) + '<small></small></span></li>'; }).join('') + '</ul></section>';
     window.scrollTo(0, 0);
     setStep('site', 'Reading ' + host);
     var body = JSON.stringify({ url: state.url, firstName: state.firstName, email: state.email, website_hp: state.hp || '', answers: state.answers, utm: utm });
@@ -177,6 +177,8 @@
   function renderResults(m) {
     var seg = (m.meta && m.meta.segment) || ((state.answers.revenue === '80k_250k' || state.answers.revenue === '250k_plus') ? 'audit' : (state.answers.revenue ? 'diy' : 'audit'));
     var top = m.leaks[0];
+    /* Carry the map's headline into the booking page (no personal data in the URL). */
+    try { sessionStorage.setItem('map_booking', JSON.stringify({ business: m.business || '', top: (m.leaks || []).slice(0, 3).map(function (l) { return l.title; }), id: (m.meta && m.meta.id) || '' })); } catch (x) {}
     var nowV = total(m.value.now), nextV = total(m.value.next), maxV = Math.max(nextV, nowV, 1);
     var haveCount = m.ladder.filter(function (r) { return r.status !== 'new'; }).length;
     var paid = m.ladder.filter(function (r) { return r.price > 0; });
@@ -236,13 +238,29 @@
     // 6. details
     h += '<section class="sec"><h2 style="font-size:22px">The details</h2>';
     h += '<details><summary>Why this funnel: ' + esc(m.funnelType.name) + '</summary><div class="in"><ul>' + m.funnelType.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><p style="margin-top:8px"><b>Test second:</b> ' + esc(m.funnelType.second.name) + '. ' + esc(m.funnelType.second.why) + '</p>' + (m.funnelType.example.url ? '<p style="margin-top:8px"><b>Study this one:</b> <a class="small-a" href="' + href(m.funnelType.example.url) + '" target="_blank" rel="noopener">' + esc(m.funnelType.example.name) + '</a>. ' + esc(m.funnelType.example.look) + '</p>' : '') + '</div></details>';
-    h += '<details><summary>Your competitors’ ladders</summary><div class="in comp">' + m.competitors.map(function (c) {
-      return '<div><b>' + (c.url ? '<a class="small-a" href="' + href(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</b>Entry: ' + esc(c.entry) + '<br>First offer: ' + esc(c.first) + '<br>Then: ' + esc(c.ladder) + '<br><i>Learn: ' + esc(c.learn) + '</i></div>';
-    }).join('') + '</div></details>';
-    h += '<details><summary>Your market and your gap</summary><div class="in"><p>' + esc(m.market.line) + ' ' + esc(m.market.stage) + ' ' + esc(m.market.awareness) + '</p><p style="margin-top:6px">Market size: ' + esc(m.market.size) + '</p><div class="gap3" style="margin-top:10px"><div><h4>Everyone does</h4><ul>' + m.gap.everyone.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div><h4>Nobody does well</h4><ul>' + m.gap.nobody.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div><h4>You have</h4><ul>' + m.gap.you.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div><p style="margin-top:10px"><b>Your line:</b> ' + esc(m.gap.line) + '</p></div></details>';
+    // Research gaps never show as "not found" or "hit a limit" (also cleans maps saved before the fix).
+    var NF = /^\s*(not found|n\/a|unknown|none found|not checked( yet)?)\b|search limit|research (hit|was|skipped)|not checked yet/i;
+    var ok = function (x) { return x && !NF.test(x); };
+    var comps = (m.competitors || []).filter(function (c) { return c.name && (ok(c.entry) || ok(c.first) || ok(c.ladder)); });
+    if (comps.length) {
+      h += '<details><summary>Your competitors’ ladders</summary><div class="in comp">' + comps.map(function (c) {
+        var rows = [];
+        if (ok(c.entry)) rows.push('Entry: ' + esc(c.entry));
+        if (ok(c.first)) rows.push('First offer: ' + esc(c.first));
+        if (ok(c.ladder)) rows.push('Then: ' + esc(c.ladder));
+        if (ok(c.learn)) rows.push('<i>Learn: ' + esc(c.learn) + '</i>');
+        return '<div><b>' + (c.url ? '<a class="small-a" href="' + href(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : esc(c.name)) + '</b>' + rows.join('<br>') + '</div>';
+      }).join('') + '</div></details>';
+    }
+    var mk = m.market || {}, gp = m.gap || {};
+    var mline = [mk.line, mk.stage, mk.awareness].filter(ok).map(esc).join(' ');
+    var cols = [['Everyone does', gp.everyone], ['Nobody does well', gp.nobody], ['You have', gp.you]].map(function (c) { return [c[0], (c[1] || []).filter(ok)]; }).filter(function (c) { return c[1].length; });
+    if (mline || ok(mk.size) || cols.length || ok(gp.line)) {
+      h += '<details><summary>Your market and your gap</summary><div class="in">' + (mline ? '<p>' + mline + '</p>' : '') + (ok(mk.size) ? '<p style="margin-top:6px">Market size: ' + esc(mk.size) + '</p>' : '') + (cols.length ? '<div class="gap3" style="margin-top:10px">' + cols.map(function (c) { return '<div><h4>' + c[0] + '</h4><ul>' + c[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' : '') + (ok(gp.line) ? '<p style="margin-top:10px"><b>Your line:</b> ' + esc(gp.line) + '</p>' : '') + '</div></details>';
+    }
     h += '<details><summary>A headline to start with</summary><div class="in"><p style="font-family:var(--head);font-weight:900;font-size:22px;color:var(--ink)">' + esc(m.copy.headline) + '</p><p>' + esc(m.copy.sub) + '</p></div></details>';
     h += '<details><summary>Do this week</summary><div class="in"><ol>' + m.thisWeek.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div></details>';
-    h += '<details><summary>What I assumed</summary><div class="in"><ul>' + m.assumptions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></details>';
+    h += '<details><summary>What I assumed</summary><div class="in"><ul>' + (m.assumptions || []).filter(ok).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></details>';
     h += '<details><summary>Sources</summary><div class="in"><ul>' + m.sources.map(function (s) { return '<li><a class="small-a" href="' + href(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>'; }).join('') + '</ul></div></details></section>';
 
     app.className = 'wide'; app.innerHTML = h; window.scrollTo(0, 0);
