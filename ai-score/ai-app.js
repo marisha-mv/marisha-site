@@ -167,7 +167,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
   /* Systems we built at Mindvalley, shown right after the section they match. Impact lines are qualitative, no invented numbers. */
   var SYS = {
-    content: { name: 'Content Studio', img: '/img/ai-proof/banner-factory.jpg', alt: 'Content Studio, figures blurred', cap: 'Real screen. Figures blurred.',
+    content: { name: 'Content Studio', img: '/img/ai-proof/content-studio-campaign.jpg', alt: 'Content Studio, figures blurred', cap: 'Real screen. Figures blurred.',
       does: 'It runs our campaigns end to end: every page, email and ad. It tracks what performs and gets better every time it produces something.',
       impact: 'Whole campaigns in one place, each one better than the last.' },
     crm: { name: 'CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',

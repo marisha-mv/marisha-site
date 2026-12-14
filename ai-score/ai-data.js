@@ -109,7 +109,7 @@ window.AIS = (function () {
   /* The AI system I'd build first for each area, with a real system as the example. No invented numbers. */
   var SYSTEMS = {
     a1: { name: 'Content engine', does: 'Produces the content for every campaign in your voice: pages, emails, ads and posts. It tracks what performs and gets sharper with every campaign.',
-      mv: 'Content Studio runs whole campaigns: it produces all the content for each one, from pages to emails to ads, tracks how every piece performs, and gets better every time it produces something.', img: '/img/ai-proof/banner-factory.jpg', imgAlt: 'Content Studio, figures blurred' },
+      mv: 'Content Studio runs whole campaigns: it produces all the content for each one, from pages to emails to ads, tracks how every piece performs, and gets better every time it produces something.', img: '/img/ai-proof/content-studio-campaign.jpg', imgAlt: 'Content Studio, figures blurred' },
     a2: { name: 'Sales follow-up agent', does: 'Answers new leads fast, scores them, and follows up by email and DM so nobody goes cold.',
       mv: 'CRM: every customer in one record, with an AI companion that answers questions like "who are our 10 highest-paying customers?".', img: '/img/ai-proof/crm-companion.jpg', imgAlt: 'CRM with its AI companion' },
     a3: { name: 'Support and community concierge', does: 'Sorts every question and comment, drafts replies in your voice, and only hands the tricky ones to a person.',
