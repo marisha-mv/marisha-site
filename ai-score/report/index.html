@@ -163,11 +163,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     if (r.upHigh > 0) cells.push('<div><b>' + M(r.upLow) + ' to ' + M(r.upHigh) + '</b><span>possible extra sales a year</span></div>');
     else if (r.timeLikely > 0) cells.push('<div><b>' + M(r.timeCons) + ' to ' + M(r.timeLikely) + '</b><span>of team time a year</span></div>');
     if (!cells.length && !(r.fromNote && !r.moneyHigh)) cells.push('<div><b>Drives revenue</b><span>you said this area drives your money</span></div>');
-    var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>' + (sy.mine ? 'My Agent HQ, as it runs today.' : 'Real screen. Figures blurred.') + '</figcaption></figure>' : '';
+    var img = sy.img ? '<figure class="sysimg"><img src="' + sy.img + '" alt="' + esc(sy.imgAlt) + '" width="960" height="600" loading="lazy"><figcaption>' + (sy.mine ? 'Agent HQ, as it runs today.' : 'Real screen. Figures blurred.') + '</figcaption></figure>' : '';
     var fromNote = r.fromNote ? '<p class="ready"><b>You said this is the one thing you\'d hand to AI tomorrow,</b> so it leads your plan.</p>' : '';
     return '<div class="sys" id="sys-' + r.id + '"><p class="n">System ' + (i + 1) + ' · ' + esc(r.area.name) + '</p><h3>' + esc(sy.name) + '</h3><span class="q">' + (r.fromNote && r.quad === 'leave' ? 'Your pick' : q.name) + '</span>' +
       '<p>' + esc(sy.does) + '</p>' + (cells.length ? '<div class="nums"' + (cells.length < 2 ? ' style="grid-template-columns:1fr"' : '') + '>' + cells.join('') + '</div>' : '') +
-      fromNote + '<p class="ready"><b>How fast:</b> ' + ready + '</p><div class="mv"><b>' + (sy.mine ? 'In my business' : 'Real system') + '</b>' + esc(sy.mv) + '</div>' + img + '</div>';
+      fromNote + '<p class="ready"><b>How fast:</b> ' + ready + '</p><div class="mv"><b>' + esc(sy.name) + '</b>' + esc(sy.mv) + '</div>' + img + '</div>';
   }
 
   function diyHtml() {

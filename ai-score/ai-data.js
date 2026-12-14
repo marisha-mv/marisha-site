@@ -121,7 +121,7 @@ window.AIS = (function () {
     a6: { name: 'Finance and hiring ops agent', does: 'Handles invoices, payouts, hiring admin and the follow-ups that eat your week.',
       mv: 'Aira: an AI profit analyst that reads the money side every day: what came in, what it cost after refunds, and which fix is worth the most.', img: '', imgAlt: '' },
     a7: { name: 'Product builder', does: 'Builds internal apps, funnels and tests for you, so ideas ship in days, not months.',
-      mv: 'A fleet of AI agents builds and tests my pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'My Agent HQ', mine: true }
+      mv: 'A fleet of AI agents builds and tests my pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'Agent HQ', mine: true }
   };
 
   /* Build it yourself: plain first steps for each system, shown to owners who want to build it themselves. No tools they must buy, no invented numbers. */

@@ -176,7 +176,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     aira: { name: 'Aira and Analyst OS, the AI profit analyst', chat: true,
       does: 'It reads the whole funnel, finds the gaps, then asks:',
       impact: 'You stop guessing. The system makes the next move.' },
-    hq: { name: 'My Agent HQ', mine: true, img: '/img/ai-proof/agent-hq-home.jpg', alt: 'My Agent HQ mission control', cap: 'My Agent HQ, as it runs today.',
+    hq: { name: 'Agent HQ', mine: true, img: '/img/ai-proof/agent-hq-home.jpg', alt: 'Agent HQ mission control', cap: 'Agent HQ, as it runs today.',
       does: 'One AI agent for every project I run. Each one recommends the next move and builds it after I approve.',
       impact: 'When I give feedback once, every agent learns it, across every project.' }
   };
@@ -238,7 +238,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
         '<div class="bub ai">We should test a new price. Should I run the test?</div>' +
         '<div class="bub me">Yes.</div></div>'
       : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
-    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">' + (x.mine ? 'My system' : 'Real system') + '</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
+    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">' + esc(x.name) + '</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
       '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
       '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
       '<div class="foryou"><span>What this could look like for you</span><p>' + esc(x.you) + '</p></div>' +
