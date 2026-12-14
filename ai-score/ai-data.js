@@ -106,20 +106,20 @@ window.AIS = (function () {
       { id: 'teach', label: 'Show me, I will build it myself' }, { id: 'follow', label: 'Step by step, follow along' }, { id: 'unsure', label: 'Not sure yet' }] }
   ];
 
-  /* The AI system I'd build first for each area, with what we built at Mindvalley as the example. No invented numbers. */
+  /* The AI system I'd build first for each area, with a real system as the example. No invented numbers. */
   var SYSTEMS = {
     a1: { name: 'Content engine', does: 'Produces the content for every campaign in your voice: pages, emails, ads and posts. It tracks what performs and gets sharper with every campaign.',
-      mv: 'At Mindvalley we built Content Studio. It runs our campaigns: it produces all the content for each one, from pages to emails to ads, tracks how every piece performs, and gets better every time it produces something.', img: '/img/ai-proof/banner-factory.jpg', imgAlt: 'Mindvalley Content Studio, figures blurred' },
+      mv: 'Content Studio runs whole campaigns: it produces all the content for each one, from pages to emails to ads, tracks how every piece performs, and gets better every time it produces something.', img: '/img/ai-proof/banner-factory.jpg', imgAlt: 'Content Studio, figures blurred' },
     a2: { name: 'Sales follow-up agent', does: 'Answers new leads fast, scores them, and follows up by email and DM so nobody goes cold.',
-      mv: 'At Mindvalley we built a CRM where every customer sits in one record, with an AI companion that answers questions like "who are our 10 highest-paying customers?".', img: '/img/ai-proof/crm-companion.jpg', imgAlt: 'Mindvalley CRM with its AI companion' },
+      mv: 'CRM: every customer in one record, with an AI companion that answers questions like "who are our 10 highest-paying customers?".', img: '/img/ai-proof/crm-companion.jpg', imgAlt: 'CRM with its AI companion' },
     a3: { name: 'Support and community concierge', does: 'Sorts every question and comment, drafts replies in your voice, and only hands the tricky ones to a person.',
-      mv: 'At Mindvalley we built an Instagram agent that sorts comments and DMs into sales, support, questions and spam, and drafts replies in the brand voice.', img: '/img/ai-proof/social-intel-local.jpg', imgAlt: 'Mindvalley Social Intelligence dashboard' },
+      mv: 'Social Intelligence: an Instagram agent that sorts comments and DMs into sales, support, questions and spam, and drafts replies in the brand voice.', img: '/img/ai-proof/social-intel-local.jpg', imgAlt: 'Social Intelligence dashboard' },
     a4: { name: 'Client onboarding and delivery copilot', does: 'Onboards each client, remembers their context, and prepares your sessions so delivery takes less of you.',
-      mv: 'At Mindvalley we built a companion that remembers each member and turns the content library into a personal coaching relationship.', img: '', imgAlt: '' },
+      mv: 'A member companion that remembers each member and turns the content library into a personal coaching relationship.', img: '', imgAlt: '' },
     a5: { name: 'Founder dashboard and reporting agent', does: 'Pulls your numbers into one weekly brief, says what changed and why, and flags what needs you.',
-      mv: 'At Mindvalley our team uses AI analysts you can ask in plain English, which read the data and say what changed, why, and where to move the money.', img: '', imgAlt: '' },
+      mv: 'Analyst OS: AI analysts you can ask in plain English, which read the data and say what changed, why, and where to move the money.', img: '', imgAlt: '' },
     a6: { name: 'Finance and hiring ops agent', does: 'Handles invoices, payouts, hiring admin and the follow-ups that eat your week.',
-      mv: 'At Mindvalley an AI profit analyst reads the money side every day: what came in, what it cost after refunds, and which fix is worth the most.', img: '', imgAlt: '' },
+      mv: 'Aira: an AI profit analyst that reads the money side every day: what came in, what it cost after refunds, and which fix is worth the most.', img: '', imgAlt: '' },
     a7: { name: 'Product builder', does: 'Builds internal apps, funnels and tests for you, so ideas ship in days, not months.',
       mv: 'A fleet of AI agents builds and tests my pages and apps, and only ships after I approve.', img: '/img/ai-proof/agent-hq-home.jpg', imgAlt: 'My Agent HQ', mine: true }
   };

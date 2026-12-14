@@ -167,11 +167,11 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   }
   /* Systems we built at Mindvalley, shown right after the section they match. Impact lines are qualitative, no invented numbers. */
   var SYS = {
-    content: { name: 'Content Studio', img: '/img/ai-proof/banner-factory.jpg', alt: 'Mindvalley Content Studio, figures blurred', cap: 'Real screen. Figures blurred.',
+    content: { name: 'Content Studio', img: '/img/ai-proof/banner-factory.jpg', alt: 'Content Studio, figures blurred', cap: 'Real screen. Figures blurred.',
       does: 'It runs our campaigns end to end: every page, email and ad. It tracks what performs and gets better every time it produces something.',
       impact: 'Whole campaigns in one place, each one better than the last.' },
-    crm: { name: 'The Mindvalley CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'The Mindvalley CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',
-      does: 'It manages the entire Mindvalley customer base. Every customer gets messages based on their behaviour, their interests and their goals.',
+    crm: { name: 'CRM', img: '/img/ai-proof/crm-companion.jpg', alt: 'CRM with its AI companion', cap: 'Real screen. Names and totals blurred.',
+      does: 'It manages the entire customer base. Every customer gets messages based on their behaviour, their interests and their goals.',
       impact: 'The emails convert better, because every one is personal.' },
     aira: { name: 'Aira and Analyst OS, the AI profit analyst', chat: true,
       does: 'It reads the whole funnel, finds the gaps, then asks:',
@@ -223,10 +223,10 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
       if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s how I handle that in my business:';
       return 'Here\'s a system I run my own business on:';
     }
-    if (c.why === 'area') return 'You said ' + areaName(c.ref) + ' eats most of your week. Here\'s how we handle that at Mindvalley:';
-    if (c.why === 'driver') return 'You said ' + areaName(c.ref) + ' drives your revenue. Here\'s how we make it work harder at Mindvalley:';
-    if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s how we catch that at Mindvalley:';
-    return 'Here\'s another system we run Mindvalley on:';
+    if (c.why === 'area') return 'You said ' + areaName(c.ref) + ' eats most of your week. Here\'s the system that handles that:';
+    if (c.why === 'driver') return 'You said ' + areaName(c.ref) + ' drives your revenue. Here\'s the system that makes it work harder:';
+    if (c.why === 'leak') return 'You said: ' + leakLabel(c.ref).charAt(0).toLowerCase() + leakLabel(c.ref).slice(1) + '. Here\'s the system that catches that:';
+    return 'Here\'s another system:';
   }
   window.__AIS_pickSystems = pickSystems;
   function sysScreen(slot) {
@@ -238,7 +238,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
         '<div class="bub ai">We should test a new price. Should I run the test?</div>' +
         '<div class="bub me">Yes.</div></div>'
       : '<figure class="sysimg"><img src="' + x.img + '" alt="' + esc(x.alt) + '" width="960" height="600"><figcaption>' + esc(x.cap) + '</figcaption></figure>';
-    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">' + (x.mine ? 'My system' : 'Built at Mindvalley') + '</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
+    show(progress() + '<div class="proofscr sys" data-sys="' + k + '" data-why="' + c.why + '"><p class="kick">' + (x.mine ? 'My system' : 'Real system') + '</p><h2 style="margin-top:10px">' + esc(x.h) + '</h2>' +
       '<p class="sysname">' + esc(x.name) + '</p><p class="sysdoes">' + esc(x.does) + '</p>' + visual +
       '<div class="impact"><span>Impact</span><p>' + esc(x.impact) + '</p></div>' +
       '<div class="foryou"><span>What this could look like for you</span><p>' + esc(x.you) + '</p></div>' +
