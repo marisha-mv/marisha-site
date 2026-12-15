@@ -395,7 +395,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
     /* Every business owner sees both ways forward in the email too: done for you (the call) and the build kit. qualified sets which one leads. */
     if (!consumer && x.seg !== 'employee') {
       payload.booking_url = A.calendlyUrl('band-' + x.bandName, fn, em, A.srcTag(utm), 'email');
-      payload.kit_url = payload.report_url + '#kit';
+      payload.kit_url = (x.m && x.m.top && x.m.top[0] && A.sellsCE(x.m.top[0].id)) ? A.ceUrl(x.bandName, A.srcTag(utm)) : payload.report_url + '#kit';
     }
     payload.score = x.n;
     payload.band = x.bandName;

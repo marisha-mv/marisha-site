@@ -179,9 +179,15 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
   /* Two ways forward, side by side, for every business size. $500K+: done for you leads. Under $500K: the build kit leads. */
   function optionsHtml(builtFirst, call) {
     var r = top[0], sy = r ? A.SYSTEMS[r.id].name.toLowerCase() : 'first AI system';
-    var built = '<div class="opt2' + (builtFirst ? ' pri' : '') + '" id="built"><p class="o-k">Have it built for you</p><h3>My team builds your ' + esc(sy) + '</h3>' +
+    var built = '<div class="opt2' + (builtFirst ? ' pri' : '') + '" id="built"><p class="o-k">Build it for me</p><h3>My team builds your ' + esc(sy) + '</h3>' +
       '<p>A 15-minute AI Leverage Call. We map where AI makes your business money and scope your first system. If it makes sense, we build it around how you already work.</p>' +
-      '<a class="' + (builtFirst ? 'btn' : 'btn2') + ' cta-built cta-call" href="' + (builtFirst ? '#cal' : esc(call)) + '"' + (builtFirst ? '' : ' target="_blank" rel="noopener"') + '>Book my AI Leverage Call</a></div>';
+      '<a class="' + (builtFirst ? 'btn' : 'btn2') + ' cta-built cta-call" href="' + (builtFirst ? '#cal' : esc(call)) + '"' + (builtFirst ? '' : ' target="_blank" rel="noopener"') + '>Build my system for me</a></div>';
+    if (r && A.sellsCE(r.id)) {
+      var ce = '<div class="opt2' + (builtFirst ? '' : ' pri') + '" id="kit"><p class="o-k">Build it yourself</p><h3>The Content Engine</h3>' +
+        '<p>The dashboard and AI skills that run your ads, social and email inside your own Claude. One payment, yours to keep.</p>' +
+        '<a class="' + (builtFirst ? 'btn2' : 'btn') + ' cta-kit cta-ce" href="' + esc(A.ceUrl(s.band.name, SRC)) + '">Get the Content Engine: $97</a></div>';
+      return '<div class="two">' + (builtFirst ? built + ce : ce + built) + '</div>';
+    }
     var kit = '<div class="opt2' + (builtFirst ? '' : ' pri') + '" id="kit"><p class="o-k">Build it yourself</p><h3>The build kit for your ' + esc(sy) + '</h3>' +
       '<p>The exact prompts and setup I use, step by step. It isn\'t out yet, so leave your email and I\'ll send it to you the day it\'s ready.</p>' +
       (who.email ? '<button type="button" class="' + (builtFirst ? 'btn2' : 'btn') + ' cta-kit" id="kitgo">Get the build kit</button>'

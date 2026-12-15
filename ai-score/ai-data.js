@@ -3,6 +3,14 @@
    Method notes (what each number means) are shown on the report under "How we worked this out". */
 window.AIS = (function () {
   var VARIANT = 'ai_v3';
+  /* Content Engine on sale? Flip to true once the $97 Payment Link is on /content-engine/. It switches the report's
+     "Build it yourself" box (content plans) and the report email from the build-kit list to the Content Engine page. */
+  var CE_LIVE = false;
+  function ceUrl(bandName, src) {
+    return 'https://marishalakhiani.com/content-engine/?utm_source=ai_score&utm_medium=report&utm_campaign=' +
+      encodeURIComponent(String(bandName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')) + (src ? '&utm_content=' + encodeURIComponent(src) : '');
+  }
+  function sellsCE(id) { return CE_LIVE && id === 'a1'; }
 
   /* Revenue bands. mid = conservative midpoint used only for the possible extra sales figure. */
   var BANDS = [
@@ -379,5 +387,6 @@ window.AIS = (function () {
     SYSTEMS: SYSTEMS, QUADS: QUADS, SCORE_BANDS: SCORE_BANDS, OBJECTIONS: OBJECTIONS, CALENDLY: CALENDLY,
     band: band, qById: qById, opt: opt, matrix: matrix, money: money, score: score, consumerScore: consumerScore, headline: headline,
     BUILD_STEPS: BUILD_STEPS, srcTag: srcTag, worthHtml: worthHtml, repMid: repMid,
+    CE_LIVE: CE_LIVE, ceUrl: ceUrl, sellsCE: sellsCE,
     segment: segment, calendlyUrl: calendlyUrl, bandLine: bandLine, noteArea: noteArea, consumerTips: consumerTips, hourly: hourly, founderRate: founderRate, encode: encode, decode: decode, moneyFmt: moneyFmt, scoreBand: scoreBand };
 })();
