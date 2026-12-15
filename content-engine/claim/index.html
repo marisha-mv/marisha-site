@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Content Engine | Marisha Lakhiani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/audit/map.css?v=2">
+<style>.top a.mono{color:var(--ink);text-decoration:none}.c{margin-top:24px}.c p{margin-top:12px;color:var(--soft)}.c .btn{margin-top:22px}.steps{margin:18px 0 0;padding-left:20px;color:var(--soft)}.steps li{margin-bottom:8px}</style>
+</head>
+<body>
+<header class="top"><a class="mono" href="/" aria-label="Marisha Lakhiani">M<i>L</i></a></header>
+<main>
+  <section class="c" id="c">
+    <h1>Getting your <mark>Content Engine</mark> ready…</h1>
+    <p>One moment while I confirm your payment.</p>
+  </section>
+</main>
+<footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
+<script>
+(function(){
+  var API='https://marisha-email-api.vercel.app/api/content-engine-claim';
+  var box=document.getElementById('c');
+  var sid=new URLSearchParams(location.search).get('session_id')||'';
+  function show(html){box.innerHTML=html;}
+  var help='Email <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> and I\'ll sort it straight away.';
+  if(!/^cs_[A-Za-z0-9_]+$/.test(sid)){show('<h1>Your download link is in your email</h1><p>I sent it to the address you used at checkout. Can\'t find it? '+help+'</p>');return;}
+  fetch(API+'?format=json&session_id='+encodeURIComponent(sid)).then(function(r){return r.json();}).then(function(d){
+    if(d&&d.ok&&d.download){
+      show('<h1>Your <mark>Content Engine</mark> is ready.</h1><p>Thank you. Here is your download. I\'ve also emailed you this link, so keep that email.</p>'+
+        '<a class="btn" href="'+d.download+'">Download the Content Engine</a>'+
+        '<ol class="steps"><li>Unzip it and open <b>INSTALL.md</b>. Setup takes about 10 minutes.</li><li>Type <b>start</b>. It learns your business once.</li><li>Open the dashboard and connect your accounts when you\'re ready.</li></ol>'+
+        '<p>Any trouble, just reply to the email. It comes straight to me.</p>');
+    }else if(d&&d.error==='not_paid'){show('<h1>Your payment is still processing</h1><p>Refresh this page in a minute. Your link will also arrive by email. If it doesn\'t, '+help+'</p>');}
+    else{show('<h1>Your download link is in your email</h1><p>I couldn\'t confirm this checkout here, but your purchase email has your link. If it hasn\'t arrived, '+help+'</p>');}
+  }).catch(function(){show('<h1>Your <mark>Content Engine</mark> is ready.</h1><p>Thank you. Tap below to download. Your purchase email has the same link, so keep it.</p><a class="btn" href="'+API+'?session_id='+encodeURIComponent(sid)+'">Download the Content Engine</a><p>Any trouble? '+help+'</p>');});
+})();
+</script>
+</body>
+</html>
