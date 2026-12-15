@@ -222,7 +222,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
 
   function videoHtml() {
     if (VIDEO_READY && VIDEO_SRC) return /\.mp4(\?|$)/.test(VIDEO_SRC) ? '<video class="video" style="display:block;padding:0" controls playsinline src="' + esc(VIDEO_SRC) + '"></video>' : '<div class="video" style="padding:0"><iframe src="' + esc(VIDEO_SRC) + '" title="How we use AI to scale Mindvalley" style="width:100%;height:100%;border:0;border-radius:14px" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
-    return '<div class="video"><div><b>Coming soon</b><p>A walkthrough of the AI systems we built at Mindvalley, and how to pick yours.</p></div></div>';
+    return '<div class="video"><div><b>Coming soon</b><p>A walkthrough of the AI systems I run, and how to pick yours.</p></div></div>';
   }
 
   var top = m.top, leave = m.leave;
@@ -264,7 +264,7 @@ var AIS_WEBHOOK_URL = "https://hooks.airtable.com/workflows/v1/genericWebhook/ap
 
     (obstacle ? '<section class="sec"><p class="kick2">Your biggest obstacle</p><h2>' + esc((A.opt(A.qById('obstacle'), d.obstacle) || {}).label || '') + '</h2><p class="sub">' + esc(obstacle) + '</p></section>' : '') +
 
-    (VIDEO_READY && VIDEO_SRC ? '<section class="sec"><p class="kick2">Watch</p><h2>How we use AI at Mindvalley</h2>' + videoHtml() + '</section>' : '') +
+    (VIDEO_READY && VIDEO_SRC ? '<section class="sec"><p class="kick2">Watch</p><h2>How I use AI</h2>' + videoHtml() + '</section>' : '') +
 
     '<p class="fine sysstrip">Content Studio, CRM, Aira, Analyst OS, Agent HQ.</p>' +
     (top[0] ? '<section class="sec"><p class="kick2">Your plan in one line</p><p class="plan1"><b>Build your ' + esc(A.SYSTEMS[top[0].id].name.toLowerCase()) + ' first.</b> ' + (top[0].hoursBack > 0 ? 'About ' + top[0].hoursBack + ' hours a week back' : 'It works on the area that drives your money') + (top[0].upHigh > 0 ? ', and ' + M(top[0].upLow) + ' to ' + M(top[0].upHigh) + ' a year in possible extra sales.' : '.') + (top[1] ? ' Then your ' + esc(A.SYSTEMS[top[1].id].name.toLowerCase()) + '.' : '') + '</p>' + ctaHtml() + '</section>' : '<section class="sec">' + ctaHtml() + '</section>') +
