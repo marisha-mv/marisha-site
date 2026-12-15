@@ -5,7 +5,7 @@ window.AIS = (function () {
   var VARIANT = 'ai_v3';
   /* Content Engine on sale? Flip to true once the $97 Payment Link is on /content-engine/. It switches the report's
      "Build it yourself" box (content plans) and the report email from the build-kit list to the Content Engine page. */
-  var CE_LIVE = false;
+  var CE_LIVE = true;
   function ceUrl(bandName, src) {
     return 'https://marishalakhiani.com/content-engine/?utm_source=ai_score&utm_medium=report&utm_campaign=' +
       encodeURIComponent(String(bandName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')) + (src ? '&utm_content=' + encodeURIComponent(src) : '');
