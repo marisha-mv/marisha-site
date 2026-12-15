@@ -5,38 +5,257 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Your Content Engine | Marisha Lakhiani</title>
+<meta name="description" content="Download your Content Engine and set it up in about 10 minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/audit/map.css?v=2">
-<style>.top a.mono{color:var(--ink);text-decoration:none}.c{margin-top:24px}.c p{margin-top:12px;color:var(--soft)}.c .btn{margin-top:22px}.steps{margin:18px 0 0;padding-left:20px;color:var(--soft)}.steps li{margin-bottom:8px}</style>
+<style>
+.top a.mono{color:var(--ink);text-decoration:none}
+main.cl{max-width:880px}
+.cl section{margin-top:56px}
+.cl section.hello{margin-top:12px}
+.cl .eyebrow{font:800 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.cl h2{font-size:clamp(26px,4.4vw,36px);margin-top:8px}
+.cl .lead{font-size:18px;color:var(--soft);margin-top:10px}
+.hello .btn{display:inline-block;width:auto;padding:18px 30px;margin-top:20px}
+.hello .note{font-size:14px;color:var(--muted);margin-top:12px}
+.hello .status{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--body);background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:6px 12px}
+.hello .status.wait{background:var(--hl-soft);color:#7a5b00}
+.hello .status.mail{background:var(--card);color:var(--soft)}
+.video{margin-top:28px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.pick a{display:block;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.pick a:hover{border-color:var(--ink);box-shadow:0 10px 30px -20px rgba(17,16,20,.5)}
+.pick .tag{display:inline-block;font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--hl);border-radius:999px;padding:4px 10px}
+.pick .tag.alt{background:var(--card)}
+.pick b{display:block;font:800 21px/1.2 var(--head);margin-top:12px}
+.pick p{font-size:15px;color:var(--soft);margin-top:8px}
+.pick ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.pick .go{display:inline-block;margin-top:14px;font-weight:700;font-size:15px}
+.path{margin-top:24px}
+.path h3{font-size:24px;margin-top:6px}
+.steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:s}
+.steps>li{position:relative;padding:0 0 26px 58px;counter-increment:s}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:800 17px/40px var(--head);text-align:center}
+.steps>li:after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
+.steps>li:last-child:after{display:none}
+.steps .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.steps .t b{font-size:18px}
+.steps .min{font:700 12px var(--body);color:var(--muted);background:var(--card);border-radius:999px;padding:3px 9px}
+.steps p{font-size:16px;color:var(--soft);margin-top:6px}
+.cmd{display:flex;align-items:center;gap:10px;margin-top:10px;background:#111014;color:#fff;border-radius:10px;padding:10px 10px 10px 14px;font:500 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;max-width:100%}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+.cmd button{flex:none;border:0;border-radius:8px;background:var(--hl);color:var(--ink);font:700 13px var(--body);padding:8px 12px;cursor:pointer}
+.cmd button.done{background:#E3F4F1;color:var(--ok)}
+.shot{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);padding:9px 12px;background:#fff;border-top:1px solid var(--line)}
+.first{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.first div{border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:12px;padding:16px;background:#fff}
+.first i{font:800 12px var(--body);font-style:normal;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.first b{display:block;font-size:16px;margin-top:6px}
+.first p{font-size:14px;color:var(--soft);margin-top:6px}
+.safe{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--hl-soft)}
+.safe ul,.need ul{margin:12px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+.safe li,.need li{margin-bottom:8px}
+.trouble details{border-bottom:1px solid var(--line);padding:14px 0}
+.trouble summary{cursor:pointer;font-weight:700;font-size:16px}
+.trouble details p{color:var(--soft);margin-top:8px;font-size:15px}
+.help{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:18px;align-items:center}
+.help img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.help p{color:var(--soft);font-size:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{font:600 14px var(--body);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff}
+@media (max-width:720px){.pick,.first{grid-template-columns:1fr}.steps>li{padding-left:50px}.steps>li:before{width:34px;height:34px;line-height:34px;font-size:15px}.steps>li:after{left:16px;top:38px}.help{flex-direction:column;align-items:flex-start}.hello .btn{display:block;width:100%}}
+</style>
 </head>
 <body>
 <header class="top"><a class="mono" href="/" aria-label="Marisha Lakhiani">M<i>L</i></a></header>
-<main>
-  <section class="c" id="c">
-    <h1>Getting your <mark>Content Engine</mark> ready…</h1>
-    <p>One moment while I confirm your payment.</p>
+<main class="cl">
+
+  <section class="hello" id="get" aria-live="polite">
+    <p class="status wait">Checking your payment</p>
+    <h1>Getting your <mark>Content Engine</mark> ready.</h1>
+    <p class="lead">One moment while I confirm your payment.</p>
   </section>
+
+  <div class="video" id="video" hidden></div>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#setup">Pick your setup</a>
+    <a href="#code">Claude Code steps</a>
+    <a href="#project">Claude.ai steps</a>
+    <a href="#first">Your first 30 minutes</a>
+    <a href="#help">Help</a>
+  </nav>
+
+  <section id="setup">
+    <p class="eyebrow">Set it up in about 10 minutes</p>
+    <h2>Pick your setup</h2>
+    <p class="lead">Both use the same engine and the same skills. Pick the one that fits how you work today. You can switch later.</p>
+    <div class="pick">
+      <a href="#code">
+        <span class="tag">Recommended</span>
+        <b>A. Claude Code</b>
+        <p>The full tool: the live dashboard, the assistant, and one-click actions in your connected accounts.</p>
+        <ul><li>Needs the Claude Code app or terminal</li><li>Needs Node 18 or newer</li></ul>
+        <span class="go">See the steps</span>
+      </a>
+      <a href="#project">
+        <span class="tag alt">No code</span>
+        <b>B. Claude.ai Project</b>
+        <p>Everything runs in a normal Claude chat. You see your results on a board file that opens in your browser.</p>
+        <ul><li>Needs a Claude plan with Projects</li><li>No installs</li></ul>
+        <span class="go">See the steps</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="path" id="code">
+    <p class="eyebrow">Setup A</p>
+    <h3>Claude Code: the full tool</h3>
+    <ol class="steps">
+      <li><div class="t"><b>Unzip and copy the folder</b><span class="min">2 min</span></div>
+        <p>Unzip your download. Copy the <b>claude-code</b> folder to wherever you keep work and rename it after your business, for example <b>mybrand-content</b>.</p></li>
+      <li><div class="t"><b>Open it in Claude Code</b><span class="min">1 min</span></div>
+        <p>In a terminal, go into the folder and start Claude. Or open the folder in the Claude desktop app.</p>
+        <div class="cmd"><code>cd mybrand-content</code><button type="button">Copy</button></div>
+        <div class="cmd"><code>claude</code><button type="button">Copy</button></div></li>
+      <li><div class="t"><b>Check the engine works</b><span class="min">30 sec</span></div>
+        <p>Type this to Claude. You should see <b>ALL PASS</b>.</p>
+        <div class="cmd"><code>run npm test</code><button type="button">Copy</button></div></li>
+      <li><div class="t"><b>Teach it your business</b><span class="min">5 min</span></div>
+        <p>Answer about 10 short questions. Send your website first and it fills in what it can.</p>
+        <div class="cmd"><code>/start</code><button type="button">Copy</button></div></li>
+      <li><div class="t"><b>Connect your tools and set your spend caps</b><span class="min">3 min</span></div>
+        <p>Connect your ad account, social, email platform and design tools with your own login. Set a daily cap, a per-campaign cap and the biggest raise allowed in one step. No connector for a tool? It uses that tool's export instead.</p>
+        <div class="cmd"><code>/connectors</code><button type="button">Copy</button></div>
+        <figure class="shot"><img src="/content-engine/img/setup-connectors.jpg" alt="The Connectors screen" width="1200" height="750" loading="lazy"><figcaption>The Connectors screen. Example data.</figcaption></figure></li>
+      <li><div class="t"><b>Open your dashboard</b><span class="min">1 min</span></div>
+        <p>It opens in your browser and runs from your computer only.</p>
+        <div class="cmd"><code>/board</code><button type="button">Copy</button></div>
+        <figure class="shot"><img src="/content-engine/img/setup-dashboard.jpg" alt="The dashboard after /board" width="1200" height="750" loading="lazy"><figcaption>What you'll see after /board. Example data.</figcaption></figure></li>
+      <li><div class="t"><b>Make your first campaign</b><span class="min">10 min</span></div>
+        <p>Give it one line, like "fill my spring intake". It plans the ads, posts and emails from what has worked for you before.</p>
+        <div class="cmd"><code>/campaign</code><button type="button">Copy</button></div>
+        <figure class="shot"><img src="/content-engine/img/setup-campaigns.jpg" alt="A campaign plan" width="1200" height="750" loading="lazy"><figcaption>A campaign plan built from one line. Example data.</figcaption></figure></li>
+    </ol>
+    <p class="lead">Want to look around first? Type <b>npm run demo</b> in the folder to open the dashboard with a made-up business.</p>
+  </section>
+
+  <section class="path" id="project">
+    <p class="eyebrow">Setup B</p>
+    <h3>Claude.ai Project: no code</h3>
+    <ol class="steps">
+      <li><div class="t"><b>Create a Project</b><span class="min">1 min</span></div>
+        <p>In Claude.ai, create a new Project and name it after your business.</p></li>
+      <li><div class="t"><b>Paste the instructions</b><span class="min">1 min</span></div>
+        <p>Unzip your download. Open <b>claude-project/PROJECT-INSTRUCTIONS.md</b>, copy everything under the line, and paste it into the Project's instructions.</p></li>
+      <li><div class="t"><b>Upload the knowledge files</b><span class="min">2 min</span></div>
+        <p>Upload every file in <b>claude-project/knowledge/</b> to the Project. If your tools are in Claude's connector directory, connect them to the Project with your own login.</p></li>
+      <li><div class="t"><b>Make your board folder</b><span class="min">1 min</span></div>
+        <p>Make a folder on your computer called <b>my-content-engine</b> and put <b>claude-project/board.html</b> in it. Every file Claude gives you goes in this folder too.</p></li>
+      <li><div class="t"><b>Start</b><span class="min">5 min</span></div>
+        <p>Start a chat in the Project and type this.</p>
+        <div class="cmd"><code>start</code><button type="button">Copy</button></div></li>
+    </ol>
+    <p class="lead">To see your board, double click <b>board.html</b> and choose your files from the folder. Nothing leaves your computer.</p>
+  </section>
+
+  <section id="first">
+    <p class="eyebrow">After setup</p>
+    <h2>Your first 30 minutes</h2>
+    <div class="first">
+      <div><i>Step 1</i><b>Start</b><p>Teach it your offers, buyers, voice and real proof.</p></div>
+      <div><i>Step 2</i><b>Connect and set caps</b><p>Plug in your tools and set what it may spend.</p></div>
+      <div><i>Step 3</i><b>Study what you have</b><p>Type <b>/study</b> for your social. Paste your last few emails with their numbers.</p></div>
+      <div><i>Step 4</i><b>First campaign</b><p>One line in, a full plan out. Approve what you like.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="safe">
+      <p class="eyebrow">Safe with your money</p>
+      <h2>Nothing spends or goes public without your yes</h2>
+      <ul>
+        <li>Ads are created paused, emails as drafts, posts as scheduled.</li>
+        <li>Anything that spends, publishes or changes something live shows you a preview first and waits for your "Yes, do it".</li>
+        <li>Your spend caps always hold. Over a cap, it is blocked even with a yes.</li>
+        <li>Every action is written to your Actions log with the time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="need">
+    <p class="eyebrow">What you need</p>
+    <h2>Before you start</h2>
+    <ul>
+      <li>A Claude plan. Projects need a paid plan.</li>
+      <li>Claude Code for the dashboard's one-click actions (Setup A).</li>
+      <li>Your own accounts for the tools you connect. What it can do in each depends on the connectors your Claude plan offers.</li>
+      <li>Chrome, Chromium or Edge on your computer if you want banners made locally.</li>
+    </ul>
+  </section>
+
+  <section class="trouble">
+    <p class="eyebrow">If something goes wrong</p>
+    <h2>Quick fixes</h2>
+    <details><summary>"npm test" fails</summary><p>Check your Node version with <b>node -v</b>. It needs to be 18 or newer. Get it at nodejs.org.</p></details>
+    <details><summary>The board is empty</summary><p>Setup A: type <b>/board</b> again. Setup B: choose <b>assets.json</b> and <b>results.csv</b> from your folder.</p></details>
+    <details><summary>A result is missing from the board</summary><p>The piece needs a published date, and its number must use the metric for that channel. The metrics are listed in <b>engine/settings.json</b>.</p></details>
+    <details><summary>Claude asks to allow my tools</summary><p>That happens the first time a dashboard button runs. Allow the tools you want the engine to use. You can change this later by typing <b>/permissions</b> in Claude Code.</p></details>
+  </section>
+
+  <section id="help">
+    <div class="help">
+      <img src="/img/portrait-480.jpg" alt="Marisha Lakhiani" width="64" height="64" onerror="this.remove()">
+      <div><h2 style="font-size:24px;margin:0">Stuck? Write to me.</h2>
+      <p>Reply to your purchase email, or write to <a href="mailto:marisha@marishalakhiani.com?subject=Content%20Engine%20help">marisha@marishalakhiani.com</a>. It comes straight to me.</p></div>
+    </div>
+  </section>
+
 </main>
 <footer>© 2026 Marisha Lakhiani · <a href="/privacy/">Privacy</a></footer>
 <script>
 (function(){
-  var API='https://marisha-email-api.vercel.app/api/content-engine-claim';
-  var box=document.getElementById('c');
-  var sid=new URLSearchParams(location.search).get('session_id')||'';
-  function show(html){box.innerHTML=html;}
-  var help='Email <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> and I\'ll sort it straight away.';
-  if(!/^cs_[A-Za-z0-9_]+$/.test(sid)){show('<h1>Your download link is in your email</h1><p>I sent it to the address you used at checkout. Can\'t find it? '+help+'</p>');return;}
-  fetch(API+'?format=json&session_id='+encodeURIComponent(sid)).then(function(r){return r.json();}).then(function(d){
-    if(d&&d.ok&&d.download){
-      show('<h1>Your <mark>Content Engine</mark> is ready.</h1><p>Thank you. Here is your download. I\'ve also emailed you this link, so keep that email.</p>'+
-        '<a class="btn" href="'+d.download+'">Download the Content Engine</a>'+
-        '<ol class="steps"><li>Unzip it and open <b>INSTALL.md</b>. Setup takes about 10 minutes.</li><li>Type <b>start</b>. It learns your business once.</li><li>Open the dashboard and connect your accounts when you\'re ready.</li></ol>'+
-        '<p>Any trouble, just reply to the email. It comes straight to me.</p>');
-    }else if(d&&d.error==='not_paid'){show('<h1>Your payment is still processing</h1><p>Refresh this page in a minute. Your link will also arrive by email. If it doesn\'t, '+help+'</p>');}
-    else{show('<h1>Your download link is in your email</h1><p>I couldn\'t confirm this checkout here, but your purchase email has your link. If it hasn\'t arrived, '+help+'</p>');}
-  }).catch(function(){show('<h1>Your <mark>Content Engine</mark> is ready.</h1><p>Thank you. Tap below to download. Your purchase email has the same link, so keep it.</p><a class="btn" href="'+API+'?session_id='+encodeURIComponent(sid)+'">Download the Content Engine</a><p>Any trouble? '+help+'</p>');});
+  /* Walkthrough video: set VIDEO_SRC to an embed URL and the slot appears. Empty = hidden. */
+  var VIDEO_SRC = '';
+  if (VIDEO_SRC) { var v = document.getElementById('video'); v.innerHTML = '<iframe src="' + VIDEO_SRC + '" title="Content Engine setup walkthrough" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'; v.hidden = false; }
+
+  /* Copy buttons */
+  document.querySelectorAll('.cmd button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.previousElementSibling.textContent;
+      function ok() { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+      function fallback() { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+    });
+  });
+
+  /* Payment confirm + download (same API and states as before) */
+  var API = 'https://marisha-email-api.vercel.app/api/content-engine-claim';
+  var box = document.getElementById('get');
+  var sid = new URLSearchParams(location.search).get('session_id') || '';
+  function show(html) { box.innerHTML = html; }
+  var help = 'Write to <a href="mailto:marisha@marishalakhiani.com">marisha@marishalakhiani.com</a> and I\'ll sort it straight away.';
+  var setupLine = '<p class="note">Then follow the setup below. It takes about 10 minutes.</p>';
+  function ready(href) {
+    show('<p class="status">Payment confirmed</p><h1>You\'re in. Your <mark>Content Engine</mark> is ready.</h1>' +
+      '<p class="lead">Thank you. Download it below, then pick your setup. Your purchase email has the same link, so keep it.</p>' +
+      '<a class="btn" href="' + href + '">Download the Content Engine</a>' + setupLine);
+  }
+  function mail(msg) {
+    show('<p class="status mail">Your download link is in your email</p><h1>Welcome to your <mark>Content Engine</mark>.</h1>' +
+      '<p class="lead">' + msg + '</p>' + setupLine);
+  }
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) { mail('Use the download link in your purchase email. It went to the address you used at checkout. Can\'t find it? ' + help); return; }
+  fetch(API + '?format=json&session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.ok && d.download) ready(d.download);
+    else if (d && d.error === 'not_paid') show('<p class="status wait">Payment still processing</p><h1>Your payment is still processing.</h1><p class="lead">Refresh this page in a minute. Your link will also arrive by email. If it doesn\'t, ' + help + '</p>' + setupLine);
+    else mail('I couldn\'t confirm this checkout here, but your purchase email has your link. If it hasn\'t arrived, ' + help);
+  }).catch(function () { ready(API + '?session_id=' + encodeURIComponent(sid)); });
 })();
 </script>
 </body>
